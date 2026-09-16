@@ -31,9 +31,9 @@ export default function PublicLayout() {
       <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900">
-            {settings.site_logo ? (
+            {settings.site_logo && (
               <img src={settings.site_logo} alt={settings.site_name || 'Logo'} className="h-8 w-auto object-contain" />
-            ) : null}
+            )}
             <span>{settings.site_name || <><span className="text-slate-900">Mehedi</span><span className="text-blue-600">Hasan</span></>}</span>
           </Link>
 

@@ -64,23 +64,23 @@
       "title": "YouTube Channel Optimization & SEO",
       "slug": "youtube-channel-optimization-&-seo",
       "client": "MR Garments Accessories",
-      "thumbnail": "/assets/my-pic-website.png",
-      "image": "/assets/my-pic-website.png",
+      "thumbnail": "/my-pic-website.png",
+      "image": "/my-pic-website.png",
       "description": "Improving the structure, branding, discoverability, and overall presentation of a business YouTube channel.",
       "metrics": "Services Provided YouTube Channel Optimization · Channel SEO · Video Optimization · Branding Optimizatio",
       "featured": 0,
       "published": 1,
       "objective": "tghfhgdsgsdfghtr",
       "scope_of_work": "[{\"title\":\"dfgdfhsfdhsd\",\"description\":\"sgdsfhdsfhsdfh\"}]",
-      "before_image": "/assets/my-pic-website.png",
+      "before_image": "/my-pic-website.png",
       "before_text": "dfghdsfh",
-      "seo_image": "/assets/my-pic-website.png",
+      "seo_image": "/my-pic-website.png",
       "seo_text": "dshsdfhsdfhsdghfsgrs",
-      "after_image": "/assets/my-pic-website.png",
+      "after_image": "/my-pic-website.png",
       "after_text": "dsfghsdfhgdfhgasd",
       "approach": "[{\"title\":\"asdgasdg\",\"description\":\"sadgsagas\"}]",
       "why_work_with_me": "[{\"title\":\"sagsag\",\"description\":\"sadgsdagsadg\"}]",
-      "custom_sections": "[{\"title\":\"Before Optimization\",\"text\":\"dfghdsfh\",\"image\":\"/assets/my-pic-website.png\"},{\"title\":\"SEO & Optimization Work\",\"text\":\"dshsdfhsdfhsdghfsgrs\",\"image\":\"/assets/my-pic-website.png\"},{\"title\":\"After Optimization\",\"text\":\"dsfghsdfhgdfhgasd\",\"image\":\"/assets/my-pic-website.png\"}]"
+      "custom_sections": "[{\"title\":\"Before Optimization\",\"text\":\"dfghdsfh\",\"image\":\"/my-pic-website.png\"},{\"title\":\"SEO & Optimization Work\",\"text\":\"dshsdfhsdfhsdghfsgrs\",\"image\":\"/my-pic-website.png\"},{\"title\":\"After Optimization\",\"text\":\"dsfghsdfhgdfhgasd\",\"image\":\"/my-pic-website.png\"}]"
     },
     {
       "id": 1789209349701,
@@ -89,13 +89,13 @@
       "slug": "aaaaaaaaaaaaaaaaaaaaaaa",
       "client": "ssssssssssssss",
       "category": "rrrrrrrrrrrrrrrrrr",
-      "thumbnail": "/assets/my-pic-website.png",
-      "image": "/assets/my-pic-website.png",
+      "thumbnail": "/my-pic-website.png",
+      "image": "/my-pic-website.png",
       "subtitle": "bbbbbbbbbbbbbb",
       "industry": "ccccccccccccccccc",
       "objective": "ssssssiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuuuuuutyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
       "scope_of_work": "[{\"title\":\"dfgdfghthfghdfgh\",\"description\":\"dfhtyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"}]",
-      "custom_sections": "[{\"title\":\"Arju\",\"text\":\"wwwwwwwwwwwwwwwwww\",\"image\":\"/assets/my-pic-website.png\"},{\"title\":\"0000000000000000000000\",\"text\":\"000000003333333333333333333333333333333333\",\"image\":\"/assets/my-pic-website.png\"}]",
+      "custom_sections": "[{\"title\":\"Arju\",\"text\":\"wwwwwwwwwwwwwwwwww\",\"image\":\"/my-pic-website.png\"},{\"title\":\"0000000000000000000000\",\"text\":\"000000003333333333333333333333333333333333\",\"image\":\"/my-pic-website.png\"}]",
       "approach": "[{\"title\":\"00000000000000000000\",\"description\":\"009999999999999999999999999999\"}]",
       "why_work_with_me": "[{\"title\":\"66666666666666666666\",\"description\":\"66555555555555555555555555555555\"}]",
       "featured": 0,
@@ -209,7 +209,7 @@
       "id": 1789205636010,
       "created_at": "2026-09-12T09:33:55.666Z",
       "key": "site_logo",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789205683437,
@@ -275,13 +275,13 @@
       "id": 1789205683208,
       "created_at": "2026-09-12T09:34:42.605Z",
       "key": "site_logo",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789205683555,
       "created_at": "2026-09-12T09:34:42.605Z",
       "key": "about_image",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789205983798,
@@ -347,13 +347,13 @@
       "id": 1789205984242,
       "created_at": "2026-09-12T09:39:43.439Z",
       "key": "site_logo",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789205983691,
       "created_at": "2026-09-12T09:39:43.440Z",
       "key": "about_image",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789205984241,
@@ -425,13 +425,13 @@
       "id": 1789206738663,
       "created_at": "2026-09-12T09:52:18.518Z",
       "key": "site_logo",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789206739284,
       "created_at": "2026-09-12T09:52:18.518Z",
       "key": "about_image",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789206739097,
@@ -503,13 +503,13 @@
       "id": 1789207003115,
       "created_at": "2026-09-12T09:56:42.363Z",
       "key": "site_logo",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789207002835,
       "created_at": "2026-09-12T09:56:42.363Z",
       "key": "about_image",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789207003344,
@@ -581,13 +581,13 @@
       "id": 1789207011289,
       "created_at": "2026-09-12T09:56:51.235Z",
       "key": "site_logo",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789207011510,
       "created_at": "2026-09-12T09:56:51.236Z",
       "key": "about_image",
-      "value": "/assets/my-pic-website.png"
+      "value": "/my-pic-website.png"
     },
     {
       "id": 1789207011302,

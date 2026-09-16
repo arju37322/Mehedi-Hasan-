@@ -134,7 +134,7 @@ export default function Home() {
               </motion.div>
 
               <img 
-                src={settings.hero_image || "/assets/my-pic-website.png"} 
+                src={settings.hero_image || "/my-pic-website.png"} 
                 alt={settings.site_name || "Mehedi Hasan - Digital Marketing Expert"} 
                 className="relative z-10 w-full max-w-md mx-auto object-contain drop-shadow-[0_0_30px_rgba(6,182,212,0.15)]"
               />

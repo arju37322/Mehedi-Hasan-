@@ -26,7 +26,7 @@ export default function AdminSettings() {
     setSuccess(false);
     try {
       await apiFetch('/api/admin/settings', {
-        method: 'PUT',
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(settings)
       });
