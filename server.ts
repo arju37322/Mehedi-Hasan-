@@ -15,7 +15,7 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json({ limit: '10mb' }));
+  app.use(express.json({ limit: '50mb' }));
   app.use(cookieParser());
   app.use('/uploads', express.static(path.join(process.cwd(), 'public', 'uploads')));
 
@@ -88,12 +88,12 @@ async function startServer() {
   });
 
   app.get('/api/portfolio', async (req, res) => {
-    const portfolio = await db.all('SELECT * FROM portfolio WHERE published = 1 ORDER BY project_date DESC, created_at DESC');
+    const portfolio = await db.all('SELECT * FROM portfolio WHERE published = 1 ORDER BY display_order ASC, created_at DESC');
     res.json(portfolio);
   });
 
   app.get('/api/testimonials', async (req, res) => {
-    const testimonials = await db.all('SELECT * FROM testimonials WHERE published = 1 ORDER BY created_at DESC');
+    const testimonials = await db.all('SELECT * FROM testimonials WHERE published = 1 ORDER BY display_order ASC, created_at DESC');
     res.json(testimonials);
   });
 
@@ -168,7 +168,7 @@ async function startServer() {
       db.get('SELECT COUNT(*) as c FROM leads WHERE status = "New"'),
       db.get('SELECT COUNT(*) as c FROM leads WHERE status = "Converted"'),
     ]);
-    const recentLeads = await db.all('SELECT * FROM leads ORDER BY created_at DESC LIMIT 5');
+    const recentLeads = await db.all('SELECT * FROM leads ORDER BY display_order ASC, created_at DESC LIMIT 5');
     res.json({
       stats: {
         services: services.c,
@@ -183,7 +183,7 @@ async function startServer() {
   });
 
   app.get('/api/admin/leads', requireAdmin, async (req, res) => {
-    const leads = await db.all('SELECT * FROM leads ORDER BY created_at DESC');
+    const leads = await db.all('SELECT * FROM leads ORDER BY display_order ASC, created_at DESC');
     res.json(leads);
   });
 
@@ -221,9 +221,18 @@ async function startServer() {
     res.json({ success: true });
   });
   
+  
+  app.post('/api/admin/reorder/:table', requireAdmin, async (req, res) => {
+    const table = req.params.table;
+    const { items } = req.body;
+    await db.run(`UPDATE_ORDER ${table}`, [items]);
+    res.json({ success: true });
+  });
+
   // Portfolio CRUD
+
   app.get('/api/admin/portfolio', requireAdmin, async (req, res) => {
-    const portfolio = await db.all('SELECT * FROM portfolio ORDER BY project_date DESC, created_at DESC');
+    const portfolio = await db.all('SELECT * FROM portfolio ORDER BY display_order ASC, created_at DESC');
     res.json(portfolio);
   });
   app.post('/api/admin/portfolio', requireAdmin, async (req, res) => {
@@ -250,7 +259,7 @@ async function startServer() {
 
   // Testimonials CRUD
   app.get('/api/admin/testimonials', requireAdmin, async (req, res) => {
-    const testimonials = await db.all('SELECT * FROM testimonials ORDER BY created_at DESC');
+    const testimonials = await db.all('SELECT * FROM testimonials ORDER BY display_order ASC, created_at DESC');
     res.json(testimonials);
   });
   app.post('/api/admin/testimonials', requireAdmin, async (req, res) => {

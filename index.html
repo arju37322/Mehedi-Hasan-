@@ -11,6 +11,22 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    
+    <script>
+      try {
+        if (typeof window !== 'undefined') {
+          const desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && !desc.writable && !desc.set) {
+            const originalFetch = window.fetch;
+            Object.defineProperty(window, 'fetch', {
+              get: () => originalFetch,
+              set: (val) => { console.warn('Ignored attempt to overwrite window.fetch'); },
+              configurable: true
+            });
+          }
+        }
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

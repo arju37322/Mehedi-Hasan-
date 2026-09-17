@@ -1,8 +1,22 @@
-const fs = require('fs');
-const file = 'src/components/layout/PublicLayout.tsx';
-let content = fs.readFileSync(file, 'utf8');
-content = content.replace(
-  `{settings.site_logo ? (\n              <img src={settings.site_logo} alt={settings.site_name || 'Logo'} className="h-8 w-auto object-contain" />\n            ) : null}\n            <span>{settings.site_name || <><span className="text-slate-900">Mehedi</span><span className="text-blue-600">Hasan</span></>}</span>`,
-  `{settings.site_logo ? (\n              <img src={settings.site_logo} alt={settings.site_name || 'Logo'} className="h-8 w-auto object-contain" />\n            ) : (\n              <span>{settings.site_name || <><span className="text-slate-900">Mehedi</span><span className="text-blue-600">Hasan</span></>}</span>\n            )}`
-);
-fs.writeFileSync(file, content);
+import fs from 'fs';
+
+let dbCode = fs.readFileSync('src/server/db.ts', 'utf8');
+const search = "const deleteMatch = query.match(/DELETE FROM (\\w+) WHERE id = \\?/i);";
+const replace = `
+      const reorderMatch = query.match(/UPDATE_ORDER (\\w+)/i);
+      if (reorderMatch) {
+        const table = reorderMatch[1];
+        params[0].forEach((item) => {
+          const row = dbState[table].find((r) => r.id === item.id);
+          if (row) {
+            row.display_order = item.display_order;
+          }
+        });
+        await saveDb();
+        return;
+      }
+      const deleteMatch = query.match(/DELETE FROM (\\w+) WHERE id = \\?/i);
+`;
+
+dbCode = dbCode.replace(search, replace);
+fs.writeFileSync('src/server/db.ts', dbCode);

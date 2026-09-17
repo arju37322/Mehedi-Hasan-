@@ -65,7 +65,7 @@ function createDbInterface() {
         if (query.includes('WHERE active = 1')) res = res.filter(r => r.active === 1);
         if (query.includes('WHERE published = 1')) res = res.filter(r => r.published === 1);
         if (query.includes('ORDER BY display_order ASC, created_at DESC')) {
-          res.sort((a, b) => (a.display_order - b.display_order) || (new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
+          res.sort((a, b) => ((a.display_order || 0) - (b.display_order || 0)) || (new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
         } else if (query.includes('ORDER BY project_date DESC, created_at DESC')) {
           res.sort((a, b) => {
             const dateA = a.project_date ? new Date(a.project_date).getTime() : new Date(a.created_at).getTime();
@@ -138,7 +138,21 @@ function createDbInterface() {
         return;
       }
       
+      
+      const reorderMatch = query.match(/UPDATE_ORDER (\w+)/i);
+      if (reorderMatch) {
+        const table = reorderMatch[1];
+        params[0].forEach((item) => {
+          const row = dbState[table].find((r) => r.id === item.id);
+          if (row) {
+            row.display_order = item.display_order;
+          }
+        });
+        await saveDb();
+        return;
+      }
       const deleteMatch = query.match(/DELETE FROM (\w+) WHERE id = \?/i);
+
       if (deleteMatch) {
         const table = deleteMatch[1];
         dbState[table] = dbState[table].filter((r:any) => r.id != params[0]);
