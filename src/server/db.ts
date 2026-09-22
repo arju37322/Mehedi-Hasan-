@@ -65,7 +65,12 @@ function createDbInterface() {
         if (query.includes('WHERE active = 1')) res = res.filter(r => r.active === 1);
         if (query.includes('WHERE published = 1')) res = res.filter(r => r.published === 1);
         if (query.includes('ORDER BY display_order ASC, created_at DESC')) {
-          res.sort((a, b) => ((a.display_order || 0) - (b.display_order || 0)) || (new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
+          res.sort((a, b) => {
+            const orderA = a.display_order !== undefined && a.display_order !== null ? Number(a.display_order) : 9999;
+            const orderB = b.display_order !== undefined && b.display_order !== null ? Number(b.display_order) : 9999;
+            if (orderA !== orderB) return orderA - orderB;
+            return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
+          });
         } else if (query.includes('ORDER BY project_date DESC, created_at DESC')) {
           res.sort((a, b) => {
             const dateA = a.project_date ? new Date(a.project_date).getTime() : new Date(a.created_at).getTime();
@@ -98,9 +103,8 @@ function createDbInterface() {
       
       const insertSettingsMatch = query.match(/INSERT INTO settings \(key, value\) VALUES \(\?, \?\) ON CONFLICT/i);
       if (insertSettingsMatch) {
-        const existing = dbState.settings.find((s:any) => s.key === params[0]);
-        if (existing) existing.value = params[1];
-        else dbState.settings.push({ key: params[0], value: params[1] });
+        dbState.settings = (dbState.settings || []).filter((s: any) => s.key !== params[0]);
+        dbState.settings.push({ key: params[0], value: params[1] });
         await saveDb();
         return;
       }
@@ -142,13 +146,15 @@ function createDbInterface() {
       const reorderMatch = query.match(/UPDATE_ORDER (\w+)/i);
       if (reorderMatch) {
         const table = reorderMatch[1];
-        params[0].forEach((item) => {
-          const row = dbState[table].find((r) => r.id === item.id);
-          if (row) {
-            row.display_order = item.display_order;
-          }
-        });
-        await saveDb();
+        if (dbState[table] && Array.isArray(params[0])) {
+          params[0].forEach((item: any, idx: number) => {
+            const row = dbState[table].find((r: any) => String(r.id) === String(item.id));
+            if (row) {
+              row.display_order = item.display_order !== undefined && item.display_order !== null ? Number(item.display_order) : idx;
+            }
+          });
+          await saveDb();
+        }
         return;
       }
       const deleteMatch = query.match(/DELETE FROM (\w+) WHERE id = \?/i);
@@ -203,7 +209,7 @@ async function seedDb() {
     for (const [title, slug, icon, short_desc, benefits, featured, order] of services) {
       dbState.services.push({
         id: Date.now() + Math.floor(Math.random() * 1000),
-        title, slug, icon, short_description: short_desc, benefits, featured, display_order: order, active: 1, created_at: new Date().toISOString()
+        title, slug, icon, short_description: short_desc, description: short_desc, image_url: '', benefits, featured, display_order: order, active: 1, created_at: new Date().toISOString()
       });
     }
     await saveDb();

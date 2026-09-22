@@ -8,7 +8,7 @@ export async function apiFetch(url: string, options: RequestInit = {}) {
   const body = options.body ? JSON.parse(options.body as string) : undefined;
   
   // Helper for formatting responses to match what fetch().json() does
-  const jsonResponse = (data: any) => ({ ok: true, json: async () => data });
+  const jsonResponse = (data: any, status = 200) => ({ ok: true, status, json: async () => data });
   const errorResponse = (msg: string, status = 500) => ({ ok: false, status, json: async () => ({ error: msg }) });
 
   try {
@@ -72,9 +72,9 @@ export async function apiFetch(url: string, options: RequestInit = {}) {
     const reorderMatch = url.match(/^\/api\/admin\/reorder\/(.+)$/);
     if (reorderMatch && method === 'POST') {
       const collName = reorderMatch[1];
-      const items = body.items;
-      await Promise.all(items.map((item) => 
-        updateDoc(doc(db, collName, item.id), { display_order: item.display_order })
+      const items = body.items || [];
+      await Promise.all(items.map((item: any) => 
+        setDoc(doc(db, collName, String(item.id)), { display_order: Number(item.display_order) }, { merge: true })
       ));
       return jsonResponse({ success: true });
     }
@@ -88,8 +88,13 @@ export async function apiFetch(url: string, options: RequestInit = {}) {
       if (method === 'GET') {
         let q = query(collection(db, collName));
         const snap = await getDocs(q);
-        let items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        items.sort((a, b) => ((a.display_order || 0) - (b.display_order || 0)) || ((b.created_at || 0) - (a.created_at || 0)));
+        let items: any[] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        items.sort((a: any, b: any) => {
+          const orderA = typeof a.display_order === 'number' && !isNaN(a.display_order) ? a.display_order : 999999;
+          const orderB = typeof b.display_order === 'number' && !isNaN(b.display_order) ? b.display_order : 999999;
+          if (orderA !== orderB) return orderA - orderB;
+          return (b.created_at || 0) - (a.created_at || 0);
+        });
         return jsonResponse(items);
       }
       

@@ -87,6 +87,14 @@ async function startServer() {
     res.json(services);
   });
 
+  app.get('/api/services/:slug', async (req, res) => {
+    const { slug } = req.params;
+    const services = await db.all('SELECT * FROM services WHERE active = 1');
+    const service = services.find((s: any) => s.slug === slug || String(s.id) === slug);
+    if (!service) return res.status(404).json({ error: 'Service not found' });
+    res.json(service);
+  });
+
   app.get('/api/portfolio', async (req, res) => {
     const portfolio = await db.all('SELECT * FROM portfolio WHERE published = 1 ORDER BY display_order ASC, created_at DESC');
     res.json(portfolio);
@@ -199,20 +207,56 @@ async function startServer() {
   });
 
   // Services CRUD
+  app.get('/api/admin/services', requireAdmin, async (req, res) => {
+    const services = await db.all('SELECT * FROM services ORDER BY display_order ASC, created_at DESC');
+    res.json(services);
+  });
+
   app.post('/api/admin/services', requireAdmin, async (req, res) => {
-    const { title, slug, icon, image_url, short_description, description, benefits, featured, display_order, active } = req.body;
+    const { 
+      title, slug, icon, image_url, short_description, description, benefits, 
+      featured, display_order, active,
+      package_tagline, delivery_format, turnaround_time, communication_channel, reporting_frequency,
+      package_inclusions, process_steps, deliverables, package_faqs,
+      custom_cta_title, custom_cta_desc
+    } = req.body;
     await db.run(
-      'INSERT INTO services (title, slug, icon, image_url, short_description, description, benefits, featured, display_order, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [title, slug, icon, image_url, short_description, description, benefits, featured ? 1 : 0, display_order || 0, active !== false ? 1 : 0]
+      'INSERT INTO services (title, slug, icon, image_url, short_description, description, benefits, featured, display_order, active, package_tagline, delivery_format, turnaround_time, communication_channel, reporting_frequency, package_inclusions, process_steps, deliverables, package_faqs, custom_cta_title, custom_cta_desc) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [
+        title, slug, icon, image_url, short_description, description, benefits, 
+        featured ? 1 : 0, display_order || 0, active !== false ? 1 : 0,
+        package_tagline || null, delivery_format || null, turnaround_time || null, communication_channel || null, reporting_frequency || null,
+        typeof package_inclusions === 'object' ? JSON.stringify(package_inclusions) : (package_inclusions || null),
+        typeof process_steps === 'object' ? JSON.stringify(process_steps) : (process_steps || null),
+        typeof deliverables === 'object' ? JSON.stringify(deliverables) : (deliverables || null),
+        typeof package_faqs === 'object' ? JSON.stringify(package_faqs) : (package_faqs || null),
+        custom_cta_title || null, custom_cta_desc || null
+      ]
     );
     res.json({ success: true });
   });
 
   app.put('/api/admin/services/:id', requireAdmin, async (req, res) => {
-    const { title, slug, icon, image_url, short_description, description, benefits, featured, display_order, active } = req.body;
+    const { 
+      title, slug, icon, image_url, short_description, description, benefits, 
+      featured, display_order, active,
+      package_tagline, delivery_format, turnaround_time, communication_channel, reporting_frequency,
+      package_inclusions, process_steps, deliverables, package_faqs,
+      custom_cta_title, custom_cta_desc
+    } = req.body;
     await db.run(
-      'UPDATE services SET title=?, slug=?, icon=?, image_url=?, short_description=?, description=?, benefits=?, featured=?, display_order=?, active=? WHERE id=?',
-      [title, slug, icon, image_url, short_description, description, benefits, featured ? 1 : 0, display_order, active ? 1 : 0, req.params.id]
+      'UPDATE services SET title=?, slug=?, icon=?, image_url=?, short_description=?, description=?, benefits=?, featured=?, display_order=?, active=?, package_tagline=?, delivery_format=?, turnaround_time=?, communication_channel=?, reporting_frequency=?, package_inclusions=?, process_steps=?, deliverables=?, package_faqs=?, custom_cta_title=?, custom_cta_desc=? WHERE id=?',
+      [
+        title, slug, icon, image_url, short_description, description, benefits, 
+        featured ? 1 : 0, display_order, active ? 1 : 0,
+        package_tagline || null, delivery_format || null, turnaround_time || null, communication_channel || null, reporting_frequency || null,
+        typeof package_inclusions === 'object' ? JSON.stringify(package_inclusions) : (package_inclusions || null),
+        typeof process_steps === 'object' ? JSON.stringify(process_steps) : (process_steps || null),
+        typeof deliverables === 'object' ? JSON.stringify(deliverables) : (deliverables || null),
+        typeof package_faqs === 'object' ? JSON.stringify(package_faqs) : (package_faqs || null),
+        custom_cta_title || null, custom_cta_desc || null,
+        req.params.id
+      ]
     );
     res.json({ success: true });
   });
@@ -263,18 +307,18 @@ async function startServer() {
     res.json(testimonials);
   });
   app.post('/api/admin/testimonials', requireAdmin, async (req, res) => {
-    const { client_name, company, position, photo, feedback, rating, service, date, published } = req.body;
+    const { client_name, company, position, photo, feedback, rating, service, date, published, feedback_image } = req.body;
     await db.run(
-      'INSERT INTO testimonials (client_name, company, position, photo, feedback, rating, service, date, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [client_name, company, position, photo, feedback, rating || 5, service, date, published !== false ? 1 : 0]
+      'INSERT INTO testimonials (client_name, company, position, photo, feedback, rating, service, date, published, feedback_image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [client_name, company, position, photo, feedback, rating || 5, service, date, published !== false ? 1 : 0, feedback_image || null]
     );
     res.json({ success: true });
   });
   app.put('/api/admin/testimonials/:id', requireAdmin, async (req, res) => {
-    const { client_name, company, position, photo, feedback, rating, service, date, published } = req.body;
+    const { client_name, company, position, photo, feedback, rating, service, date, published, feedback_image } = req.body;
     await db.run(
-      'UPDATE testimonials SET client_name=?, company=?, position=?, photo=?, feedback=?, rating=?, service=?, date=?, published=? WHERE id=?',
-      [client_name, company, position, photo, feedback, rating, service, date, published ? 1 : 0, req.params.id]
+      'UPDATE testimonials SET client_name=?, company=?, position=?, photo=?, feedback=?, rating=?, service=?, date=?, published=?, feedback_image=? WHERE id=?',
+      [client_name, company, position, photo, feedback, rating, service, date, published ? 1 : 0, feedback_image || null, req.params.id]
     );
     res.json({ success: true });
   });
@@ -284,12 +328,16 @@ async function startServer() {
   });
   
   // Settings CRUD
-  app.put('/api/admin/settings', requireAdmin, async (req, res) => {
+  const saveSettingsHandler = async (req: express.Request, res: express.Response) => {
     for (const [key, value] of Object.entries(req.body)) {
       await db.run('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', [key, value]);
     }
     res.json({ success: true });
-  });
+  };
+  app.put('/api/admin/settings', requireAdmin, saveSettingsHandler);
+  app.post('/api/admin/settings', requireAdmin, saveSettingsHandler);
+  app.post('/api/settings', requireAdmin, saveSettingsHandler);
+  app.put('/api/settings', requireAdmin, saveSettingsHandler);
 
   // FAQs CRUD
   app.get('/api/admin/faqs', requireAdmin, async (req, res) => {

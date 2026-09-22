@@ -1,181 +1,179 @@
+import { useState, useEffect } from 'react';
 import { apiFetch } from '../../lib/api';
-import { useEffect, useState } from 'react';
 import { Button } from '@/src/components/ui/Button';
 import { Input } from '@/src/components/ui/Input';
 import { Textarea } from '@/src/components/ui/Textarea';
-
 import { ImageUpload } from '@/src/components/ui/ImageUpload';
+import { useSettings } from '@/src/context/SettingsContext';
+import { Link } from 'react-router-dom';
+import { Type, ArrowRight } from 'lucide-react';
 
 export default function AdminSettings() {
-  const [settings, setSettings] = useState<Record<string, string>>({});
+  const { settings: globalSettings, updateSettings } = useSettings();
+  const [settings, setSettings] = useState<Record<string, string>>(globalSettings);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    apiFetch('/api/settings')
-      .then(res => res.json())
-      .then(setSettings);
-  }, []);
+    if (Object.keys(globalSettings).length > 0) {
+      setSettings(globalSettings);
+    }
+  }, [globalSettings]);
 
   const handleChange = (key: string, value: string) => {
     setSettings(prev => ({ ...prev, [key]: value }));
+    setSuccess(false);
   };
 
   const handleSave = async () => {
     setLoading(true);
-    setSuccess(false);
     try {
       await apiFetch('/api/admin/settings', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(settings)
+        body: JSON.stringify(settings),
       });
+      updateSettings(settings);
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
-    } catch (e) {
-      console.error(e);
+    } catch (err) {
+      console.error(err);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="space-y-8 max-w-4xl">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Site Settings</h1>
-        <p className="text-slate-500 mt-1">Manage global website content and links.</p>
+    <div className="space-y-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Header & Footer Settings</h1>
+          <p className="text-slate-500 mt-1">Manage global website settings including header branding, logo, navigation, and footer content.</p>
+        </div>
+        <Link
+          to="/admin/page-headers"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl font-semibold text-sm hover:bg-emerald-100 transition-colors shadow-2xs"
+        >
+          <Type size={16} className="text-emerald-600" />
+          <span>Edit Page Headlines & Titles (হেডলাইন)</span>
+          <ArrowRight size={14} />
+        </Link>
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="p-6 space-y-6">
+        <div className="p-6 space-y-8">
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">General / Branding</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Header & Branding</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Site Name</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Site Name / Primary Brand</label>
                 <Input 
                   value={settings.site_name || ''} 
                   onChange={(e) => handleChange('site_name', e.target.value)} 
                   placeholder="e.g. Mehedi Hasan"
                 />
+                <p className="text-xs text-slate-400 mt-1">Displayed as your main title in the header with stylish typography.</p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Site Logo (Optional)</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Header Subtitle (হেডারে নামের নিচের লেখা)</label>
+                <Input 
+                  value={settings.header_subtitle || ''} 
+                  onChange={(e) => handleChange('header_subtitle', e.target.value)} 
+                  placeholder="Digital Marketer | Meta Ads & Tracking Specialist"
+                />
+                <p className="text-xs text-slate-400 mt-1">Displayed directly beneath your name in the header (Screenshot 3).</p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Header Profile Photo / Avatar</label>
                 <ImageUpload value={settings.site_logo || ''} onChange={(url) => handleChange('site_logo', url)} />
+                <p className="text-xs text-slate-400 mt-1">Circular photo shown next to your name in the header (defaults to your portrait).</p>
               </div>
+            </div>
+
+            {/* Header WhatsApp Button Settings */}
+            <div className="mt-6 p-4 sm:p-5 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-emerald-200/60 mb-4">
+                <div>
+                  <h4 className="text-base font-bold text-emerald-950 flex items-center gap-2">
+                    <span>Header WhatsApp Button</span>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-800 font-semibold">
+                      {(settings.header_whatsapp_enabled ?? 'true') === 'false' ? 'Disabled' : 'Enabled'}
+                    </span>
+                  </h4>
+                  <p className="text-xs text-emerald-800/80 mt-0.5">
+                    হেডারে থাকা WhatsApp বাটনটি চালু/বন্ধ রাখা, বাটনের লেখা ও সরাসরি WhatsApp লিঙ্ক পরিবর্তন করুন।
+                  </p>
+                </div>
+                <label className="relative inline-flex items-center cursor-pointer shrink-0">
+                  <input
+                    type="checkbox"
+                    checked={(settings.header_whatsapp_enabled ?? 'true') !== 'false'}
+                    onChange={(e) => handleChange('header_whatsapp_enabled', e.target.checked ? 'true' : 'false')}
+                    className="sr-only peer"
+                  />
+                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                  <span className="ml-2.5 text-xs sm:text-sm font-semibold text-emerald-950">
+                    {(settings.header_whatsapp_enabled ?? 'true') !== 'false' ? 'Show in Header' : 'Hidden'}
+                  </span>
+                </label>
+              </div>
+
+              {(settings.header_whatsapp_enabled ?? 'true') !== 'false' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                  <div>
+                    <label className="block text-xs sm:text-sm font-semibold text-emerald-950 mb-1">
+                      Button Text (বাটনের লেখা)
+                    </label>
+                    <Input
+                      value={settings.header_whatsapp_text || ''}
+                      onChange={(e) => handleChange('header_whatsapp_text', e.target.value)}
+                      placeholder="Chat on WhatsApp"
+                    />
+                    <p className="text-[11px] text-emerald-700/80 mt-1">
+                      ডিফল্ট: <strong>Chat on WhatsApp</strong> (মোবাইলে স্ক্রিন অনুযায়ী সংক্ষিপ্ত থাকবে)
+                    </p>
+                  </div>
+                  <div>
+                    <label className="block text-xs sm:text-sm font-semibold text-emerald-950 mb-1">
+                      Custom WhatsApp Link or Number (ঐচ্ছিক কাস্টম লিঙ্ক)
+                    </label>
+                    <Input
+                      value={settings.header_whatsapp_url || ''}
+                      onChange={(e) => handleChange('header_whatsapp_url', e.target.value)}
+                      placeholder="https://wa.me/8801895424172 or 8801895424172"
+                    />
+                    <p className="text-[11px] text-emerald-700/80 mt-1">
+                      খালি রাখলে স্বয়ংক্রিয়ভাবে আপনার কন্টাক্ট নম্বর ({settings.contact_phone || '+8801895424172'}) ব্যবহৃত হবে।
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
           <div className="space-y-4 pt-4 border-t">
-            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Hero Section</h3>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Hero Image</label>
-              <ImageUpload value={settings.hero_image || ''} onChange={(url) => handleChange('hero_image', url)} />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Hero Headline</label>
-              <Input 
-                value={settings.hero_headline || ''} 
-                onChange={(e) => handleChange('hero_headline', e.target.value)} 
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Hero Description</label>
-              <Textarea 
-                value={settings.hero_description || ''} 
-                onChange={(e) => handleChange('hero_description', e.target.value)} 
-                rows={3}
-              />
-            </div>
+            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Location & Response Info (Screenshot 2)</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Primary Button Text</label>
-                <Input value={settings.hero_cta_1_text || ''} onChange={(e) => handleChange('hero_cta_1_text', e.target.value)} placeholder="Book a Free Consultation" />
+                <label className="block text-sm font-medium text-slate-700 mb-1">Location Label</label>
+                <Input 
+                  value={settings.contact_location || ''} 
+                  onChange={(e) => handleChange('contact_location', e.target.value)} 
+                  placeholder="Bangladesh"
+                />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Primary Button Link</label>
-                <Input value={settings.hero_cta_1_link || ''} onChange={(e) => handleChange('hero_cta_1_link', e.target.value)} placeholder="/contact" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Secondary Button Text</label>
-                <Input value={settings.hero_cta_2_text || ''} onChange={(e) => handleChange('hero_cta_2_text', e.target.value)} placeholder="View My Portfolio" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Secondary Button Link</label>
-                <Input value={settings.hero_cta_2_link || ''} onChange={(e) => handleChange('hero_cta_2_link', e.target.value)} placeholder="/portfolio" />
+                <label className="block text-sm font-medium text-slate-700 mb-1">Response Time Label</label>
+                <Input 
+                  value={settings.contact_response_time || ''} 
+                  onChange={(e) => handleChange('contact_response_time', e.target.value)} 
+                  placeholder="Within 24 hours"
+                />
               </div>
             </div>
           </div>
 
           <div className="space-y-4 pt-4 border-t">
-            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Contact & Social</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Contact Email</label>
-                <Input value={settings.contact_email || ''} onChange={(e) => handleChange('contact_email', e.target.value)} />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Phone / WhatsApp</label>
-                <Input value={settings.contact_phone || ''} onChange={(e) => handleChange('contact_phone', e.target.value)} />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">LinkedIn URL</label>
-                <Input value={settings.linkedin_url || ''} onChange={(e) => handleChange('linkedin_url', e.target.value)} />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Facebook URL</label>
-                <Input value={settings.facebook_url || ''} onChange={(e) => handleChange('facebook_url', e.target.value)} />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Instagram URL</label>
-                <Input value={settings.instagram_url || ''} onChange={(e) => handleChange('instagram_url', e.target.value)} />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">YouTube URL</label>
-                <Input value={settings.youtube_url || ''} onChange={(e) => handleChange('youtube_url', e.target.value)} />
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-4 pt-4 border-t">
-            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">About Section</h3>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">About Image</label>
-              <ImageUpload value={settings.about_image || ''} onChange={(url) => handleChange('about_image', url)} />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">About Text</label>
-              <Textarea 
-                value={settings.about_text || ''} 
-                onChange={(e) => handleChange('about_text', e.target.value)} 
-                rows={5}
-              />
-            </div>
-          </div>
-
-          <div className="space-y-4 pt-4 border-t">
-            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Bottom CTA Section</h3>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">CTA Headline</label>
-              <Input 
-                value={settings.cta_headline || ''} 
-                onChange={(e) => handleChange('cta_headline', e.target.value)} 
-                placeholder="Ready to Grow Your Business..."
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">CTA Text</label>
-              <Textarea 
-                value={settings.cta_text || ''} 
-                onChange={(e) => handleChange('cta_text', e.target.value)} 
-                rows={2}
-                placeholder="Let's discuss your goals..."
-              />
-            </div>
-          </div>
-
-          <div className="space-y-4 pt-4 border-t">
-            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Footer</h3>
+            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Footer Settings</h3>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Footer About Text</label>
               <Textarea 
@@ -186,7 +184,7 @@ export default function AdminSettings() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Copyright Text</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Copyright Notice</label>
               <Input 
                 value={settings.footer_copyright || ''} 
                 onChange={(e) => handleChange('footer_copyright', e.target.value)} 
@@ -195,7 +193,90 @@ export default function AdminSettings() {
             </div>
           </div>
 
+          <div className="space-y-4 pt-4 border-t">
+            <div>
+              <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Contact Page Display Format (কন্টাক্ট পেজের প্রদর্শন ফরম্যাট)</h3>
+              <p className="text-sm text-slate-500 mt-1">
+                এখানে আপনি নির্ধারণ করতে পারবেন কন্টাক্ট পেজে (ফর্মের পাশে) ইমেইল এবং হোয়াটসঅ্যাপ কিভাবে দেখাবে: শর্ট লেবেল (যেমন শুধু "Email" বা "WhatsApp") নাকি সম্পূর্ণ ঠিকানা/নম্বর। <em>(ফুটার সবসময় পরিচ্ছন্ন রাখতে ফুটারে স্থায়ীভাবে শুধু "Email" ও "WhatsApp" রাখা হয়েছে)</em>।
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+              {/* Email Display Mode */}
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <label className="block text-sm font-bold text-slate-900 mb-2">
+                  Contact Page Email Mode (কন্টাক্ট পেজে ইমেইল)
+                </label>
+                <div className="grid grid-cols-2 gap-2 mb-3">
+                  <button
+                    type="button"
+                    onClick={() => handleChange('contact_email_display', 'short')}
+                    className={`px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border transition-all text-center ${
+                      (settings.contact_email_display || 'short') === 'short'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <span className="block font-bold">Short Label</span>
+                    <span className="text-[11px] opacity-85 block mt-0.5">শুধু "Email" থাকবে</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleChange('contact_email_display', 'full')}
+                    className={`px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border transition-all text-center ${
+                      settings.contact_email_display === 'full'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <span className="block font-bold">Full Address</span>
+                    <span className="text-[11px] opacity-85 block mt-0.5">সম্পূর্ণ ইমেইল শো করবে</span>
+                  </button>
+                </div>
+                <p className="text-xs text-slate-500">
+                  বর্তমান আউটপুট: <span className="font-semibold text-blue-600 break-all">{settings.contact_email_display === 'full' ? (settings.contact_email || 'mehedihasanofficial.mkt@gmail.com') : 'Email'}</span>
+                </p>
+              </div>
+
+              {/* Phone / WhatsApp Display Mode */}
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <label className="block text-sm font-bold text-slate-900 mb-2">
+                  Contact Page WhatsApp Mode (কন্টাক্ট পেজে হোয়াটসঅ্যাপ)
+                </label>
+                <div className="grid grid-cols-2 gap-2 mb-3">
+                  <button
+                    type="button"
+                    onClick={() => handleChange('contact_phone_display', 'short')}
+                    className={`px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border transition-all text-center ${
+                      (settings.contact_phone_display || 'short') === 'short'
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <span className="block font-bold">Short Label</span>
+                    <span className="text-[11px] opacity-85 block mt-0.5">শুধু "WhatsApp" থাকবে</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleChange('contact_phone_display', 'full')}
+                    className={`px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border transition-all text-center ${
+                      settings.contact_phone_display === 'full'
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <span className="block font-bold">Full Number</span>
+                    <span className="text-[11px] opacity-85 block mt-0.5">সম্পূর্ণ নম্বর শো করবে</span>
+                  </button>
+                </div>
+                <p className="text-xs text-slate-500">
+                  বর্তমান আউটপুট: <span className="font-semibold text-emerald-600 break-all">{settings.contact_phone_display === 'full' ? (settings.contact_phone || '+8801895424172') : 'WhatsApp'}</span>
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
+
         <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
           {success ? <span className="text-green-600 font-medium text-sm">Settings saved successfully!</span> : <span />}
           <Button onClick={handleSave} disabled={loading}>

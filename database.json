@@ -13,48 +13,52 @@
       "title": "Meta Ads Management",
       "slug": "meta-ads-management",
       "icon": "Target",
-      "short_description": "Campaign strategy, setup, optimization and scaling.",
-      "benefits": "Full-funnel strategy, audience targeting, creative testing, ROAS optimization.",
+      "short_description": "End-to-end Meta advertising tailored for your business. I handle campaign structure, targeted audience research, creative testing, budget optimization, and scaling to maximize your ROAS and customer acquisition.",
+      "benefits": "Full-Funnel Campaign Setup, Target Audience Research, A/B Creative Testing, ROAS Optimization & Scaling",
       "featured": 1,
       "display_order": 1,
       "active": 1,
-      "created_at": "2026-09-12T09:32:29.177Z"
+      "created_at": "2026-09-12T09:32:29.177Z",
+      "description": "End-to-end Meta advertising tailored for your business. I handle campaign structure, targeted audience research, creative testing, budget optimization, and scaling to maximize your ROAS and customer acquisition."
     },
     {
       "id": 1789205550110,
       "title": "Conversion Tracking",
       "slug": "conversion-tracking",
       "icon": "Activity",
-      "short_description": "Accurate event tracking and conversion measurement.",
-      "benefits": "Pixel setup, standard/custom events, deduplication, accurate data.",
+      "short_description": "Complete setup and audit of Meta Pixel, Google Analytics (GA4), and custom conversion events to track leads, purchases, and user interactions with 100% data precision.",
+      "benefits": "Meta Pixel & GA4 Setup, Custom Purchase & Lead Events, Domain Verification, Event Deduplication",
       "featured": 1,
       "display_order": 2,
       "active": 1,
-      "created_at": "2026-09-12T09:32:29.177Z"
+      "created_at": "2026-09-12T09:32:29.177Z",
+      "description": "Complete setup and audit of Meta Pixel, Google Analytics (GA4), and custom conversion events to track leads, purchases, and user interactions with 100% data precision."
     },
     {
       "id": 1789205549658,
       "title": "Conversion API (CAPI)",
       "slug": "conversion-api",
       "icon": "Server",
-      "short_description": "Server-side tracking implementation to improve data quality.",
-      "benefits": "Bypass ad blockers, improve attribution, higher match rates.",
+      "short_description": "Server-side tracking implementation using Meta Conversions API (CAPI) and Google Tag Manager to bypass ad blockers, overcome iOS privacy restrictions, and improve your event match quality.",
+      "benefits": "Server-Side Cloud Setup, High Event Match Quality (EMQ), Bypass Ad Blockers & iOS Restrictions, Accurate Attribution",
       "featured": 1,
       "display_order": 3,
       "active": 1,
-      "created_at": "2026-09-12T09:32:29.177Z"
+      "created_at": "2026-09-12T09:32:29.177Z",
+      "description": "Server-side tracking implementation using Meta Conversions API (CAPI) and Google Tag Manager to bypass ad blockers, overcome iOS privacy restrictions, and improve your event match quality."
     },
     {
       "id": 1789205550126,
       "title": "Retargeting Campaigns",
       "slug": "retargeting",
       "icon": "Repeat",
-      "short_description": "Re-engage high-intent website visitors and potential customers.",
-      "benefits": "Lower CPA, higher conversion rates, dynamic product ads.",
+      "short_description": "Smart retargeting funnels designed to re-engage website visitors, cart abandoners, and past customers with compelling ad sequences that reduce cost per acquisition (CPA) and boost sales.",
+      "benefits": "Custom Audience Segmentation, Dynamic Catalog Ads, Cart Abandonment Recovery, Lower CPA & Higher Conversions",
       "featured": 0,
       "display_order": 4,
       "active": 1,
-      "created_at": "2026-09-12T09:32:29.177Z"
+      "created_at": "2026-09-12T09:32:29.177Z",
+      "description": "Smart retargeting funnels designed to re-engage website visitors, cart abandoners, and past customers with compelling ad sequences that reduce cost per acquisition (CPA) and boost sales."
     }
   ],
   "portfolio": [
@@ -105,418 +109,6 @@
   "testimonials": [],
   "leads": [],
   "settings": [
-    {
-      "key": "hero_headline",
-      "value": "Turn Ad Spend Into Measurable Business Growth"
-    },
-    {
-      "key": "hero_description",
-      "value": "I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization."
-    },
-    {
-      "key": "about_text",
-      "value": "I am a data-driven Digital Marketer specializing in Meta Ads, Conversion Tracking, and creating scalable advertising strategies."
-    },
-    {
-      "key": "contact_email",
-      "value": "hello@mehedihasan.com"
-    },
-    {
-      "key": "contact_phone",
-      "value": "+1234567890"
-    },
-    {
-      "key": "linkedin_url",
-      "value": "#"
-    },
-    {
-      "key": "facebook_url",
-      "value": "#"
-    },
-    {
-      "key": "instagram_url",
-      "value": "#"
-    },
-    {
-      "key": "youtube_url",
-      "value": "#"
-    },
-    {
-      "key": "whatsapp_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205635922,
-      "created_at": "2026-09-12T09:33:55.658Z",
-      "key": "hero_headline",
-      "value": "Turn Ad Spend Into Measurable Business Growth"
-    },
-    {
-      "id": 1789205636146,
-      "created_at": "2026-09-12T09:33:55.661Z",
-      "key": "hero_description",
-      "value": "I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization."
-    },
-    {
-      "id": 1789205636075,
-      "created_at": "2026-09-12T09:33:55.662Z",
-      "key": "about_text",
-      "value": "I am a data-driven Digital Marketer specializing in Meta Ads, Conversion Tracking, and creating scalable advertising strategies."
-    },
-    {
-      "id": 1789205636640,
-      "created_at": "2026-09-12T09:33:55.663Z",
-      "key": "contact_email",
-      "value": "hello@mehedihasan.com"
-    },
-    {
-      "id": 1789205636436,
-      "created_at": "2026-09-12T09:33:55.663Z",
-      "key": "contact_phone",
-      "value": "+1234567890"
-    },
-    {
-      "id": 1789205636137,
-      "created_at": "2026-09-12T09:33:55.664Z",
-      "key": "linkedin_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205635911,
-      "created_at": "2026-09-12T09:33:55.664Z",
-      "key": "facebook_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205636166,
-      "created_at": "2026-09-12T09:33:55.665Z",
-      "key": "instagram_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205635784,
-      "created_at": "2026-09-12T09:33:55.665Z",
-      "key": "youtube_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205635830,
-      "created_at": "2026-09-12T09:33:55.665Z",
-      "key": "whatsapp_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205636010,
-      "created_at": "2026-09-12T09:33:55.666Z",
-      "key": "site_logo",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789205683437,
-      "created_at": "2026-09-12T09:34:42.601Z",
-      "key": "hero_headline",
-      "value": "Turn Ad Spend Into Measurable Business Growth"
-    },
-    {
-      "id": 1789205683490,
-      "created_at": "2026-09-12T09:34:42.602Z",
-      "key": "hero_description",
-      "value": "I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization."
-    },
-    {
-      "id": 1789205683468,
-      "created_at": "2026-09-12T09:34:42.602Z",
-      "key": "about_text",
-      "value": "I am a data-driven Digital Marketer specializing in Meta Ads, Conversion Tracking, and creating scalable advertising strategies."
-    },
-    {
-      "id": 1789205683332,
-      "created_at": "2026-09-12T09:34:42.602Z",
-      "key": "contact_email",
-      "value": "hello@mehedihasan.com"
-    },
-    {
-      "id": 1789205682673,
-      "created_at": "2026-09-12T09:34:42.603Z",
-      "key": "contact_phone",
-      "value": "+1234567890"
-    },
-    {
-      "id": 1789205682642,
-      "created_at": "2026-09-12T09:34:42.603Z",
-      "key": "linkedin_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205683117,
-      "created_at": "2026-09-12T09:34:42.604Z",
-      "key": "facebook_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205683054,
-      "created_at": "2026-09-12T09:34:42.604Z",
-      "key": "instagram_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205683432,
-      "created_at": "2026-09-12T09:34:42.604Z",
-      "key": "youtube_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205682926,
-      "created_at": "2026-09-12T09:34:42.605Z",
-      "key": "whatsapp_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205683208,
-      "created_at": "2026-09-12T09:34:42.605Z",
-      "key": "site_logo",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789205683555,
-      "created_at": "2026-09-12T09:34:42.605Z",
-      "key": "about_image",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789205983798,
-      "created_at": "2026-09-12T09:39:43.434Z",
-      "key": "hero_headline",
-      "value": "Turn Ad Spend Into Measurable Business Growth"
-    },
-    {
-      "id": 1789205983978,
-      "created_at": "2026-09-12T09:39:43.435Z",
-      "key": "hero_description",
-      "value": "I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization."
-    },
-    {
-      "id": 1789205984345,
-      "created_at": "2026-09-12T09:39:43.436Z",
-      "key": "about_text",
-      "value": "I am a data-driven Digital Marketer specializing in Meta Ads, Conversion Tracking, and creating scalable advertising strategies."
-    },
-    {
-      "id": 1789205984365,
-      "created_at": "2026-09-12T09:39:43.436Z",
-      "key": "contact_email",
-      "value": "mehedihasanofficial.mkt@gmail.com"
-    },
-    {
-      "id": 1789205984265,
-      "created_at": "2026-09-12T09:39:43.437Z",
-      "key": "contact_phone",
-      "value": "+8801895424172"
-    },
-    {
-      "id": 1789205983967,
-      "created_at": "2026-09-12T09:39:43.437Z",
-      "key": "linkedin_url",
-      "value": "https://www.linkedin.com/in/mehedihasanofficial-mkt/"
-    },
-    {
-      "id": 1789205984114,
-      "created_at": "2026-09-12T09:39:43.438Z",
-      "key": "facebook_url",
-      "value": "https://www.facebook.com/mehedihasanofficial.mkt/"
-    },
-    {
-      "id": 1789205983594,
-      "created_at": "2026-09-12T09:39:43.438Z",
-      "key": "instagram_url",
-      "value": "https://www.instagram.com/mehedihasanofficial.mkt/"
-    },
-    {
-      "id": 1789205983514,
-      "created_at": "2026-09-12T09:39:43.438Z",
-      "key": "youtube_url",
-      "value": "https://www.youtube.com/@mehedihasanofficial-mkt"
-    },
-    {
-      "id": 1789205984297,
-      "created_at": "2026-09-12T09:39:43.439Z",
-      "key": "whatsapp_url",
-      "value": "#"
-    },
-    {
-      "id": 1789205984242,
-      "created_at": "2026-09-12T09:39:43.439Z",
-      "key": "site_logo",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789205983691,
-      "created_at": "2026-09-12T09:39:43.440Z",
-      "key": "about_image",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789205984241,
-      "created_at": "2026-09-12T09:39:43.440Z",
-      "key": "site_name",
-      "value": "Mehedi Hasan"
-    },
-    {
-      "id": 1789206738596,
-      "created_at": "2026-09-12T09:52:18.510Z",
-      "key": "hero_headline",
-      "value": "Turn Ad Spend Into Measurable Business Growth"
-    },
-    {
-      "id": 1789206739362,
-      "created_at": "2026-09-12T09:52:18.511Z",
-      "key": "hero_description",
-      "value": "I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization."
-    },
-    {
-      "id": 1789206738535,
-      "created_at": "2026-09-12T09:52:18.512Z",
-      "key": "about_text",
-      "value": "I am a data-driven Digital Marketer specializing in Meta Ads, Conversion Tracking, and creating scalable advertising strategies."
-    },
-    {
-      "id": 1789206739395,
-      "created_at": "2026-09-12T09:52:18.513Z",
-      "key": "contact_email",
-      "value": "mehedihasanofficial.mkt@gmail.com"
-    },
-    {
-      "id": 1789206738618,
-      "created_at": "2026-09-12T09:52:18.514Z",
-      "key": "contact_phone",
-      "value": "+8801895424172"
-    },
-    {
-      "id": 1789206739510,
-      "created_at": "2026-09-12T09:52:18.515Z",
-      "key": "linkedin_url",
-      "value": "https://www.linkedin.com/in/mehedihasanofficial-mkt/"
-    },
-    {
-      "id": 1789206739319,
-      "created_at": "2026-09-12T09:52:18.516Z",
-      "key": "facebook_url",
-      "value": "https://www.facebook.com/mehedihasanofficial.mkt/"
-    },
-    {
-      "id": 1789206739123,
-      "created_at": "2026-09-12T09:52:18.516Z",
-      "key": "instagram_url",
-      "value": "https://www.instagram.com/mehedihasanofficial.mkt/"
-    },
-    {
-      "id": 1789206739455,
-      "created_at": "2026-09-12T09:52:18.517Z",
-      "key": "youtube_url",
-      "value": "https://www.youtube.com/@mehedihasanofficial-mkt"
-    },
-    {
-      "id": 1789206739372,
-      "created_at": "2026-09-12T09:52:18.517Z",
-      "key": "whatsapp_url",
-      "value": "#"
-    },
-    {
-      "id": 1789206738663,
-      "created_at": "2026-09-12T09:52:18.518Z",
-      "key": "site_logo",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789206739284,
-      "created_at": "2026-09-12T09:52:18.518Z",
-      "key": "about_image",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789206739097,
-      "created_at": "2026-09-12T09:52:18.519Z",
-      "key": "site_name",
-      "value": "Mehedi Hasan"
-    },
-    {
-      "id": 1789207003350,
-      "created_at": "2026-09-12T09:56:42.358Z",
-      "key": "hero_headline",
-      "value": "Turn Ad Spend Into Measurable Business Growth"
-    },
-    {
-      "id": 1789207002384,
-      "created_at": "2026-09-12T09:56:42.358Z",
-      "key": "hero_description",
-      "value": "I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization."
-    },
-    {
-      "id": 1789207003347,
-      "created_at": "2026-09-12T09:56:42.359Z",
-      "key": "about_text",
-      "value": "I am a data-driven Digital Marketer specializing in Meta Ads, Conversion Tracking, and creating scalable advertising strategies."
-    },
-    {
-      "id": 1789207003262,
-      "created_at": "2026-09-12T09:56:42.359Z",
-      "key": "contact_email",
-      "value": "mehedihasanofficial.mkt@gmail.com"
-    },
-    {
-      "id": 1789207002826,
-      "created_at": "2026-09-12T09:56:42.360Z",
-      "key": "contact_phone",
-      "value": "+8801895424172"
-    },
-    {
-      "id": 1789207002926,
-      "created_at": "2026-09-12T09:56:42.360Z",
-      "key": "linkedin_url",
-      "value": "https://www.linkedin.com/in/mehedihasanofficial-mkt/"
-    },
-    {
-      "id": 1789207002700,
-      "created_at": "2026-09-12T09:56:42.361Z",
-      "key": "facebook_url",
-      "value": "https://www.facebook.com/mehedihasanofficial.mkt/"
-    },
-    {
-      "id": 1789207003029,
-      "created_at": "2026-09-12T09:56:42.361Z",
-      "key": "instagram_url",
-      "value": "https://www.instagram.com/mehedihasanofficial.mkt/"
-    },
-    {
-      "id": 1789207002729,
-      "created_at": "2026-09-12T09:56:42.362Z",
-      "key": "youtube_url",
-      "value": "https://www.youtube.com/@mehedihasanofficial-mkt"
-    },
-    {
-      "id": 1789207002837,
-      "created_at": "2026-09-12T09:56:42.362Z",
-      "key": "whatsapp_url",
-      "value": "#"
-    },
-    {
-      "id": 1789207003115,
-      "created_at": "2026-09-12T09:56:42.363Z",
-      "key": "site_logo",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789207002835,
-      "created_at": "2026-09-12T09:56:42.363Z",
-      "key": "about_image",
-      "value": "/my-pic-website.png"
-    },
-    {
-      "id": 1789207003344,
-      "created_at": "2026-09-12T09:56:42.364Z",
-      "key": "site_name",
-      "value": "Mehedi Hasan"
-    },
     {
       "id": 1789207011283,
       "created_at": "2026-09-12T09:56:51.231Z",
@@ -594,6 +186,144 @@
       "created_at": "2026-09-12T09:56:51.236Z",
       "key": "site_name",
       "value": "Mehedi Hasan"
+    },
+    {
+      "id": 1789207011303,
+      "created_at": "2026-09-12T09:56:51.236Z",
+      "key": "header_subtitle",
+      "value": "Digital Marketer | Meta Ads & Tracking Specialist"
+    },
+    {
+      "id": 1789207011304,
+      "created_at": "2026-09-12T09:56:51.236Z",
+      "key": "contact_location",
+      "value": "Bangladesh"
+    },
+    {
+      "id": 1789207011305,
+      "created_at": "2026-09-12T09:56:51.236Z",
+      "key": "contact_response_time",
+      "value": "Within 24 hours"
+    },
+    {
+      "id": 1789979115871,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "services_badge",
+      "value": "What I Offer"
+    },
+    {
+      "id": 1789979110584,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "services_title",
+      "value": "Digital Marketing & Tracking Services"
+    },
+    {
+      "id": 1789979117447,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "services_description",
+      "value": "Simple, transparent, results-driven solutions designed to help your business acquire customers and maximize return on ad spend."
+    },
+    {
+      "id": 1789979110917,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "portfolio_badge",
+      "value": "Case Studies & Track Record"
+    },
+    {
+      "id": 1789979116269,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "portfolio_title",
+      "value": "Proven Results"
+    },
+    {
+      "id": 1789979117286,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "portfolio_description",
+      "value": "Explore how I've helped businesses achieve exceptional growth through data-driven advertising and tracking."
+    },
+    {
+      "id": 1789979114788,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "about_badge",
+      "value": "Personal Background & Expertise"
+    },
+    {
+      "id": 1789979112396,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "about_title",
+      "value": "About Mehedi Hasan"
+    },
+    {
+      "id": 1789979117132,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "about_subtitle",
+      "value": "Digital Marketer & Meta Ads Tracking Specialist"
+    },
+    {
+      "id": 1789979109889,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "contact_badge",
+      "value": "Direct Communication & Inquiries"
+    },
+    {
+      "id": 1789979111841,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "contact_page_title",
+      "value": "Let's Work Together"
+    },
+    {
+      "id": 1789979113852,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "contact_page_subtitle",
+      "value": "Ready to scale your business? Fill out the form below and I'll get back to you within 24 hours."
+    },
+    {
+      "id": 1789979115485,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "home_services_title",
+      "value": "How I Can Help You Grow"
+    },
+    {
+      "id": 1789979116180,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "home_services_desc",
+      "value": "Comprehensive digital marketing solutions focused on maximizing your return on investment."
+    },
+    {
+      "id": 1789979115523,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "home_portfolio_title",
+      "value": "Real Client Results"
+    },
+    {
+      "id": 1789979111409,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "home_portfolio_desc",
+      "value": "Real campaigns, real data, and verified return on ad spend."
+    },
+    {
+      "id": 1789979115587,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "home_testimonials_title",
+      "value": "Client Feedback"
+    },
+    {
+      "id": 1789979112344,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "home_testimonials_desc",
+      "value": "Trusted by founders and business owners worldwide."
+    },
+    {
+      "id": 1789979108562,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "home_faqs_title",
+      "value": "Frequently Asked Questions"
+    },
+    {
+      "id": 1789979116202,
+      "created_at": "2026-09-21T08:25:07.819Z",
+      "key": "home_faqs_desc",
+      "value": "Everything you need to know about working together."
     }
   ],
   "faqs": [

@@ -4,9 +4,18 @@ import { X, Upload } from 'lucide-react';
 interface ImageUploadProps {
   value: string;
   onChange: (url: string) => void;
+  hideUrlInput?: boolean;
+  buttonText?: string;
+  helperText?: string;
 }
 
-export function ImageUpload({ value, onChange }: ImageUploadProps) {
+export function ImageUpload({ 
+  value, 
+  onChange, 
+  hideUrlInput = false,
+  buttonText = "Upload Image",
+  helperText
+}: ImageUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -67,23 +76,27 @@ export function ImageUpload({ value, onChange }: ImageUploadProps) {
         </div>
       )}
       <div className="flex flex-col gap-3 mt-1">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-md border border-slate-300 transition-colors"
           >
             <Upload size={16} />
-            Upload Image
+            {buttonText}
           </button>
-          <span className="text-xs text-slate-400">OR</span>
-          <input
-             type="url"
-             value={value && value.startsWith('data:') ? '' : value}
-             onChange={(e) => onChange(e.target.value)}
-             placeholder="Paste image URL here"
-             className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-          />
+          {!hideUrlInput && (
+            <>
+              <span className="text-xs text-slate-400">OR</span>
+              <input
+                 type="url"
+                 value={value && value.startsWith('data:') ? '' : value}
+                 onChange={(e) => onChange(e.target.value)}
+                 placeholder="Paste image URL here"
+                 className="flex h-10 w-full sm:flex-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              />
+            </>
+          )}
         </div>
         <input 
           type="file" 
@@ -93,7 +106,9 @@ export function ImageUpload({ value, onChange }: ImageUploadProps) {
           className="hidden" 
         />
         <p className="text-xs text-slate-500">
-          You can upload an image directly (auto-compressed) or paste a link from any website (like ImgBB, LinkedIn, Facebook).
+          {helperText ? helperText : hideUrlInput 
+            ? "Upload image file directly (PNG, JPG, WebP). Auto-compressed." 
+            : "You can upload an image directly (auto-compressed) or paste a link from any website (like ImgBB, LinkedIn, Facebook)."}
         </p>
       </div>
     </div>

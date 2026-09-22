@@ -4,17 +4,19 @@ import { Mail, Phone, Globe, Building, DollarSign, Trash2 } from 'lucide-react';
 import { Button } from '@/src/components/ui/Button';
 
 interface Lead {
-  id: number;
+  id: number | string;
   name: string;
   email: string;
-  phone: string;
-  business: string;
-  website: string;
-  service: string;
-  budget: string;
+  phone?: string;
+  business?: string;
+  website?: string;
+  service?: string;
+  budget?: string;
   message: string;
   status: string;
-  created_at: string;
+  created_at: string | number;
+  custom_fields?: Record<string, string>;
+  [key: string]: any;
 }
 
 export default function AdminLeads() {
@@ -166,6 +168,25 @@ export default function AdminLeads() {
                   )}
                 </div>
               </div>
+
+              {/* Custom Fields if any */}
+              {selectedLead.custom_fields && Object.keys(selectedLead.custom_fields).length > 0 && (
+                <div className="mb-8 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+                    Additional Form Fields
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    {Object.entries(selectedLead.custom_fields).map(([key, value]) => (
+                      <div key={key} className="bg-white p-2.5 rounded-lg border border-slate-200">
+                        <span className="text-xs text-slate-500 capitalize block mb-0.5 font-medium">
+                          {key.replace(/_/g, ' ')}
+                        </span>
+                        <span className="font-semibold text-slate-800 break-words">{String(value)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div>
                 <h4 className="text-sm font-bold text-slate-900 mb-3 uppercase tracking-wider">Message</h4>

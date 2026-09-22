@@ -1,6 +1,6 @@
 import { apiFetch } from '../../lib/api';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Briefcase, Folders, MessageSquare, Users, Settings, LogOut, HelpCircle } from 'lucide-react';
+import { LayoutDashboard, Briefcase, Folders, MessageSquare, Users, Settings, LogOut, HelpCircle, Home, User, Mail, Type } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 export default function AdminLayout() {
@@ -32,12 +32,16 @@ export default function AdminLayout() {
 
   const navItems = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
-    { name: 'Leads', path: '/admin/leads', icon: Users },
+    { name: 'Home Page', path: '/admin/home', icon: Home },
+    { name: 'Page Headers (হেডলাইন)', path: '/admin/page-headers', icon: Type },
     { name: 'Services', path: '/admin/services', icon: Briefcase },
     { name: 'Portfolio', path: '/admin/portfolio', icon: Folders },
-    { name: 'Feedback', path: '/admin/testimonials', icon: MessageSquare },
+    { name: 'About', path: '/admin/about', icon: User },
+    { name: 'Client Feedback', path: '/admin/testimonials', icon: MessageSquare },
+    { name: 'Contact & Form', path: '/admin/contact', icon: Mail },
     { name: 'FAQs', path: '/admin/faqs', icon: HelpCircle },
-    { name: 'Settings', path: '/admin/settings', icon: Settings },
+    { name: 'Leads', path: '/admin/leads', icon: Users },
+    { name: 'Settings (Header & Footer)', path: '/admin/settings', icon: Settings },
   ];
 
   return (
