@@ -68,23 +68,23 @@
       "title": "YouTube Channel Optimization & SEO",
       "slug": "youtube-channel-optimization-&-seo",
       "client": "MR Garments Accessories",
-      "thumbnail": "/my-pic-website.png",
-      "image": "/my-pic-website.png",
+      "thumbnail": "",
+      "image": "",
       "description": "Improving the structure, branding, discoverability, and overall presentation of a business YouTube channel.",
       "metrics": "Services Provided YouTube Channel Optimization · Channel SEO · Video Optimization · Branding Optimizatio",
       "featured": 0,
       "published": 1,
       "objective": "tghfhgdsgsdfghtr",
       "scope_of_work": "[{\"title\":\"dfgdfhsfdhsd\",\"description\":\"sgdsfhdsfhsdfh\"}]",
-      "before_image": "/my-pic-website.png",
+      "before_image": "",
       "before_text": "dfghdsfh",
-      "seo_image": "/my-pic-website.png",
+      "seo_image": "",
       "seo_text": "dshsdfhsdfhsdghfsgrs",
-      "after_image": "/my-pic-website.png",
+      "after_image": "",
       "after_text": "dsfghsdfhgdfhgasd",
       "approach": "[{\"title\":\"asdgasdg\",\"description\":\"sadgsagas\"}]",
       "why_work_with_me": "[{\"title\":\"sagsag\",\"description\":\"sadgsdagsadg\"}]",
-      "custom_sections": "[{\"title\":\"Before Optimization\",\"text\":\"dfghdsfh\",\"image\":\"/my-pic-website.png\"},{\"title\":\"SEO & Optimization Work\",\"text\":\"dshsdfhsdfhsdghfsgrs\",\"image\":\"/my-pic-website.png\"},{\"title\":\"After Optimization\",\"text\":\"dsfghsdfhgdfhgasd\",\"image\":\"/my-pic-website.png\"}]"
+      "custom_sections": "[{\"title\":\"Before Optimization\",\"text\":\"dfghdsfh\",\"image\":\"\"},{\"title\":\"SEO & Optimization Work\",\"text\":\"dshsdfhsdfhsdghfsgrs\",\"image\":\"\"},{\"title\":\"After Optimization\",\"text\":\"dsfghsdfhgdfhgasd\",\"image\":\"\"}]"
     },
     {
       "id": 1789209349701,
@@ -93,13 +93,13 @@
       "slug": "aaaaaaaaaaaaaaaaaaaaaaa",
       "client": "ssssssssssssss",
       "category": "rrrrrrrrrrrrrrrrrr",
-      "thumbnail": "/my-pic-website.png",
-      "image": "/my-pic-website.png",
+      "thumbnail": "",
+      "image": "",
       "subtitle": "bbbbbbbbbbbbbb",
       "industry": "ccccccccccccccccc",
       "objective": "ssssssiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuuuuuutyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
       "scope_of_work": "[{\"title\":\"dfgdfghthfghdfgh\",\"description\":\"dfhtyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"}]",
-      "custom_sections": "[{\"title\":\"Arju\",\"text\":\"wwwwwwwwwwwwwwwwww\",\"image\":\"/my-pic-website.png\"},{\"title\":\"0000000000000000000000\",\"text\":\"000000003333333333333333333333333333333333\",\"image\":\"/my-pic-website.png\"}]",
+      "custom_sections": "[{\"title\":\"Arju\",\"text\":\"wwwwwwwwwwwwwwwwww\",\"image\":\"\"},{\"title\":\"0000000000000000000000\",\"text\":\"000000003333333333333333333333333333333333\",\"image\":\"\"}]",
       "approach": "[{\"title\":\"00000000000000000000\",\"description\":\"009999999999999999999999999999\"}]",
       "why_work_with_me": "[{\"title\":\"66666666666666666666\",\"description\":\"66555555555555555555555555555555\"}]",
       "featured": 0,
@@ -173,13 +173,19 @@
       "id": 1789207011289,
       "created_at": "2026-09-12T09:56:51.235Z",
       "key": "site_logo",
-      "value": "/my-pic-website.png"
+      "value": "/assets/aistudio/Mehedi_Hasan_Logo_c2de9ed7.png"
+    },
+    {
+      "id": 1789207011290,
+      "created_at": "2026-12-01T23:05:00.000Z",
+      "key": "hero_image",
+      "value": "/assets/aistudio/MY_pic_b5cc58a7.jpeg"
     },
     {
       "id": 1789207011510,
       "created_at": "2026-09-12T09:56:51.236Z",
       "key": "about_image",
-      "value": "/my-pic-website.png"
+      "value": "/assets/aistudio/MY_pic_b5cc58a7.jpeg"
     },
     {
       "id": 1789207011302,
@@ -324,6 +330,42 @@
       "created_at": "2026-09-21T08:25:07.819Z",
       "key": "home_faqs_desc",
       "value": "Everything you need to know about working together."
+    },
+    {
+      "id": 1789979116203,
+      "created_at": "2026-12-01T23:30:00.000Z",
+      "key": "hero_badge",
+      "value": "Dhaka · Bangladesh — Working globally"
+    },
+    {
+      "id": 1789979116204,
+      "created_at": "2026-12-01T23:30:00.000Z",
+      "key": "hero_line_1",
+      "value": "We’re your"
+    },
+    {
+      "id": 1789979116205,
+      "created_at": "2026-12-01T23:30:00.000Z",
+      "key": "hero_line_2",
+      "value": "partners in"
+    },
+    {
+      "id": 1789979116206,
+      "created_at": "2026-12-01T23:30:00.000Z",
+      "key": "hero_cycling_words",
+      "value": "Growth, ROAS, Tracking, Scale"
+    },
+    {
+      "id": 1789979116207,
+      "created_at": "2026-12-01T23:30:00.000Z",
+      "key": "clients_section_title",
+      "value": "Our clients"
+    },
+    {
+      "id": 1789979116208,
+      "created_at": "2026-12-01T23:30:00.000Z",
+      "key": "clients_section_subtitle",
+      "value": "Trusted by ambitious brands and businesses worldwide."
     }
   ],
   "faqs": [
@@ -359,5 +401,6 @@
       "published": 1,
       "created_at": "2026-09-12T09:32:29.178Z"
     }
-  ]
+  ],
+  "clients": []
 }

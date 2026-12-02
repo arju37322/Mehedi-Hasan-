@@ -1,6 +1,6 @@
 import { apiFetch } from '../../lib/api';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Briefcase, Folders, MessageSquare, Users, Settings, LogOut, HelpCircle, Home, User, Mail, Type } from 'lucide-react';
+import { LayoutDashboard, Briefcase, Folders, MessageSquare, Users, Settings, LogOut, HelpCircle, Home, User, Mail, Type, Building2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 export default function AdminLayout() {
@@ -37,6 +37,7 @@ export default function AdminLayout() {
     { name: 'Services', path: '/admin/services', icon: Briefcase },
     { name: 'Portfolio', path: '/admin/portfolio', icon: Folders },
     { name: 'About', path: '/admin/about', icon: User },
+    { name: 'Client Logos (ক্লায়েন্ট)', path: '/admin/clients', icon: Building2 },
     { name: 'Client Feedback', path: '/admin/testimonials', icon: MessageSquare },
     { name: 'Contact & Form', path: '/admin/contact', icon: Mail },
     { name: 'FAQs', path: '/admin/faqs', icon: HelpCircle },

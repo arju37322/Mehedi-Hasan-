@@ -116,6 +116,11 @@ async function startServer() {
     res.json(faqs);
   });
 
+  app.get('/api/clients', async (req, res) => {
+    const clients = await db.all('SELECT * FROM clients WHERE published = 1 ORDER BY display_order ASC, created_at DESC');
+    res.json(clients);
+  });
+
   app.post('/api/leads', async (req, res) => {
     const { name, email, phone, business, website, service, budget, message } = req.body;
     if (!name || !email || !message) return res.status(400).json({ error: 'Required fields missing' });
@@ -168,13 +173,14 @@ async function startServer() {
 
   // --- ADMIN API ROUTES ---
   app.get('/api/admin/dashboard', requireAdmin, async (req, res) => {
-    const [services, portfolio, feedback, leads, newLeads, converted] = await Promise.all([
+    const [services, portfolio, feedback, leads, newLeads, converted, clients] = await Promise.all([
       db.get('SELECT COUNT(*) as c FROM services'),
       db.get('SELECT COUNT(*) as c FROM portfolio'),
       db.get('SELECT COUNT(*) as c FROM testimonials'),
       db.get('SELECT COUNT(*) as c FROM leads'),
       db.get('SELECT COUNT(*) as c FROM leads WHERE status = "New"'),
       db.get('SELECT COUNT(*) as c FROM leads WHERE status = "Converted"'),
+      db.get('SELECT COUNT(*) as c FROM clients'),
     ]);
     const recentLeads = await db.all('SELECT * FROM leads ORDER BY display_order ASC, created_at DESC LIMIT 5');
     res.json({
@@ -184,7 +190,8 @@ async function startServer() {
         feedback: feedback.c,
         leads: leads.c,
         newLeads: newLeads.c,
-        convertedLeads: converted.c
+        convertedLeads: converted.c,
+        clients: clients?.c || 0
       },
       recentLeads
     });
@@ -362,6 +369,35 @@ async function startServer() {
   });
   app.delete('/api/admin/faqs/:id', requireAdmin, async (req, res) => {
     await db.run('DELETE FROM faqs WHERE id = ?', [req.params.id]);
+    res.json({ success: true });
+  });
+
+  // Clients Logos CRUD
+  app.get('/api/admin/clients', requireAdmin, async (req, res) => {
+    const clients = await db.all('SELECT * FROM clients ORDER BY display_order ASC, created_at DESC');
+    res.json(clients);
+  });
+
+  app.post('/api/admin/clients', requireAdmin, async (req, res) => {
+    const { name, logo_url, website_url, logo_style, featured, display_order, published } = req.body;
+    await db.run(
+      'INSERT INTO clients (name, logo_url, website_url, logo_style, featured, display_order, published) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [name, logo_url, website_url || '', logo_style || 'invert', featured ? 1 : 0, display_order || 0, published !== false ? 1 : 0]
+    );
+    res.json({ success: true });
+  });
+
+  app.put('/api/admin/clients/:id', requireAdmin, async (req, res) => {
+    const { name, logo_url, website_url, logo_style, featured, display_order, published } = req.body;
+    await db.run(
+      'UPDATE clients SET name=?, logo_url=?, website_url=?, logo_style=?, featured=?, display_order=?, published=? WHERE id=?',
+      [name, logo_url, website_url || '', logo_style || 'invert', featured ? 1 : 0, display_order || 0, published ? 1 : 0, req.params.id]
+    );
+    res.json({ success: true });
+  });
+
+  app.delete('/api/admin/clients/:id', requireAdmin, async (req, res) => {
+    await db.run('DELETE FROM clients WHERE id = ?', [req.params.id]);
     res.json({ success: true });
   });
 

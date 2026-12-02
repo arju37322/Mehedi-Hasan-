@@ -90,6 +90,21 @@
         "email": { "type": "string" },
         "created_at": { "type": "string" }
       }
+    },
+    "ClientLogo": {
+      "title": "Client Logo",
+      "description": "Client brand logo displayed in the Our Clients showcase",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "logo_url": { "type": "string" },
+        "website_url": { "type": "string" },
+        "logo_style": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "display_order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "created_at": { "type": "number" }
+      }
     }
   },
   "firestore": {
@@ -120,6 +135,10 @@
     "admins": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "List of admin users"
+    },
+    "clients": {
+      "schema": { "$ref": "#/entities/ClientLogo" },
+      "description": "Client brand logos for Our Clients section"
     }
   }
 }

@@ -22,6 +22,7 @@ import AdminSettings from '@/src/pages/admin/AdminSettings';
 import AdminPageHeaders from '@/src/pages/admin/AdminPageHeaders';
 import AdminTestimonials from '@/src/pages/admin/AdminTestimonials';
 import AdminFaqs from '@/src/pages/admin/AdminFaqs';
+import AdminClients from '@/src/pages/admin/AdminClients';
 
 export default function App() {
   return (
@@ -51,6 +52,7 @@ export default function App() {
             <Route path="services" element={<AdminServices />} />
             <Route path="portfolio" element={<AdminPortfolio />} />
             <Route path="testimonials" element={<AdminTestimonials />} />
+            <Route path="clients" element={<AdminClients />} />
             <Route path="faqs" element={<AdminFaqs />} />
             <Route path="page-headers" element={<AdminPageHeaders />} />
             <Route path="settings" element={<AdminSettings />} />

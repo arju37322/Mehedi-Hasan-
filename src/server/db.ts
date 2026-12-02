@@ -24,7 +24,8 @@ export async function getDb() {
       testimonials: [],
       leads: [],
       settings: [],
-      faqs: []
+      faqs: [],
+      clients: []
     };
   }
 
@@ -218,6 +219,10 @@ async function seedDb() {
   // Seed default FAQs if empty
   if (!dbState.faqs) {
     dbState.faqs = [];
+  }
+  if (!dbState.clients) {
+    dbState.clients = [];
+    await saveDb();
   }
   if (dbState.faqs.length === 0) {
     const faqs = [

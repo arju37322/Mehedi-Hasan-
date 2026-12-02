@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Sparkles } from 'lucide-react';
+import { Play } from 'lucide-react';
 
 interface IntroVideoSectionProps {
   title?: string;
@@ -8,6 +8,8 @@ interface IntroVideoSectionProps {
   videoUrl?: string;
   posterUrl?: string;
 }
+
+const DEFAULT_POSTER = '/assets/aistudio/MY_pic_b5cc58a7.jpeg';
 
 export const IntroVideoSection: React.FC<IntroVideoSectionProps> = ({
   title = "Watch My Intro",
@@ -17,7 +19,6 @@ export const IntroVideoSection: React.FC<IntroVideoSectionProps> = ({
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // Helper to extract YouTube embed URL
   const getEmbedUrl = (url?: string) => {
     if (!url) return null;
     try {
@@ -44,47 +45,50 @@ export const IntroVideoSection: React.FC<IntroVideoSectionProps> = ({
   };
 
   const embedUrl = getEmbedUrl(videoUrl);
-  const isDirectVideo = videoUrl && (videoUrl.endsWith('.mp4') || videoUrl.endsWith('.webm') || videoUrl.includes('/uploads/'));
-  
-  // High quality sample presentation / intro video placeholder when no custom video is provided
-  const effectiveDirectVideo = isDirectVideo 
-    ? videoUrl 
-    : (!embedUrl && !videoUrl ? "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" : videoUrl);
+  const isDirectVideo =
+    videoUrl &&
+    (videoUrl.endsWith('.mp4') || videoUrl.endsWith('.webm') || videoUrl.includes('/uploads/'));
+
+  const effectiveDirectVideo = isDirectVideo
+    ? videoUrl
+    : !embedUrl && !videoUrl
+      ? 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
+      : videoUrl;
+
+  const effectivePoster =
+    !posterUrl || posterUrl === '/my-pic-website.png' ? DEFAULT_POSTER : posterUrl;
 
   return (
-    <section className="py-14 sm:py-20 md:py-24 bg-white border-b border-slate-200 relative overflow-hidden">
-      {/* Subtle decorative glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl relative z-10">
-        {/* Section Header matching Screenshot 1 */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-          <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
+    <section className="py-20 sm:py-24 bg-[#ffffff] border-b border-[#a9bddd]/45 relative overflow-hidden">
+      <div className="max-w-[1000px] mx-auto px-5 sm:px-6 relative z-10">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <p className="eyebrow mb-3">Introduction</p>
+          <motion.h2
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl sm:text-4xl md:text-5xl font-black text-emerald-600 tracking-tight font-heading mb-2 sm:mb-3"
+            transition={{ duration: 0.45 }}
+            className="heading-xl mb-3"
           >
             {title}
           </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 15 }}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-base sm:text-lg text-slate-700 font-medium leading-relaxed"
+            transition={{ delay: 0.08, duration: 0.45 }}
+            className="body-lead"
           >
             {subtitle}
           </motion.p>
         </div>
 
-        {/* Video Player Card matching Screenshot 1 */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="relative w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-900 group"
+          transition={{ duration: 0.5 }}
+          className="relative w-full aspect-video rounded-xl overflow-hidden shadow-[0_24px_48px_-20px_rgba(14,31,74,0.35)] border border-[#a9bddd]/50 bg-[#0e1f4a] group"
         >
           {embedUrl ? (
             isPlaying ? (
@@ -96,27 +100,18 @@ export const IntroVideoSection: React.FC<IntroVideoSectionProps> = ({
                 allowFullScreen
               />
             ) : (
-              <div 
+              <div
                 onClick={() => setIsPlaying(true)}
-                className="w-full h-full cursor-pointer relative flex items-center justify-center bg-slate-950"
+                className="w-full h-full cursor-pointer relative flex items-center justify-center bg-[#0e1f4a]"
               >
-                {posterUrl ? (
-                  <img 
-                    src={posterUrl} 
-                    alt={title} 
-                    className="w-full h-full object-cover opacity-80 group-hover:opacity-90 transition-opacity" 
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-gradient-to-tr from-slate-950 via-slate-900 to-slate-800 flex items-center justify-center">
-                    <div className="text-center text-slate-400 p-4">
-                      <Sparkles className="mx-auto mb-2 text-emerald-400 opacity-60" size={32} />
-                      <p className="font-semibold text-white text-lg">Click to Watch Intro</p>
-                      <p className="text-xs text-slate-400 mt-1">High-Definition Video Presentation</p>
-                    </div>
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors" />
-                <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-600 group-hover:bg-emerald-500 text-white flex items-center justify-center shadow-xl transform group-hover:scale-110 transition-all duration-300">
+                <img
+                  src={effectivePoster}
+                  alt={title}
+                  className="w-full h-full object-cover object-top opacity-75 group-hover:opacity-90 group-hover:scale-[1.02] transition-all duration-500"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-[#0e1f4a]/35 group-hover:bg-[#0e1f4a]/20 transition-colors" />
+                <div className="relative z-10 w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-[#e8552e] text-white flex items-center justify-center shadow-xl transform group-hover:scale-110 transition-transform duration-300">
                   <Play size={28} className="fill-white translate-x-0.5" />
                 </div>
               </div>
@@ -126,7 +121,7 @@ export const IntroVideoSection: React.FC<IntroVideoSectionProps> = ({
               controls
               playsInline
               preload="metadata"
-              poster={posterUrl || "/my-pic-website.png"}
+              poster={effectivePoster}
               src={effectiveDirectVideo}
               className="w-full h-full object-cover"
             >

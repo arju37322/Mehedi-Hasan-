@@ -1,6 +1,6 @@
 import { apiFetch } from '../../lib/api';
 import { useEffect, useState } from 'react';
-import { Users, Briefcase, Folders, MessageSquare, ArrowRight } from 'lucide-react';
+import { Users, Briefcase, Folders, Building2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface DashboardData {
@@ -11,6 +11,7 @@ interface DashboardData {
     leads: number;
     newLeads: number;
     convertedLeads: number;
+    clients?: number;
   };
   recentLeads: any[];
 }
@@ -27,10 +28,10 @@ export default function AdminDashboard() {
   if (!data) return <div>Loading dashboard...</div>;
 
   const statCards = [
-    { name: 'Total Leads', value: data.stats.leads, icon: Users, color: 'text-blue-600', bg: 'bg-blue-100' },
-    { name: 'New Leads', value: data.stats.newLeads, icon: Users, color: 'text-green-600', bg: 'bg-green-100' },
-    { name: 'Services', value: data.stats.services, icon: Briefcase, color: 'text-purple-600', bg: 'bg-purple-100' },
-    { name: 'Portfolio Items', value: data.stats.portfolio, icon: Folders, color: 'text-orange-600', bg: 'bg-orange-100' },
+    { name: 'Total Leads', value: data.stats.leads, icon: Users, color: 'text-blue-600', bg: 'bg-blue-100', link: '/admin/leads' },
+    { name: 'Client Logos', value: data.stats.clients ?? 0, icon: Building2, color: 'text-emerald-600', bg: 'bg-emerald-100', link: '/admin/clients' },
+    { name: 'Services', value: data.stats.services, icon: Briefcase, color: 'text-purple-600', bg: 'bg-purple-100', link: '/admin/services' },
+    { name: 'Portfolio Items', value: data.stats.portfolio, icon: Folders, color: 'text-orange-600', bg: 'bg-orange-100', link: '/admin/portfolio' },
   ];
 
   return (
@@ -44,7 +45,7 @@ export default function AdminDashboard() {
         {statCards.map(stat => {
           const Icon = stat.icon;
           return (
-            <div key={stat.name} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center">
+            <Link key={stat.name} to={stat.link} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center hover:border-blue-300 transition-colors">
               <div className={`h-12 w-12 rounded-full ${stat.bg} ${stat.color} flex items-center justify-center mr-4 shrink-0`}>
                 <Icon size={24} />
               </div>
@@ -52,7 +53,7 @@ export default function AdminDashboard() {
                 <p className="text-sm font-medium text-slate-500">{stat.name}</p>
                 <h3 className="text-2xl font-bold text-slate-900">{stat.value}</h3>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

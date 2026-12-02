@@ -5,6 +5,7 @@ import { Input } from '@/src/components/ui/Input';
 import { Textarea } from '@/src/components/ui/Textarea';
 import { ImageUpload } from '@/src/components/ui/ImageUpload';
 import { useSettings } from '@/src/context/SettingsContext';
+import { Link } from 'react-router-dom';
 
 export default function AdminHome() {
   const { settings: globalSettings, updateSettings } = useSettings();
@@ -42,34 +43,63 @@ export default function AdminHome() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Home Page Settings</h1>
-        <p className="text-slate-500 mt-1">Manage the hero section and call-to-action on your home page.</p>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Home Page Settings</h1>
+          <p className="text-slate-500 mt-1">Manage the centered hero section, 3-line cycling headline, intro video, and CTA.</p>
+        </div>
+        <Link
+          to="/admin/clients"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200 text-blue-800 rounded-xl font-semibold text-sm hover:bg-blue-100 transition-colors"
+        >
+          Manage Client Logos (Our Clients) →
+        </Link>
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="p-6 space-y-6">
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Hero Section</h3>
+            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Hero Section (Centered Typography)</h3>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Hero Badge Text</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Location Kicker Text (সাথে ব্লিংকিং ডট দেখাবে)
+              </label>
               <Input 
                 value={settings.hero_badge || ''} 
                 onChange={(e) => handleChange('hero_badge', e.target.value)} 
-                placeholder="Digital Marketer | Meta Ads & Tracking Specialist"
+                placeholder="Dhaka · Bangladesh — Working globally"
               />
             </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Hero Image</label>
-              <ImageUpload value={settings.hero_image || ''} onChange={(url) => handleChange('hero_image', url)} />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Headline Line 1</label>
+                <Input 
+                  value={settings.hero_line_1 || ''} 
+                  onChange={(e) => handleChange('hero_line_1', e.target.value)} 
+                  placeholder="We’re your"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Headline Line 2</label>
+                <Input 
+                  value={settings.hero_line_2 || ''} 
+                  onChange={(e) => handleChange('hero_line_2', e.target.value)} 
+                  placeholder="partners in"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Line 3 Animated Words (কমা দিয়ে আলাদা করুন)
+                </label>
+                <Input 
+                  value={settings.hero_cycling_words || ''} 
+                  onChange={(e) => handleChange('hero_cycling_words', e.target.value)} 
+                  placeholder="Growth, ROAS, Tracking, Scale"
+                />
+              </div>
             </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Hero Headline</label>
-              <Input 
-                value={settings.hero_headline || ''} 
-                onChange={(e) => handleChange('hero_headline', e.target.value)} 
-              />
-            </div>
+
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Hero Description</label>
               <Textarea 
@@ -78,6 +108,19 @@ export default function AdminHome() {
                 rows={3}
               />
             </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                CTA Button Avatar Photo (Book a Free Consultation ও Header বাটনের ছোট গোল ছবি)
+              </label>
+              <ImageUpload
+                value={settings.hero_image || ''}
+                onChange={(url) => handleChange('hero_image', url)}
+                buttonText="Upload Avatar Photo"
+                helperText="খালিদ ফারহানের বাটনের মতো আপনার ছোট গোল প্রোফাইল ছবি।"
+              />
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Primary Button Text</label>

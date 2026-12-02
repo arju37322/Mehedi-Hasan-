@@ -1,17 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  --font-brand: 'Playfair Display', Georgia, serif;
+  --paper: #ffffff;
+  --paper-deep: #f2f5fa;
+  --ink: #1e3a6e;
+  --ink-soft: #5b7cb8;
+  --ink-faint: #a9bddd;
+  --abyss: #0e1f4a;
+  --abyss-2: #14264f;
+  --wave: #3d6bb5;
+  --ember: #e8552e;
+  --gold: #e9b85c;
+
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Fraunces', Georgia, serif;
+  --font-heading: 'Anton', Impact, sans-serif;
+  --font-brand: 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-kf: 0 12px 32px -12px rgba(14, 31, 74, 0.28);
+  --shadow-kf-lg: 0 20px 44px -14px rgba(14, 31, 74, 0.4);
 }
 
-html,
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
 body {
   overflow-x: hidden;
   max-width: 100vw;
   width: 100%;
-  font-family: var(--font-sans);
+  background-color: var(--paper);
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -20,10 +46,459 @@ body {
   box-sizing: border-box;
 }
 
+/* Typography classes matching khalidfarhan.com */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
 .font-brand {
-  font-family: var(--font-brand);
+  font-family: var(--font-serif);
 }
 
 .font-heading {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .display-xl {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-size: clamp(3.4rem, 9vw, 7rem);
+    font-weight: 400;
+    line-height: 0.9;
+  }
+
+  .display-l {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    font-weight: 400;
+    line-height: 0.92;
+  }
+
+  .accent {
+    color: var(--ink-soft);
+  }
+
+  .heading-xl {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-weight: 400;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .heading-lg {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 400;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .body-lead {
+    font-family: var(--font-serif);
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+    line-height: 1.72;
+  }
+
+  .eyebrow {
+    font-family: var(--font-serif);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+}
+
+/* Signature Pill Buttons */
+.btn-kf {
+  font-family: var(--font-serif);
+  letter-spacing: 0;
+  transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out), background 220ms, color 220ms, border-color 220ms;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.btn-kf:hover {
+  transform: translateY(-2px);
+}
+
+.btn-kf-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-kf);
+}
+
+.btn-kf-primary:hover {
+  background: var(--abyss);
+  border-color: var(--abyss);
+  box-shadow: var(--shadow-kf-lg);
+}
+
+.btn-kf-outline {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: transparent;
+}
+
+.btn-kf-outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-kf-outline-white {
+  color: var(--paper);
+  background: transparent;
+  border-color: rgba(242, 235, 220, 0.55);
+}
+
+.btn-kf-outline-white:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.btn-kf-ember {
+  background: var(--ember);
+  color: #ffffff;
+  border-color: var(--ember);
+}
+
+.btn-kf-ember:hover {
+  box-shadow: 0 14px 28px -8px rgba(232, 85, 46, 0.55);
+}
+
+.btn-kf-white {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.btn-kf-white:hover {
+  box-shadow: var(--shadow-kf-lg);
+}
+
+/* Signature Animations from khalidfarhan.com */
+@keyframes drift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-24px) translateX(12px);
+  }
+}
+
+.kf-blob {
+  filter: blur(2px);
+  opacity: 0.38;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  animation: 8s ease-in-out infinite drift;
+  position: absolute;
+}
+
+@keyframes marquee-fwd {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-inner {
+  will-change: transform;
+  align-items: center;
+  width: max-content;
+  animation: 40s linear infinite marquee-fwd;
+  display: flex;
+}
+
+.marquee-inner:hover {
+  animation-play-state: paused;
+}
+
+.hpm-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+/* Halftone Background Texture */
+.kf-halftone {
+  position: relative;
+}
+
+.kf-halftone::after {
+  content: "";
+  opacity: 0.14;
+  background-image: radial-gradient(var(--wave) 1.3px, transparent 1.4px);
+  pointer-events: none;
+  background-size: 11px 11px;
+  position: absolute;
+  inset: 0;
+}
+
+/* What We Do / Interactive Showcase Animations */
+@keyframes wwd-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes d-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes d-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes d-grow-c {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes d-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes d-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.wwd-anim-in {
+  animation: wwd-in 420ms var(--ease-out) both;
+}
+
+.d-line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: d-draw 950ms var(--ease-out) 250ms forwards;
+}
+
+.d-bar {
+  transform-origin: 50% 176px;
+  transform-box: view-box;
+  animation: d-grow 600ms var(--ease-out) both;
+}
+
+.d-dot {
+  opacity: 0;
+  animation: d-pop 320ms var(--ease-out) 1050ms forwards;
+}
+
+.d-funnel {
+  fill: none;
+  stroke: var(--ink-faint);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: d-draw 900ms var(--ease-out) 300ms forwards;
+}
+
+.d-sale {
+  transform-origin: 258px 112px;
+  transform-box: view-box;
+  transform: scale(0);
+  animation: d-grow-c 420ms var(--ease-out) 1000ms forwards;
+}
+
+.d-check {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: d-draw 320ms var(--ease-out) 1300ms forwards;
+}
+
+.d-cursor {
+  fill: var(--paper);
+  animation: d-blink 1s steps(2) infinite;
+}
+
+/* Results Grid Draw Animation */
+.rw-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+}
+
+.rw-tile.in .rw-draw {
+  animation: d-draw 1400ms var(--ease-out) 200ms forwards;
+}
+
+.rw-bars span {
+  transform-origin: bottom;
+}
+
+.rw-tile.in .rw-bars span {
+  animation: d-grow 650ms var(--ease-out) both;
+}
+
+/* Accordion Trigger */
+.kf-accordion-trigger {
+  width: 100%;
+  font-family: var(--font-serif);
+  color: var(--ink);
+  border: none;
+  border-top: 1px dashed var(--ink-faint);
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  transition: opacity 150ms, color 150ms;
+  display: flex;
+}
+
+.kf-accordion-trigger:hover {
+  color: var(--ember);
+}
+
+/* Public Site Overrides for Fraunces Body Copy */
+.public-site {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+.public-site h1,
+.public-site h2,
+.public-site h3,
+.public-site h4 {
+  letter-spacing: -0.01em;
+}
+
+/* Blinking live indicator dot matching khalidfarhan.com */
+@keyframes kf-live-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.18;
+    transform: scale(0.86);
+  }
+}
+
+.kf-live-dot {
+  animation: kf-live-blink 1.1s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Client logo wall hover and mask treatment matching khalidfarhan.com */
+.oc-mark {
+  max-width: 100%;
+  background-color: var(--paper);
+  opacity: 0.82;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: background-color 220ms var(--ease-out), opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.oc-logo-item:hover .oc-mark {
+  background-color: var(--gold);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.oc-logo-invert {
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+  transition: opacity 220ms ease, transform 220ms var(--ease-out);
+}
+
+.oc-logo-item:hover .oc-logo-invert {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.oc-logo-original {
+  opacity: 0.9;
+  transition: opacity 220ms ease, transform 220ms var(--ease-out);
+}
+
+.oc-logo-item:hover .oc-logo-original {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-inner,
+  .kf-blob {
+    animation: none !important;
+  }
 }

@@ -5,6 +5,7 @@ import { Input } from '@/src/components/ui/Input';
 import { Textarea } from '@/src/components/ui/Textarea';
 import { ImageUpload } from '@/src/components/ui/ImageUpload';
 import { useSettings } from '@/src/context/SettingsContext';
+import { BrandMark } from '@/src/components/common/BrandMark';
 import { Link } from 'react-router-dom';
 import { Type, ArrowRight } from 'lucide-react';
 
@@ -62,7 +63,7 @@ export default function AdminSettings() {
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="p-6 space-y-8">
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Header & Branding</h3>
+            <h3 className="text-lg font-bold text-slate-900 border-b pb-2">Header & Footer Branding</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Site Name / Primary Brand</label>
@@ -71,21 +72,29 @@ export default function AdminSettings() {
                   onChange={(e) => handleChange('site_name', e.target.value)} 
                   placeholder="e.g. Mehedi Hasan"
                 />
-                <p className="text-xs text-slate-400 mt-1">Displayed as your main title in the header with stylish typography.</p>
+                <p className="text-xs text-slate-400 mt-1">Displayed alongside your logo in both the Header and Footer.</p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Header Subtitle (হেডারে নামের নিচের লেখা)</label>
-                <Input 
-                  value={settings.header_subtitle || ''} 
-                  onChange={(e) => handleChange('header_subtitle', e.target.value)} 
-                  placeholder="Digital Marketer | Meta Ads & Tracking Specialist"
+                <label className="block text-sm font-medium text-slate-700 mb-1">Brand Logo (Header & Footer)</label>
+                <ImageUpload
+                  value={settings.site_logo || ''}
+                  onChange={(url) => handleChange('site_logo', url)}
+                  autoStripBackground={true}
+                  buttonText="Upload Brand Logo"
+                  helperText="যেকোনো লোগো আপলোড করুন—সলিড ব্যাকগ্রাউন্ড স্বয়ংক্রিয়ভাবে রিমুভ হয়ে হেডার ও ফুটারের রঙের সাথে ম্যাচ হয়ে যাবে।"
                 />
-                <p className="text-xs text-slate-400 mt-1">Displayed directly beneath your name in the header (Screenshot 3).</p>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Header Profile Photo / Avatar</label>
-                <ImageUpload value={settings.site_logo || ''} onChange={(url) => handleChange('site_logo', url)} />
-                <p className="text-xs text-slate-400 mt-1">Circular photo shown next to your name in the header (defaults to your portrait).</p>
+            </div>
+
+            {/* Live Header & Footer Brand Preview */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col gap-2">
+                <span className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Header Live Preview</span>
+                <BrandMark brandName={settings.site_name || 'Mehedi Hasan'} logoUrl={settings.site_logo} variant="header" />
+              </div>
+              <div className="p-4 rounded-xl border border-[#2e4f8c] bg-[#0e1f4a] flex flex-col gap-2">
+                <span className="text-[11px] uppercase tracking-wider text-[#a9bddd] font-semibold">Footer Live Preview</span>
+                <BrandMark brandName={settings.site_name || 'Mehedi Hasan'} logoUrl={settings.site_logo} variant="footer" />
               </div>
             </div>
 

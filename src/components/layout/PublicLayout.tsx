@@ -1,14 +1,16 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
-import { Menu, X, MessageCircle, Mail } from 'lucide-react';
-import { Button } from '@/src/components/ui/Button';
+import { Menu, X, MessageCircle, Mail, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SocialButton } from '../common/SocialButton';
+import { BrandMark } from '../common/BrandMark';
 import { useSettings } from '@/src/context/SettingsContext';
+
+const DEFAULT_PORTRAIT = '/assets/aistudio/MY_pic_b5cc58a7.jpeg';
 
 export default function PublicLayout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { settings, isLoaded } = useSettings();
+  const { settings } = useSettings();
   const location = useLocation();
 
   const navLinks = [
@@ -16,99 +18,105 @@ export default function PublicLayout() {
     { name: 'Services', path: '/services' },
     { name: 'Portfolio', path: '/portfolio' },
     { name: 'About', path: '/about' },
-    { name: 'Client Feedback', path: '/feedback' },
+    { name: 'Feedback', path: '/feedback' },
     { name: 'Contact', path: '/contact' },
   ];
 
-  // Header branding texts
   const brandName = settings.site_name || 'Mehedi Hasan';
-  const headerSubtitle = settings.header_subtitle || settings.hero_badge || 'Digital Marketer | Meta Ads & Tracking Specialist';
-  const avatarImage = settings.site_logo || (isLoaded ? (settings.hero_image || '/my-pic-website.png') : (settings.hero_image || ''));
+
+  const rawPortrait = settings.hero_image;
+  const portraitAvatar =
+    !rawPortrait || rawPortrait === '/my-pic-website.png' ? DEFAULT_PORTRAIT : rawPortrait;
+
   const whatsappNumber = (settings.contact_phone || '+8801895424172').replace(/[^0-9]/g, '');
   const customWhatsappUrl = settings.header_whatsapp_url?.trim();
   const whatsappUrl = customWhatsappUrl
-    ? (customWhatsappUrl.startsWith('http') ? customWhatsappUrl : `https://wa.me/${customWhatsappUrl.replace(/[^0-9]/g, '')}`)
-    : (settings.whatsapp_url || `https://wa.me/${whatsappNumber}`);
+    ? (customWhatsappUrl.startsWith('http')
+        ? customWhatsappUrl
+        : `https://wa.me/${customWhatsappUrl.replace(/[^0-9]/g, '')}`)
+    : settings.whatsapp_url && settings.whatsapp_url !== '#'
+      ? settings.whatsapp_url
+      : `https://wa.me/${whatsappNumber}`;
   const isWhatsappEnabled = (settings.header_whatsapp_enabled ?? 'true') !== 'false';
-  const whatsappButtonText = settings.header_whatsapp_text?.trim() || 'Chat on WhatsApp';
+  const whatsappButtonText = settings.header_whatsapp_text?.trim() || 'Free Consultation';
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-emerald-200 overflow-x-hidden w-full max-w-full">
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/90 backdrop-blur-md transition-all">
-        <div className="container mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-          
-          {/* Header Branding matching Screenshot 3 */}
-          <Link to="/" className="flex items-center gap-3 group text-left min-w-0 pr-2">
-            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 ring-emerald-700/20 border-2 border-white shadow-xs shrink-0 bg-slate-100 flex items-center justify-center">
-              {avatarImage ? (
-                <img 
-                  src={avatarImage} 
-                  alt={brandName} 
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" 
-                />
-              ) : (
-                <div className="w-full h-full bg-emerald-100/70 text-emerald-800 font-bold flex items-center justify-center text-sm">
-                  {brandName ? brandName.charAt(0) : 'M'}
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col justify-center min-w-0">
-              <span className="font-brand font-bold text-lg sm:text-xl md:text-2xl text-emerald-950 group-hover:text-emerald-700 tracking-tight leading-tight transition-colors truncate">
-                {brandName}
-              </span>
-              <span className="font-heading text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-widest text-slate-500 uppercase mt-0.5 truncate leading-none">
-                {headerSubtitle}
-              </span>
-            </div>
-          </Link>
+    <div className="public-site min-h-screen flex flex-col bg-[#ffffff] text-[#1e3a6e] selection:bg-[#e9b85c]/30 overflow-x-hidden w-full max-w-full">
+      {/* Header matching khalidfarhan.com: fixed height 88px, backdrop blur, BrandMark + centered Fraunces links + pill CTA with avatar */}
+      <header className="sticky top-0 z-50 w-full border-b border-[#e2e7f0]/75 bg-white/88 backdrop-blur-md transition-all">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 h-[88px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-6">
+          {/* Zone 1: Brand Lockup (Transparent Color-Matched Logo + Name ONLY) */}
+          <div className="flex items-center justify-start">
+            <Link to="/" className="inline-flex items-center group shrink-0">
+              <BrandMark brandName={brandName} logoUrl={settings.site_logo} variant="header" size="md" />
+            </Link>
+          </div>
 
-          {/* Desktop Navigation + Header WhatsApp & Contact Buttons matching Screenshot 4 */}
-          <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7 font-heading">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className={`text-sm font-semibold transition-colors hover:text-emerald-600 ${
-                  location.pathname === link.path ? 'text-emerald-600' : 'text-slate-600'
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-
-            {isWhatsappEnabled && (
-              <div className="flex items-center pl-1">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm shadow-sm transition-all hover:shadow-md active:scale-95 shrink-0"
-                  title="Chat with Mehedi Hasan on WhatsApp"
+          {/* Zone 2: Centered Single-Line Nav Links matching khalidfarhan.com */}
+          <nav className="hidden lg:flex items-center justify-center gap-[30px]">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className={`relative py-1 text-[0.96rem] font-normal whitespace-nowrap shrink-0 transition-opacity duration-150 ${
+                    isActive
+                      ? 'text-[#1e3a6e] font-semibold'
+                      : 'text-[#1e3a6e] hover:opacity-55'
+                  }`}
                 >
-                  <MessageCircle size={18} className="fill-white/20 shrink-0" />
-                  <span>{whatsappButtonText}</span>
-                </a>
-              </div>
-            )}
+                  {link.name}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#1e3a6e] rounded-full"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center gap-2 lg:hidden">
-            {isWhatsappEnabled && (
+          {/* Zone 3: Pill Action Button with Circular Portrait Avatar (Exact khalidfarhan.com header button) */}
+          <div className="flex items-center justify-end gap-3 shrink-0">
+            {isWhatsappEnabled ? (
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] text-white font-semibold text-xs shadow-xs"
-                title="WhatsApp"
+                className="hidden lg:inline-flex items-center gap-2.5 pl-2.5 pr-[18px] py-2 rounded-full bg-[#1e3a6e] hover:bg-[#0e1f4a] text-white text-[0.83rem] font-medium border border-[#1e3a6e] transition-all duration-200 hover:opacity-90 whitespace-nowrap shrink-0"
+                title={`Chat with ${brandName}`}
               >
-                <MessageCircle size={15} />
-                <span>{whatsappButtonText.length > 12 ? 'WhatsApp' : whatsappButtonText}</span>
+                <span className="w-7 h-7 rounded-full overflow-hidden bg-[#a9bddd] shrink-0">
+                  <img
+                    src={portraitAvatar}
+                    alt={brandName}
+                    className="w-full h-full object-cover object-top"
+                    referrerPolicy="no-referrer"
+                  />
+                </span>
+                <span>{whatsappButtonText}</span>
               </a>
+            ) : (
+              <Link
+                to="/contact"
+                className="hidden lg:inline-flex items-center gap-2.5 pl-2.5 pr-[18px] py-2 rounded-full bg-[#1e3a6e] hover:bg-[#0e1f4a] text-white text-[0.83rem] font-medium border border-[#1e3a6e] transition-all duration-200 hover:opacity-90 whitespace-nowrap shrink-0"
+              >
+                <span className="w-7 h-7 rounded-full overflow-hidden bg-[#a9bddd] shrink-0">
+                  <img
+                    src={portraitAvatar}
+                    alt={brandName}
+                    className="w-full h-full object-cover object-top"
+                    referrerPolicy="no-referrer"
+                  />
+                </span>
+                <span>Book Free Audit</span>
+              </Link>
             )}
+
             <button
-              className="p-2 text-slate-600 hover:text-slate-900 focus:outline-none"
+              className="lg:hidden p-2 text-[#1e3a6e] hover:text-[#e8552e] focus:outline-none rounded-lg"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
             >
@@ -124,34 +132,61 @@ export default function PublicLayout() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-b border-slate-200 bg-white shadow-lg overflow-hidden font-heading"
+            transition={{ duration: 0.2 }}
+            className="lg:hidden border-b border-[#a9bddd]/45 bg-white shadow-lg overflow-hidden"
           >
-            <nav className="flex flex-col p-4 sm:p-6 space-y-3">
+            <nav className="flex flex-col p-5 space-y-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   to={link.path}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`text-base font-semibold py-1.5 ${
-                    location.pathname === link.path ? 'text-emerald-600' : 'text-slate-700'
+                  className={`text-base font-medium py-2 px-2 rounded-lg transition-colors ${
+                    location.pathname === link.path
+                      ? 'text-[#e8552e] bg-[#f2f5fa]'
+                      : 'text-[#1e3a6e] hover:bg-[#f2f5fa]'
                   }`}
                 >
                   {link.name}
                 </Link>
               ))}
-              {isWhatsappEnabled && (
-                <div className="pt-2">
+              <div className="pt-3 border-t border-[#a9bddd]/35">
+                {isWhatsappEnabled ? (
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm shadow-sm transition-all"
+                    className="w-full inline-flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-full bg-[#1e3a6e] hover:bg-[#0e1f4a] text-white font-semibold text-sm shadow-sm transition-all"
                   >
-                    <MessageCircle size={18} />
+                    <span className="w-6 h-6 rounded-full overflow-hidden bg-[#a9bddd] shrink-0">
+                      <img
+                        src={portraitAvatar}
+                        alt={brandName}
+                        className="w-full h-full object-cover object-top"
+                        referrerPolicy="no-referrer"
+                      />
+                    </span>
                     <span>{whatsappButtonText}</span>
                   </a>
-                </div>
-              )}
+                ) : (
+                  <Link
+                    to="/contact"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#1e3a6e] text-white font-semibold text-sm"
+                  >
+                    <span className="w-6 h-6 rounded-full overflow-hidden bg-[#a9bddd] shrink-0">
+                      <img
+                        src={portraitAvatar}
+                        alt={brandName}
+                        className="w-full h-full object-cover object-top"
+                        referrerPolicy="no-referrer"
+                      />
+                    </span>
+                    <span>Book Free Audit</span>
+                    <ArrowRight size={15} />
+                  </Link>
+                )}
+              </div>
             </nav>
           </motion.div>
         )}
@@ -161,109 +196,110 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800 overflow-x-hidden w-full">
-        <div className="container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-emerald-500/40 border border-slate-700 shrink-0 bg-slate-800 flex items-center justify-center">
-                {avatarImage ? (
-                  <img src={avatarImage} alt={brandName} className="w-full h-full object-cover object-top" loading="lazy" />
-                ) : (
-                  <div className="w-full h-full bg-slate-800 text-emerald-400 font-bold flex items-center justify-center text-xs">
-                    {brandName ? brandName.charAt(0) : 'M'}
-                  </div>
+      {/* Editorial Abyss Footer: Logo + Name ONLY (zero subtitle beneath name) */}
+      <footer className="bg-[#0e1f4a] text-[#a9bddd] py-14 sm:py-16 border-t border-[#2e4f8c]/50 overflow-x-hidden w-full kf-halftone">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#2e4f8c]/55">
+            <div className="md:col-span-5 space-y-5">
+              <Link to="/" className="inline-flex items-center group">
+                <BrandMark brandName={brandName} logoUrl={settings.site_logo} variant="footer" size="lg" />
+              </Link>
+              <p className="text-[#a9bddd] max-w-sm leading-relaxed text-sm">
+                {settings.footer_about ||
+                  'Digital Marketer & Meta Ads Tracking Specialist helping businesses scale with accurate data and profitable paid media.'}
+              </p>
+            </div>
+
+            <div className="md:col-span-3">
+              <h4 className="font-display uppercase tracking-wider text-white text-lg mb-4">Navigation</h4>
+              <ul className="space-y-2.5">
+                {navLinks.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      to={link.path}
+                      className="hover:text-[#e9b85c] transition-colors text-sm inline-flex items-center gap-1.5"
+                    >
+                      <span>{link.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="md:col-span-4">
+              <h4 className="font-display uppercase tracking-wider text-white text-lg mb-4">Connect</h4>
+              <div className="flex flex-wrap items-center gap-2.5 mb-5">
+                {(() => {
+                  let socialsList: { platform: string; url: string }[] = [];
+                  if (settings.social_links_list) {
+                    try {
+                      socialsList = JSON.parse(settings.social_links_list)
+                        .filter((s: any) => s.active !== false && s.url && s.url !== '#')
+                        .map((s: any) => ({ platform: s.platform, url: s.url }));
+                    } catch (e) {}
+                  }
+                  if (socialsList.length === 0) {
+                    if (settings.facebook_url && settings.facebook_url !== '#')
+                      socialsList.push({ platform: 'Facebook', url: settings.facebook_url });
+                    if (settings.instagram_url && settings.instagram_url !== '#')
+                      socialsList.push({ platform: 'Instagram', url: settings.instagram_url });
+                    if (settings.linkedin_url && settings.linkedin_url !== '#')
+                      socialsList.push({ platform: 'LinkedIn', url: settings.linkedin_url });
+                    if (settings.youtube_url && settings.youtube_url !== '#')
+                      socialsList.push({ platform: 'YouTube', url: settings.youtube_url });
+                    if (settings.twitter_url && settings.twitter_url !== '#')
+                      socialsList.push({ platform: 'Twitter', url: settings.twitter_url });
+                  }
+
+                  const unique = Array.from(
+                    new Map(socialsList.map((item) => [item.platform.toLowerCase(), item])).values()
+                  );
+                  return unique.map((item, idx) => (
+                    <SocialButton
+                      key={idx}
+                      platform={item.platform}
+                      url={item.url}
+                      variant="dark"
+                      size="md"
+                    />
+                  ));
+                })()}
+              </div>
+              <div className="space-y-2 text-sm">
+                {settings.contact_email && (
+                  <a
+                    href={`mailto:${settings.contact_email}`}
+                    className="flex items-center gap-2 text-[#a9bddd] hover:text-white transition-colors"
+                  >
+                    <Mail size={14} className="text-[#e9b85c] shrink-0" />
+                    <span className="truncate">{settings.contact_email}</span>
+                  </a>
+                )}
+                {settings.contact_phone && (
+                  <a
+                    href={`https://wa.me/${settings.contact_phone.replace(/[^0-9]/g, '')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-[#a9bddd] hover:text-white transition-colors"
+                  >
+                    <MessageCircle size={14} className="text-[#e9b85c] shrink-0" />
+                    <span>{settings.contact_phone}</span>
+                  </a>
                 )}
               </div>
-              <div>
-                <h3 className="text-xl font-bold font-brand text-white">{brandName}</h3>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 font-heading">
-                  {headerSubtitle}
-                </p>
-              </div>
             </div>
-            <p className="text-slate-400 max-w-sm leading-relaxed text-sm">
-              {settings.footer_about || "Digital Marketer & Meta Ads Tracking Specialist helping businesses grow with data-driven strategies."}
+          </div>
+
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a9bddd]/80">
+            <p>
+              {settings.footer_copyright ||
+                `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`}
             </p>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-4 font-heading">Quick Links</h4>
-            <ul className="space-y-2">
-              {navLinks.map(link => (
-                <li key={link.name}>
-                  <Link to={link.path} className="hover:text-emerald-400 transition-colors text-sm">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="min-w-0">
-            <h4 className="font-semibold text-white mb-4 font-heading">Connect</h4>
-            
-            {/* Pure Social Media Logos matching Screenshot 5 (Email & WhatsApp buttons removed from here) */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-6">
-              {(() => {
-                let socialsList: { platform: string; url: string }[] = [];
-                if (settings.social_links_list) {
-                  try {
-                    socialsList = JSON.parse(settings.social_links_list)
-                      .filter((s: any) => s.active !== false && s.url && s.url !== '#')
-                      .map((s: any) => ({ platform: s.platform, url: s.url }));
-                  } catch (e) {}
-                }
-                if (socialsList.length === 0) {
-                  if (settings.facebook_url && settings.facebook_url !== '#') socialsList.push({ platform: 'Facebook', url: settings.facebook_url });
-                  if (settings.instagram_url && settings.instagram_url !== '#') socialsList.push({ platform: 'Instagram', url: settings.instagram_url });
-                  if (settings.linkedin_url && settings.linkedin_url !== '#') socialsList.push({ platform: 'LinkedIn', url: settings.linkedin_url });
-                  if (settings.youtube_url && settings.youtube_url !== '#') socialsList.push({ platform: 'YouTube', url: settings.youtube_url });
-                  if (settings.twitter_url && settings.twitter_url !== '#') socialsList.push({ platform: 'Twitter', url: settings.twitter_url });
-                }
-                
-                // Deduplicate by platform
-                const unique = Array.from(new Map(socialsList.map(item => [item.platform.toLowerCase(), item])).values());
-                return unique.map((item, idx) => (
-                  <SocialButton 
-                    key={idx} 
-                    platform={item.platform} 
-                    url={item.url} 
-                    variant="dark" 
-                    size="md" 
-                  />
-                ));
-              })()}
-            </div>
-          </div>
-        </div>
-
-        {/* Footer Bottom: Copyright on the left/center, Clean professional Email & Phone on the side matching Screenshot 5 */}
-        <div className="container mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
-          <p className="text-slate-500 text-center md:text-left">
-            {settings.footer_copyright || `© ${new Date().getFullYear()} Md Mehedi Hasan. All rights reserved.`}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2 text-slate-400">
-            {settings.contact_email && (
-              <a 
-                href={`mailto:${settings.contact_email}`} 
-                className="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
-                title="Send an email"
-              >
-                <Mail size={14} className="text-emerald-400" />
-                <span>{settings.contact_email}</span>
-              </a>
-            )}
-            {settings.contact_phone && (
-              <a 
-                href={`https://wa.me/${settings.contact_phone.replace(/[^0-9]/g, '')}`} 
-                target="_blank" 
-                rel="noreferrer" 
-                className="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
-                title="Chat on WhatsApp"
-              >
-                <MessageCircle size={14} className="text-emerald-400" />
-                <span>{settings.contact_phone}</span>
-              </a>
-            )}
+            <p className="italic">
+              {settings.contact_location
+                ? `Based in ${settings.contact_location} · Working worldwide`
+                : 'Based in Bangladesh · Working worldwide'}
+            </p>
           </div>
         </div>
       </footer>

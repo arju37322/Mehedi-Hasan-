@@ -1,382 +1,945 @@
 import { apiFetch } from '../../lib/api';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BarChart3, Target, ShieldCheck, Zap, Star, TrendingUp, MousePointerClick, Activity, ChevronDown, Image as ImageIcon, ZoomIn, CheckCircle2 } from 'lucide-react';
-import { Button } from '@/src/components/ui/Button';
-import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Star,
+  ChevronDown,
+  Image as ImageIcon,
+  ZoomIn,
+  CheckCircle2,
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { IntroVideoSection } from '@/src/components/home/IntroVideoSection';
 import { FeedbackScreenshotModal } from '@/src/components/common/FeedbackScreenshotModal';
+import { ClientLogoMark } from '@/src/components/common/ClientLogoMark';
 import { useSettings } from '@/src/context/SettingsContext';
+
+const DEFAULT_CYCLING_WORDS = ['Growth', 'ROAS', 'Tracking', 'Scale'];
+const DEFAULT_PORTRAIT = '/assets/aistudio/MY_pic_b5cc58a7.jpeg';
+
+const MARQUEE_ITEMS = [
+  'Meta Ads Manager',
+  'Conversion API (CAPI)',
+  'Google Analytics 4',
+  'Google Tag Manager',
+  'Server-Side Tracking',
+  'Retargeting Funnels',
+  'ROAS Scaling',
+  'Pixel Deduplication',
+];
+
+const WWD_PILLARS = [
+  {
+    id: 'ads',
+    title: 'Get found & convert',
+    description:
+      'High-intent Meta Ads campaigns structured around creative testing, disciplined audience research, and profitable customer acquisition.',
+  },
+  {
+    id: 'tracking',
+    title: 'Track every conversion',
+    description:
+      'Server-side Conversion API (CAPI), Meta Pixel, and GA4 setups that bypass ad blockers and send clean purchase signals back to the algorithm.',
+  },
+  {
+    id: 'scale',
+    title: 'Retarget & scale',
+    description:
+      'Full-funnel retargeting sequences that recover abandoned carts, lower cost per acquisition, and compound return on ad spend.',
+  },
+];
+
+function AnimatedLedgerStat({
+  target,
+  decimals = 0,
+  suffix = '',
+  label,
+}: {
+  target: number;
+  decimals?: number;
+  suffix?: string;
+  label: string;
+}) {
+  const [val, setVal] = useState(target);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
+          const duration = 1100;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            setVal(target * eased);
+            if (p < 1) requestAnimationFrame(tick);
+            else setVal(target);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target, hasAnimated]);
+
+  return (
+    <div
+      ref={ref}
+      className="flex flex-row sm:flex-col items-baseline sm:items-start justify-between gap-2.5 py-5 sm:py-8 sm:pr-8 border-b sm:border-b-0 border-[#a9bddd] sm:not-first:pl-10 sm:not-first:border-l"
+    >
+      <span className="font-display text-[clamp(2.8rem,7vw,5.6rem)] leading-[0.9] text-[#1e3a6e] tracking-[-0.01em] font-mono-tabular">
+        {decimals > 0 ? val.toFixed(decimals) : Math.round(val)}
+        {suffix && <span className="text-[#e8552e]">{suffix}</span>}
+      </span>
+      <span className="text-sm sm:text-base text-[#5b7cb8] font-medium">{label}</span>
+    </div>
+  );
+}
 
 export default function Home() {
   const { settings } = useSettings();
+  const [clients, setClients] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
+  const [projects, setProjects] = useState<any[]>([]);
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [faqs, setFaqs] = useState<any[]>([]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [selectedScreenshot, setSelectedScreenshot] = useState<any | null>(null);
+  const [wordIndex, setWordIndex] = useState(0);
+  const [wordVisible, setWordVisible] = useState(true);
+  const [activeWwd, setActiveWwd] = useState(0);
+  const [resultsVisible, setResultsVisible] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    apiFetch('/api/services').then(res => res.json()).then(data => setServices(data.slice(0, 4)));
-    apiFetch('/api/testimonials').then(res => res.json()).then(data => setTestimonials(data.slice(0, 3)));
-    apiFetch('/api/faqs').then(res => res.json()).then(setFaqs);
+    apiFetch('/api/clients')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) setClients(data);
+      })
+      .catch(console.error);
+
+    apiFetch('/api/services')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) setServices(data.slice(0, 4));
+      })
+      .catch(console.error);
+
+    apiFetch('/api/portfolio')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) setProjects(data.slice(0, 3));
+      })
+      .catch(console.error);
+
+    apiFetch('/api/testimonials')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) setTestimonials(data.slice(0, 3));
+      })
+      .catch(console.error);
+
+    apiFetch('/api/faqs')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) setFaqs(data);
+      })
+      .catch(console.error);
   }, []);
 
-  return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="relative pt-16 pb-20 sm:pt-24 sm:pb-32 md:pt-36 md:pb-40 overflow-hidden bg-[#0B0F19]">
-        {/* Digital Marketing / Analytics Background Overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)] opacity-40" />
-        
-        {/* Glowing Data/Growth Nodes */}
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-emerald-600/20 blur-[100px] sm:blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-[250px] sm:w-[400px] h-[250px] sm:h-[400px] rounded-full bg-cyan-500/20 blur-[80px] sm:blur-[100px] pointer-events-none" />
-        
-        {/* Decorative Growth Chart SVG */}
-        <div className="absolute right-[10%] top-[20%] opacity-20 pointer-events-none hidden lg:block">
-           <svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-             <path d="M0 250 L100 150 L200 180 L350 50" stroke="#10b981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-             <circle cx="100" cy="150" r="5" fill="#0B0F19" stroke="#10b981" strokeWidth="3"/>
-             <circle cx="200" cy="180" r="5" fill="#0B0F19" stroke="#10b981" strokeWidth="3"/>
-             <circle cx="350" cy="50" r="6" fill="#10b981" className="animate-pulse" />
-           </svg>
-        </div>
+  const cyclingWordsRaw = settings.hero_cycling_words?.trim();
+  const cyclingWords = cyclingWordsRaw
+    ? cyclingWordsRaw
+        .split(',')
+        .map((w) => w.trim())
+        .filter(Boolean)
+    : DEFAULT_CYCLING_WORDS;
+  const effectiveWords = cyclingWords.length > 0 ? cyclingWords : DEFAULT_CYCLING_WORDS;
 
-        <div className="container mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center max-w-6xl mx-auto">
-            <div className="text-left">
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center space-x-2 bg-slate-800/60 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-slate-700/80 shadow-sm mb-5 sm:mb-7 max-w-full"
+  // Exact khalidfarhan.com 3rd-line fade animation: 2200ms cycle, 200ms opacity fade out -> swap -> fade in
+  useEffect(() => {
+    if (effectiveWords.length <= 1) return;
+    let swapTimeout: ReturnType<typeof setTimeout> | undefined;
+    const interval = setInterval(() => {
+      setWordVisible(false);
+      swapTimeout = setTimeout(() => {
+        setWordIndex((prev) => (prev + 1) % effectiveWords.length);
+        setWordVisible(true);
+      }, 200);
+    }, 2200);
+    return () => {
+      clearInterval(interval);
+      if (swapTimeout) clearTimeout(swapTimeout);
+    };
+  }, [effectiveWords.length]);
+
+  // Scroll trigger for Bento Results SVG draw animations
+  useEffect(() => {
+    const el = resultsRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setResultsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const rawPortrait = settings.hero_image;
+  const ctaAvatar =
+    !rawPortrait || rawPortrait === '/my-pic-website.png' ? DEFAULT_PORTRAIT : rawPortrait;
+
+  const heroLine1 = settings.hero_line_1?.trim() || 'We’re your';
+  const heroLine2 = settings.hero_line_2?.trim() || 'partners in';
+  const activeCyclingWord = effectiveWords[wordIndex % effectiveWords.length];
+
+  const featuredClients = clients.filter((c) => Number(c.featured) === 1 || c.featured === true);
+  const standardClients = clients.filter((c) => Number(c.featured) !== 1 && c.featured !== true);
+
+  return (
+    <div className="flex flex-col min-h-screen bg-[#ffffff] text-[#1e3a6e]">
+      {/* 1. HERO SECTION (Exact khalidfarhan.com centered typographic hero with blinking dot, 200ms fade word cycle, & avatar inside primary button) */}
+      <section className="relative bg-[#ffffff] pt-16 pb-14 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-22 overflow-hidden border-b border-[#a9bddd]/45">
+        {/* Drifting Blobs matching khalidfarhan.com */}
+        <span
+          className="kf-blob"
+          style={{
+            width: '220px',
+            height: '220px',
+            background: 'var(--ink-faint)',
+            top: '8%',
+            right: '8%',
+            animationDuration: '9s',
+          }}
+        />
+        <span
+          className="kf-blob"
+          style={{
+            width: '120px',
+            height: '120px',
+            background: 'var(--wave)',
+            bottom: '16%',
+            right: '18%',
+            animationDuration: '7s',
+            animationDelay: '1.5s',
+          }}
+        />
+        <span
+          className="kf-blob"
+          style={{
+            width: '86px',
+            height: '86px',
+            background: 'var(--gold)',
+            top: '36%',
+            left: '7%',
+            animationDuration: '11s',
+            animationDelay: '2.5s',
+          }}
+        />
+
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
+          {/* Centered Single-Column Core matching khalidfarhan.com */}
+          <div className="max-w-[820px] mx-auto flex flex-col items-center text-center gap-6 sm:gap-7">
+            {/* Location / Role Kicker with brisk blinking status dot matching khalidfarhan.com */}
+            <div className="inline-flex items-center justify-center gap-2">
+              <span
+                className="kf-live-dot"
+                style={{
+                  width: '7px',
+                  height: '7px',
+                  borderRadius: '50%',
+                  background: 'var(--ink-soft)',
+                  display: 'inline-block',
+                  flexShrink: 0,
+                  animation: 'kf-live-blink 1.1s ease-in-out infinite',
+                }}
+                aria-hidden="true"
+              />
+              <span
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontStyle: 'italic',
+                  fontSize: '1.05rem',
+                  color: 'var(--ink-soft)',
+                }}
               >
-                <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                <span className="text-xs sm:text-sm font-semibold text-slate-200 font-heading truncate">
-                  {settings.hero_badge || "ROI-Driven Performance Marketing & Web Analytics"}
-                </span>
-              </motion.div>
-              
-              <motion.h1 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-3xl sm:text-4xl md:text-4xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-tight mb-4 sm:mb-6 break-words font-heading"
-              >
-                {settings.hero_headline || "Turn Ad Spend Into Measurable Business Growth"}
-              </motion.h1>
-              
-              <motion.p 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="text-base sm:text-lg md:text-base lg:text-xl text-slate-300 mb-6 sm:mb-8 md:mb-10 max-w-2xl leading-relaxed font-sans"
-              >
-                {settings.hero_description || "I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization."}
-              </motion.p>
-              
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center md:items-stretch lg:items-center gap-3 sm:gap-4 font-heading"
-              >
-                <Button size="lg" className="w-full sm:w-auto md:w-full lg:w-auto text-sm sm:text-base bg-emerald-600 hover:bg-emerald-700 text-white border-0 py-3 sm:py-2.5 whitespace-nowrap font-semibold shadow-lg shadow-emerald-900/30" asChild>
-                  <Link to={settings.hero_cta_1_link || "/contact"}>{settings.hero_cta_1_text || "Book a Free Consultation"}</Link>
-                </Button>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto md:w-full lg:w-auto text-sm sm:text-base border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white py-3 sm:py-2.5 whitespace-nowrap font-semibold" asChild>
-                  <Link to={settings.hero_cta_2_link || "/portfolio"}>{settings.hero_cta_2_text || "View My Portfolio"}</Link>
-                </Button>
-              </motion.div>
+                {settings.hero_badge ||
+                  `${settings.contact_location || 'Dhaka · Bangladesh'} — Working globally`}
+              </span>
             </div>
 
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="relative hidden md:flex justify-center mt-0"
+            {/* 3-line stacked Anton headline with exact khalidfarhan.com 200ms opacity transition */}
+            <h1 style={{ margin: 0 }}>
+              <span className="display-l" style={{ display: 'block' }}>
+                {heroLine1}
+              </span>
+              <span className="display-l" style={{ display: 'block' }}>
+                {heroLine2}
+              </span>
+              <span
+                className="display-l accent"
+                style={{
+                  display: 'block',
+                  color: 'var(--ink-soft)',
+                  opacity: wordVisible ? 1 : 0,
+                  transition: 'opacity 200ms',
+                }}
+              >
+                {activeCyclingWord}
+              </span>
+            </h1>
+
+            <p className="body-lead !text-[#1e3a6e] max-w-[520px] mx-auto">
+              {settings.hero_description ||
+                'I help businesses grow with high-performance Meta Ads, accurate server-side conversion tracking, retargeting and data-driven optimization.'}
+            </p>
+
+            {/* Centered Dual Pill CTAs with small circular portrait inside Primary CTA matching khalidfarhan.com */}
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+              <Link
+                to={settings.hero_cta_1_link || '/contact'}
+                className="btn-kf btn-kf-primary !pl-2.5"
+              >
+                <span className="w-[30px] h-[30px] rounded-full bg-[#a9bddd] shrink-0 overflow-hidden flex items-center justify-center">
+                  <img
+                    src={ctaAvatar}
+                    alt={settings.site_name || 'Mehedi Hasan'}
+                    className="w-full h-full object-cover object-top"
+                    referrerPolicy="no-referrer"
+                  />
+                </span>
+                <span>{settings.hero_cta_1_text || 'Book a Free Consultation'}</span>
+                <ArrowRight size={16} />
+              </Link>
+
+              <Link
+                to={settings.hero_cta_2_link || '/portfolio'}
+                className="btn-kf btn-kf-outline"
+              >
+                <span>{settings.hero_cta_2_text || 'View My Portfolio'}</span>
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Hero Bottom Infinite Marquee Strip matching khalidfarhan.com */}
+          <div className="mt-16 sm:mt-20 pt-6 border-t border-[#a9bddd]/40">
+            <div className="relative w-full overflow-hidden hpm-mask">
+              <div className="marquee-inner gap-10 sm:gap-14 py-1">
+                {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-10 sm:gap-14 shrink-0 text-sm sm:text-base font-medium text-[#5b7cb8]"
+                  >
+                    <span className="whitespace-nowrap">{item}</span>
+                    <span className="text-[#e8552e]" aria-hidden="true">
+                      ·
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. OUR CLIENTS LOGO WALL SECTION ("oc halftone" from khalidfarhan.com, manageable from Admin Dashboard) */}
+      <section className="py-16 sm:py-24 bg-[#0e1f4a] text-white border-b border-[#2e4f8c]/55 kf-halftone overflow-hidden">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
+          {/* Two-column editorial header matching khalidfarhan.com */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-12 items-end pb-8 border-b border-[#a9bddd]/25">
+            <div className="md:col-span-6">
+              <h2 className="heading-xl !text-white m-0">
+                {settings.clients_section_title || 'Our clients'}
+              </h2>
+            </div>
+            <div className="md:col-span-6 md:text-right">
+              <p className="body-lead !text-[#a9bddd] text-base sm:text-lg max-w-[44ch] md:ml-auto m-0">
+                {settings.clients_section_subtitle ||
+                  'Trusted by ambitious brands and businesses worldwide.'}
+              </p>
+            </div>
+          </div>
+
+          {clients.length > 0 ? (
+            <div className="pt-10 sm:pt-12 space-y-10">
+              {/* Featured Top Row (.oc-lead) */}
+              {featuredClients.length > 0 && (
+                <div
+                  className={`flex flex-wrap items-center justify-center sm:justify-between gap-x-10 gap-y-8 ${
+                    standardClients.length > 0 ? 'pb-10 border-b border-[#a9bddd]/20' : ''
+                  }`}
+                >
+                  {featuredClients.map((client) => (
+                    <div key={client.id} className="oc-logo-item inline-flex items-center justify-center px-2 py-1">
+                      {client.website_url ? (
+                        <a
+                          href={client.website_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={client.name}
+                          className="inline-flex items-center justify-center"
+                        >
+                          <ClientLogoMark
+                            name={client.name}
+                            logoUrl={client.logo_url}
+                            logoStyle={client.logo_style}
+                            featured={true}
+                          />
+                        </a>
+                      ) : (
+                        <ClientLogoMark
+                          name={client.name}
+                          logoUrl={client.logo_url}
+                          logoStyle={client.logo_style}
+                          featured={true}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Standard Logo Wall (.oc-rest) */}
+              {standardClients.length > 0 && (
+                <div className="flex flex-wrap items-center justify-center gap-x-12 sm:gap-x-16 gap-y-10">
+                  {standardClients.map((client) => (
+                    <div key={client.id} className="oc-logo-item inline-flex items-center justify-center p-1">
+                      {client.website_url ? (
+                        <a
+                          href={client.website_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={client.name}
+                          className="inline-flex items-center justify-center"
+                        >
+                          <ClientLogoMark
+                            name={client.name}
+                            logoUrl={client.logo_url}
+                            logoStyle={client.logo_style}
+                            featured={false}
+                          />
+                        </a>
+                      ) : (
+                        <ClientLogoMark
+                          name={client.name}
+                          logoUrl={client.logo_url}
+                          logoStyle={client.logo_style}
+                          featured={false}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="pt-10 grid grid-cols-2 sm:grid-cols-4 gap-5">
+              {[1, 2, 3, 4].map((slot) => (
+                <div
+                  key={slot}
+                  className="h-20 rounded-lg border border-dashed border-[#3d6bb5]/60 bg-[#14264f]/50 flex items-center justify-center text-xs uppercase tracking-[0.14em] text-[#a9bddd]/60 px-4 text-center"
+                >
+                  Client Logo {slot}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 3. AUTHORITY POSITIONING & ANIMATED LEDGER ("ap" section from khalidfarhan.com) */}
+      <section className="py-20 sm:py-28 bg-[#ffffff] border-b border-[#a9bddd]/45">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-7"
             >
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-cyan-400/20 rounded-[2rem] blur-2xl transform rotate-3 pointer-events-none" />
-              
-              {/* Floating Element 1 - ROAS */}
-              <motion.div 
-                animate={{ y: [0, -12, 0] }}
-                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                className="absolute top-6 sm:top-10 -left-2 sm:-left-4 lg:-left-8 z-20 bg-slate-800/85 backdrop-blur-md border border-slate-700 p-2.5 sm:p-3.5 lg:p-4 rounded-xl sm:rounded-2xl shadow-xl flex items-center gap-2.5 sm:gap-3.5"
-              >
-                <div className="bg-green-500/20 p-2 rounded-xl">
-                  <TrendingUp className="text-green-400" size={20} />
-                </div>
-                <div>
-                  <div className="text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider mb-0.5">Avg. ROAS</div>
-                  <div className="text-lg sm:text-xl lg:text-2xl font-bold text-white">3.5x<span className="text-green-400 text-sm sm:text-base lg:text-lg">+</span></div>
-                </div>
-              </motion.div>
+              <h2 className="heading-xl max-w-[16ch]">
+                I help businesses turn ad spend into predictable revenue.
+              </h2>
+            </motion.div>
 
-              {/* Floating Element 2 - Conversions */}
-              <motion.div 
-                animate={{ y: [0, 12, 0] }}
-                transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-                className="absolute bottom-6 sm:bottom-12 -right-2 sm:-right-4 lg:-right-8 z-20 bg-slate-800/85 backdrop-blur-md border border-slate-700 p-2.5 sm:p-3.5 lg:p-4 rounded-xl sm:rounded-2xl shadow-xl flex items-center gap-2.5 sm:gap-3.5"
-              >
-                <div className="bg-cyan-500/20 p-2 rounded-xl">
-                  <MousePointerClick className="text-cyan-400" size={20} />
-                </div>
-                <div>
-                  <div className="text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider mb-0.5">Conversions</div>
-                  <div className="text-lg sm:text-xl lg:text-2xl font-bold text-white">+42<span className="text-cyan-400 text-sm sm:text-base lg:text-lg">%</span></div>
-                </div>
-              </motion.div>
-
-              {/* Floating Element 3 - Background Icon */}
-              <motion.div 
-                animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
-                transition={{ repeat: Infinity, duration: 6, ease: "easeInOut", delay: 1 }}
-                className="absolute top-1/3 -right-6 sm:-right-10 z-0 hidden lg:block"
-              >
-                 <Activity className="text-cyan-500/20" size={80} />
-              </motion.div>
-
-              <img 
-                src={settings.hero_image || "/my-pic-website.png"} 
-                alt={settings.site_name || "Mehedi Hasan - Digital Marketing Expert"} 
-                className="relative z-10 w-full max-w-[280px] sm:max-w-xs md:max-w-[320px] lg:max-w-md mx-auto object-contain drop-shadow-[0_0_30px_rgba(6,182,212,0.15)]"
-              />
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="lg:col-span-5 flex flex-col items-start gap-7 pt-1"
+            >
+              <p className="body-lead">
+                {settings.about_text ||
+                  "I don't guess with your budget and I don't hide behind vanity clicks. You work directly with a specialist focused on clean server-side tracking, high-converting creatives, and measurable return on ad spend."}
+              </p>
+              <Link to="/services" className="btn-kf btn-kf-primary">
+                Explore Services <ArrowRight size={16} />
+              </Link>
             </motion.div>
           </div>
-        </div>
-      </section>
 
-      {/* Trust Section */}
-      <section className="py-10 sm:py-16 bg-white border-y border-slate-200">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center">
-            {[
-              { icon: Target, label: "Meta Ads Strategy" },
-              { icon: BarChart3, label: "Conversion Tracking" },
-              { icon: Zap, label: "Data-Driven Optimization" },
-              { icon: ShieldCheck, label: "Performance Focused" }
-            ].map((item, i) => (
-              <motion.div 
-                key={i} 
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="flex flex-col items-center p-2 sm:p-0 group"
-              >
-                <div className="h-11 w-11 sm:h-12 sm:w-12 bg-emerald-50 group-hover:bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 mb-3 sm:mb-4 border border-emerald-100/80 transition-colors">
-                  <item.icon size={22} className="group-hover:scale-110 transition-transform" />
-                </div>
-                <h4 className="font-bold text-xs sm:text-sm md:text-base text-slate-900 break-words font-heading">{item.label}</h4>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-3 mt-14 sm:mt-20 border-t border-[#1e3a6e]">
+            <AnimatedLedgerStat target={3.5} decimals={1} suffix="x+" label="Average client ROAS" />
+            <AnimatedLedgerStat target={99} suffix="%" label="CAPI tracking accuracy" />
+            <AnimatedLedgerStat target={42} suffix="%+" label="Conversion lift" />
           </div>
         </div>
       </section>
 
-      {/* Intro Video Section matching Screenshot 1 */}
+      {/* 4. INTERACTIVE "WHAT I DO" TABBED SHOWCASE ("wwd" section from khalidfarhan.com) */}
+      <section className="py-20 sm:py-28 bg-[#f2f5fa] border-b border-[#a9bddd]/45 overflow-hidden">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+            {/* Left Interactive Display Tabs */}
+            <div className="lg:col-span-6 flex flex-col justify-center">
+              <p className="eyebrow mb-4">What I Do</p>
+              <ol className="list-none m-0 p-0 border-t border-[#1e3a6e]">
+                {WWD_PILLARS.map((pillar, idx) => {
+                  const isActive = activeWwd === idx;
+                  return (
+                    <li key={pillar.id}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveWwd(idx)}
+                        className="w-full text-left py-7 border-b border-[#a9bddd] cursor-pointer group focus:outline-none"
+                      >
+                        <span
+                          className={`block font-display uppercase text-[clamp(2.2rem,4.4vw,3.7rem)] leading-[0.94] transition-all duration-300 ${
+                            isActive
+                              ? 'text-[#1e3a6e] translate-x-2.5'
+                              : 'text-[#a9bddd] group-hover:text-[#1e3a6e]'
+                          }`}
+                        >
+                          {pillar.title}
+                        </span>
+                        <span
+                          className={`block text-[1.02rem] leading-relaxed text-[#4a66a0] max-w-[40ch] overflow-hidden transition-all duration-300 ${
+                            isActive ? 'max-h-36 opacity-100 mt-3.5' : 'max-h-0 opacity-0 mt-0'
+                          }`}
+                        >
+                          {pillar.description}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            {/* Right Animated Stage & Live Services List */}
+            <div className="lg:col-span-6 flex flex-col">
+              <div className="bg-[#ffffff] border border-[#a9bddd] p-6 sm:p-8 shadow-[0_24px_48px_-32px_rgba(14,31,74,0.35)] flex flex-col gap-7 flex-1">
+                {/* Dark Abyss Animated Vector Stage */}
+                <div
+                  key={activeWwd}
+                  className="aspect-[16/10] bg-[#0e1f4a] rounded overflow-hidden flex items-center justify-center p-5 wwd-anim-in"
+                >
+                  {activeWwd === 0 && (
+                    <svg viewBox="0 0 360 210" className="w-full h-full" aria-hidden="true">
+                      <line x1="30" y1="176" x2="330" y2="176" stroke="#2e4f8c" strokeWidth="1.5" />
+                      <line x1="30" y1="130" x2="330" y2="130" stroke="#2e4f8c" strokeWidth="1" strokeDasharray="3 4" />
+                      <line x1="30" y1="84" x2="330" y2="84" stroke="#2e4f8c" strokeWidth="1" strokeDasharray="3 4" />
+                      <rect x="48" y="138" width="28" height="38" rx="3" fill="#3d6bb5" className="d-bar" style={{ animationDelay: '60ms' }} />
+                      <rect x="98" y="114" width="28" height="62" rx="3" fill="#3d6bb5" className="d-bar" style={{ animationDelay: '140ms' }} />
+                      <rect x="148" y="96" width="28" height="80" rx="3" fill="#3d6bb5" className="d-bar" style={{ animationDelay: '220ms' }} />
+                      <rect x="198" y="72" width="28" height="104" rx="3" fill="#5b7cb8" className="d-bar" style={{ animationDelay: '300ms' }} />
+                      <rect x="248" y="48" width="28" height="128" rx="3" fill="#e8552e" className="d-bar" style={{ animationDelay: '380ms' }} />
+                      <path
+                        d="M 62 132 L 112 108 L 162 90 L 212 64 L 262 36 L 308 26"
+                        className="d-line"
+                      />
+                      <circle cx="308" cy="26" r="6" fill="#e9b85c" className="d-dot" />
+                    </svg>
+                  )}
+
+                  {activeWwd === 1 && (
+                    <svg viewBox="0 0 360 210" className="w-full h-full" aria-hidden="true">
+                      <rect x="28" y="24" width="304" height="162" rx="8" fill="#14264f" stroke="#2e4f8c" strokeWidth="1.5" />
+                      <circle cx="48" cy="42" r="4" fill="#e8552e" />
+                      <circle cx="62" cy="42" r="4" fill="#e9b85c" />
+                      <circle cx="76" cy="42" r="4" fill="#5b7cb8" />
+                      <g className="wwd-anim-in">
+                        <rect x="46" y="66" width="130" height="12" rx="3" fill="#3d6bb5" />
+                        <rect x="190" y="66" width="76" height="12" rx="3" fill="#e9b85c" />
+                      </g>
+                      <g className="wwd-anim-in" style={{ animationDelay: '140ms' }}>
+                        <rect x="46" y="92" width="160" height="12" rx="3" fill="#5b7cb8" />
+                        <rect x="220" y="92" width="54" height="12" rx="3" fill="#e8552e" />
+                      </g>
+                      <g className="wwd-anim-in" style={{ animationDelay: '260ms' }}>
+                        <rect x="46" y="118" width="110" height="12" rx="3" fill="#3d6bb5" />
+                        <rect x="168" y="118" width="90" height="12" rx="3" fill="#ffffff" opacity="0.85" />
+                        <rect x="266" y="118" width="7" height="12" className="d-cursor" />
+                      </g>
+                      <circle cx="294" cy="146" r="18" fill="#e8552e" className="d-sale" style={{ transformOrigin: '294px 146px' }} />
+                      <path d="M 286 146 L 292 152 L 303 140" className="d-check" />
+                    </svg>
+                  )}
+
+                  {activeWwd === 2 && (
+                    <svg viewBox="0 0 360 210" className="w-full h-full" aria-hidden="true">
+                      <path
+                        d="M 55 34 L 305 34 L 245 100 L 115 100 Z"
+                        className="d-funnel"
+                      />
+                      <path
+                        d="M 115 108 L 245 108 L 205 162 L 155 162 Z"
+                        className="d-funnel"
+                        style={{ animationDelay: '220ms' }}
+                      />
+                      <circle cx="110" cy="60" r="6" fill="#e9b85c" className="d-dot" style={{ animationDelay: '350ms' }} />
+                      <circle cx="180" cy="68" r="7" fill="#5b7cb8" className="d-dot" style={{ animationDelay: '480ms' }} />
+                      <circle cx="245" cy="58" r="6" fill="#e9b85c" className="d-dot" style={{ animationDelay: '600ms' }} />
+                      <circle cx="180" cy="134" r="20" fill="#e8552e" className="d-sale" style={{ transformOrigin: '180px 134px' }} />
+                      <path d="M 171 134 L 177 140 L 190 127" className="d-check" />
+                    </svg>
+                  )}
+                </div>
+
+                {/* Live Services Directory Links with Rotating Circular Arrows */}
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="eyebrow">
+                      {settings.home_services_title || 'Services & Capabilities'}
+                    </span>
+                    <Link
+                      to="/services"
+                      className="text-xs font-semibold text-[#e8552e] hover:underline"
+                    >
+                      View all →
+                    </Link>
+                  </div>
+                  <ul className="list-none m-0 p-0 flex flex-col">
+                    {services.map((service, idx) => (
+                      <li
+                        key={service.id}
+                        className="wwd-anim-in"
+                        style={{ animationDelay: `${idx * 70}ms` }}
+                      >
+                        <Link
+                          to={`/services/${service.slug || service.id}`}
+                          className={`flex items-center justify-between gap-4 py-4 px-1 border-b border-[#a9bddd] text-[#1e3a6e] hover:pl-3 hover:text-[#e8552e] transition-all duration-200 group ${
+                            idx === 0 ? 'border-t border-t-[#1e3a6e]' : ''
+                          }`}
+                        >
+                          <span className="text-lg sm:text-xl font-medium leading-tight">
+                            {service.title}
+                          </span>
+                          <span className="w-10 h-10 rounded-full border border-[#a9bddd] inline-flex items-center justify-center text-[#1e3a6e] shrink-0 transition-all duration-200 group-hover:bg-[#e8552e] group-hover:border-[#e8552e] group-hover:text-white group-hover:rotate-45">
+                            <ArrowUpRight size={18} />
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. INTRO VIDEO SECTION */}
       {settings.intro_video_enabled !== 'false' && (
-        <IntroVideoSection 
-          title={settings.intro_video_title || "Watch My Intro"}
-          subtitle={settings.intro_video_subtitle || "Learn more about how I can help your business grow"}
+        <IntroVideoSection
+          title={settings.intro_video_title || 'Watch My Intro'}
+          subtitle={
+            settings.intro_video_subtitle || 'Learn more about how I can help your business grow'
+          }
           videoUrl={settings.intro_video_url}
           posterUrl={settings.intro_video_poster}
         />
       )}
 
-      {/* Services Section */}
-      <section className="py-14 sm:py-20 md:py-24 bg-slate-50">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
-              {settings.home_services_title || 'How I Can Help You Grow'}
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600">
-              {settings.home_services_desc || 'Comprehensive digital marketing solutions focused on maximizing your return on investment.'}
-            </p>
+      {/* 6. RESULTS THAT SPEAK FOR THEMSELVES ("rw" Dark Abyss Bento Grid from khalidfarhan.com) */}
+      <section
+        ref={resultsRef}
+        className="py-20 sm:py-28 bg-[#0e1f4a] text-white border-b border-[#2e4f8c]/55 kf-halftone overflow-hidden"
+      >
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="eyebrow !text-[#e9b85c] mb-3">Proof & Impact</p>
+              <h2 className="heading-xl !text-white m-0">
+                {settings.home_portfolio_title || 'Results that speak for themselves'}
+              </h2>
+            </div>
+            <Link to="/portfolio" className="btn-kf btn-kf-outline-white self-start sm:self-auto">
+              All case studies <ArrowRight size={16} />
+            </Link>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {services.map((service, i) => (
-              <motion.div 
-                key={service.id} 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -4 }}
-                className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-2xs hover:shadow-lg hover:border-emerald-300 transition-all group flex flex-col justify-between overflow-hidden"
-              >
-                {service.image_url ? (
-                  <div className="w-full h-40 overflow-hidden bg-slate-100">
-                    <img 
-                      src={service.image_url} 
-                      alt={service.title} 
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" 
-                    />
-                  </div>
-                ) : null}
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    {!service.image_url && (
-                      <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 font-mono font-bold text-sm border border-emerald-100 group-hover:bg-emerald-100 transition-colors">
-                        {String(i + 1).padStart(2, '0')}
-                      </div>
-                    )}
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2.5 group-hover:text-emerald-700 transition-colors">
-                      <Link to={`/services/${service.slug || service.id}`}>
-                        {service.title}
-                      </Link>
-                    </h3>
-                    <p className="text-slate-600 mb-5 text-sm leading-relaxed line-clamp-3">
-                      {service.description || service.short_description}
-                    </p>
-                  </div>
-                  <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <Link 
-                      to={`/contact?service=${encodeURIComponent(service.title)}`} 
-                      className="text-xs font-bold text-emerald-700 hover:text-emerald-800"
-                    >
-                      Get Started
-                    </Link>
-                    <Link 
-                      to={`/services/${service.slug || service.id}`} 
-                      className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-800"
-                    >
-                      Details <ArrowRight size={13} className="ml-1 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+            {/* Tile A: Animated SVG Line Chart */}
+            <Link
+              to="/portfolio"
+              className={`rw-tile ${resultsVisible ? 'in' : ''} md:col-span-6 bg-[#14264f] border border-[#2e4f8c] hover:border-[#e9b85c] rounded-md overflow-hidden flex flex-col transition-all duration-500 ${
+                resultsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+              }`}
+            >
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div className="flex justify-between items-baseline mb-4">
+                  <span className="text-xs uppercase tracking-widest text-[#a9bddd]">
+                    Attributed Purchases
+                  </span>
+                  <strong className="font-display font-normal text-3xl text-white">+180%</strong>
                 </div>
-              </motion.div>
+                <svg viewBox="0 0 320 130" className="w-full h-auto block" aria-hidden="true">
+                  <line x1="10" x2="310" y1="32" y2="32" stroke="#2e4f8c" strokeDasharray="2 4" />
+                  <line x1="10" x2="310" y1="65" y2="65" stroke="#2e4f8c" strokeDasharray="2 4" />
+                  <line x1="10" x2="310" y1="98" y2="98" stroke="#2e4f8c" strokeDasharray="2 4" />
+                  <path
+                    d="M10,110 L60,102 L110,88 L160,72 L210,54 L260,36 L310,18 L310,130 L10,130 Z"
+                    fill="#3d6bb5"
+                    opacity="0.22"
+                  />
+                  <path
+                    d="M10,110 L60,102 L110,88 L160,72 L210,54 L260,36 L310,18"
+                    fill="none"
+                    stroke="#e9b85c"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="rw-draw"
+                  />
+                  <circle cx="310" cy="18" r="5" fill="#e9b85c" />
+                </svg>
+                <div className="flex justify-between text-[11px] text-[#a9bddd] mt-2">
+                  <span>Month 1</span>
+                  <span>Month 6</span>
+                </div>
+              </div>
+              <div className="px-5 py-3.5 border-t border-[#2e4f8c] flex items-center justify-between text-sm">
+                <span className="text-white">E-Commerce Apparel Brand</span>
+                <span className="text-[#e9b85c] inline-flex items-center gap-1">
+                  Meta Ads + CAPI <ArrowUpRight size={14} />
+                </span>
+              </div>
+            </Link>
+
+            {/* Tile B: ROAS Before vs After */}
+            <Link
+              to="/portfolio"
+              style={{ transitionDelay: '90ms' }}
+              className={`rw-tile ${resultsVisible ? 'in' : ''} md:col-span-3 bg-[#14264f] border border-[#2e4f8c] hover:border-[#e9b85c] rounded-md overflow-hidden flex flex-col transition-all duration-500 ${
+                resultsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+              }`}
+            >
+              <div className="p-6 flex-1 flex flex-col items-center justify-center text-center">
+                <span className="text-xs uppercase tracking-widest text-[#a9bddd] mb-4">
+                  Return On Ad Spend
+                </span>
+                <div className="flex items-center gap-3">
+                  <span className="font-display text-3xl text-[#a9bddd] line-through decoration-[#e8552e] decoration-[3px]">
+                    1.4x
+                  </span>
+                  <ArrowRight size={22} className="text-[#e9b85c]" />
+                  <span className="font-display text-5xl text-white leading-none">4.2x</span>
+                </div>
+                <p className="text-sm text-[#a9bddd] mt-4 max-w-[20ch]">
+                  Creative testing & funnel rebuild in 60 days.
+                </p>
+              </div>
+              <div className="px-5 py-3.5 border-t border-[#2e4f8c] flex items-center justify-between text-sm">
+                <span className="text-white">ROAS Lift</span>
+                <span className="text-[#e9b85c] inline-flex items-center gap-1">
+                  Paid Media <ArrowUpRight size={14} />
+                </span>
+              </div>
+            </Link>
+
+            {/* Tile C: Animated Bar Match Quality */}
+            <Link
+              to="/portfolio"
+              style={{ transitionDelay: '160ms' }}
+              className={`rw-tile ${resultsVisible ? 'in' : ''} md:col-span-3 bg-[#14264f] border border-[#2e4f8c] hover:border-[#e9b85c] rounded-md overflow-hidden flex flex-col transition-all duration-500 ${
+                resultsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+              }`}
+            >
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div className="flex justify-between items-baseline mb-4">
+                  <span className="text-xs uppercase tracking-widest text-[#a9bddd]">
+                    Match Quality
+                  </span>
+                  <strong className="font-display font-normal text-3xl text-white">9.4/10</strong>
+                </div>
+                <div className="rw-bars flex items-end gap-2 h-28 pt-2">
+                  {[35, 48, 60, 74, 86, 100].map((h, i) => (
+                    <span
+                      key={i}
+                      style={{
+                        height: `${h}%`,
+                        animationDelay: `${i * 75}ms`,
+                      }}
+                      className={`flex-1 rounded-t-sm ${
+                        i === 5 ? 'bg-[#e8552e]' : 'bg-[#3d6bb5]'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="px-5 py-3.5 border-t border-[#2e4f8c] flex items-center justify-between text-sm">
+                <span className="text-white">Purchase Event</span>
+                <span className="text-[#e9b85c] inline-flex items-center gap-1">
+                  Server CAPI <ArrowUpRight size={14} />
+                </span>
+              </div>
+            </Link>
+
+            {/* Dynamic Case Studies from API */}
+            {projects.map((project, idx) => (
+              <Link
+                key={project.id}
+                to={`/portfolio/${project.slug}`}
+                style={{ transitionDelay: `${(idx + 3) * 70}ms` }}
+                className={`rw-tile ${resultsVisible ? 'in' : ''} md:col-span-4 bg-[#14264f] border border-[#2e4f8c] hover:border-[#e9b85c] rounded-md overflow-hidden flex flex-col group transition-all duration-500 ${
+                  resultsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+                }`}
+              >
+                <div className="p-6 flex-1 flex flex-col justify-between gap-3">
+                  {project.category && (
+                    <span className="text-xs uppercase tracking-widest text-[#e9b85c]">
+                      {project.category}
+                    </span>
+                  )}
+                  <h3 className="text-xl font-semibold text-white group-hover:text-[#e9b85c] transition-colors leading-snug">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-[#a9bddd] line-clamp-2">
+                    {project.description || project.subtitle || project.client}
+                  </p>
+                </div>
+                <div className="px-5 py-3.5 border-t border-[#2e4f8c] flex items-center justify-between text-sm">
+                  <span className="text-white truncate pr-2">{project.client || 'Case Study'}</span>
+                  <span className="text-[#e9b85c] inline-flex items-center gap-1 shrink-0">
+                    Read <ArrowUpRight size={14} />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
+      {/* 7. CLIENT FEEDBACK SECTION */}
       {testimonials.length > 0 && (
-        <section className="py-14 sm:py-20 md:py-24 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
-          <div className="container mx-auto px-4 sm:px-6 relative z-10">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="text-center max-w-2xl mx-auto mb-10 sm:mb-16"
-            >
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/70 border border-emerald-300/60 text-emerald-800 text-xs font-semibold mb-2">
-                <CheckCircle2 size={13} className="text-emerald-600" />
-                <span>{settings.home_testimonials_badge || 'Verified Client Reviews'}</span>
-              </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
-                {settings.home_testimonials_title || 'Client Feedback'}
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600">
-                {settings.home_testimonials_desc || 'See what business owners say about working with me.'}
+        <section className="py-20 sm:py-28 bg-[#ffffff] border-b border-[#a9bddd]/45">
+          <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+              <div>
+                <p className="eyebrow mb-3">
+                  {settings.home_testimonials_badge || 'Verified Client Reviews'}
+                </p>
+                <h2 className="heading-xl m-0">
+                  {settings.home_testimonials_title || 'Client Feedback'}
+                </h2>
+              </div>
+              <p className="body-lead max-w-md">
+                {settings.home_testimonials_desc ||
+                  'Trusted by founders and business owners worldwide.'}
               </p>
-            </motion.div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {testimonials.map((testimonial, idx) => (
-                <motion.div 
-                  key={testimonial.id} 
-                  initial={{ opacity: 0, y: 24 }}
+                <motion.div
+                  key={testimonial.id}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-30px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  whileHover={{ y: -4 }}
-                  className="bg-white p-5 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-emerald-200/80 flex flex-col transition-all overflow-hidden w-full group"
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="bg-[#f2f5fa] p-6 sm:p-7 rounded-xl border border-[#a9bddd]/50 flex flex-col justify-between hover:border-[#1e3a6e] transition-colors group"
                 >
-                  {/* Top: Client Identity & Star Rating Stack */}
-                  <div className="flex items-center gap-3.5 sm:gap-4 mb-4 pb-4 border-b border-slate-100">
-                    {testimonial.photo ? (
-                      <img 
-                        src={testimonial.photo} 
-                        alt={testimonial.client_name} 
-                        className="w-12 h-12 rounded-full object-cover border border-slate-200 shrink-0 shadow-xs group-hover:border-emerald-400 transition-colors" 
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-100 flex items-center justify-center shrink-0">
-                        {testimonial.client_name ? testimonial.client_name.charAt(0).toUpperCase() : 'C'}
-                      </div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <h4 className="font-bold text-slate-900 text-sm sm:text-base leading-snug break-words">
-                          {testimonial.client_name}
-                        </h4>
-                        {testimonial.feedback_image && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-full shrink-0">
-                            <CheckCircle2 size={10} /> Proof
-                          </span>
-                        )}
-                      </div>
-                      {testimonial.company && (
-                        <p className="text-xs text-slate-500 font-medium break-words mt-0.5">
-                          {testimonial.company}
-                        </p>
+                  <div>
+                    <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-[#a9bddd]/40">
+                      {testimonial.photo ? (
+                        <img
+                          src={testimonial.photo}
+                          alt={testimonial.client_name}
+                          className="w-12 h-12 rounded-full object-cover border border-[#a9bddd] shrink-0"
+                          referrerPolicy="no-referrer"
+                        />
+                      ) : (
+                        <div className="w-12 h-12 rounded-full bg-[#1e3a6e] text-white font-bold flex items-center justify-center shrink-0">
+                          {testimonial.client_name
+                            ? testimonial.client_name.charAt(0).toUpperCase()
+                            : 'C'}
+                        </div>
                       )}
-                      <div className="flex items-center gap-0.5 text-yellow-400 mt-1.5" title={`${testimonial.rating !== undefined ? testimonial.rating : 5} stars`}>
-                        {[1, 2, 3, 4, 5].map((starVal) => (
-                          <Star
-                            key={starVal}
-                            size={14}
-                            className={starVal <= (testimonial.rating !== undefined ? testimonial.rating : 5) ? "text-yellow-400 fill-yellow-400" : "text-slate-200"}
-                          />
-                        ))}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <h4 className="font-bold text-[#1e3a6e] text-base leading-snug truncate">
+                            {testimonial.client_name}
+                          </h4>
+                          {testimonial.feedback_image && (
+                            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#e8552e] shrink-0">
+                              <CheckCircle2 size={12} /> Proof
+                            </span>
+                          )}
+                        </div>
+                        {testimonial.company && (
+                          <p className="text-xs text-[#5b7cb8] truncate mt-0.5">
+                            {testimonial.company}
+                          </p>
+                        )}
+                        <div className="flex items-center gap-0.5 mt-1">
+                          {[1, 2, 3, 4, 5].map((starVal) => (
+                            <Star
+                              key={starVal}
+                              size={13}
+                              className={
+                                starVal <=
+                                (testimonial.rating !== undefined ? testimonial.rating : 5)
+                                  ? 'text-[#e9b85c] fill-[#e9b85c]'
+                                  : 'text-[#a9bddd]'
+                              }
+                            />
+                          ))}
+                        </div>
                       </div>
                     </div>
+
+                    <p className="text-[#1e3a6e] leading-relaxed italic text-base mb-4">
+                      "{testimonial.feedback}"
+                    </p>
                   </div>
 
-                  {/* Feedback Quote */}
-                  <p className="text-slate-700 leading-relaxed italic text-sm md:text-base flex-1 break-words mb-3">
-                    "{testimonial.feedback}"
-                  </p>
-
-                  {/* Optional Feedback Screenshot Preview */}
                   {testimonial.feedback_image && (
-                    <div className="mt-2 pt-3 border-t border-slate-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-1 text-xs font-semibold text-slate-700">
-                          <ImageIcon size={13} className="text-emerald-600" />
-                          <span>Proof Screenshot</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setSelectedScreenshot({
+                    <div className="pt-3 border-t border-[#a9bddd]/40">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedScreenshot({
                             imageUrl: testimonial.feedback_image,
                             clientName: testimonial.client_name,
                             company: testimonial.company,
-                            rating: testimonial.rating
-                          })}
-                          className="text-xs font-semibold text-emerald-600 hover:text-emerald-800 inline-flex items-center gap-1 hover:underline transition-colors"
-                        >
-                          <ZoomIn size={12} /> View Screenshot
-                        </button>
-                      </div>
-
-                      <div 
-                        onClick={() => setSelectedScreenshot({
-                          imageUrl: testimonial.feedback_image,
-                          clientName: testimonial.client_name,
-                          company: testimonial.company,
-                          rating: testimonial.rating
-                        })}
-                        className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 group/shot cursor-pointer max-h-36 flex items-center justify-center transition-all hover:border-emerald-400"
+                            rating: testimonial.rating,
+                          })
+                        }
+                        className="text-xs font-semibold text-[#e8552e] hover:underline inline-flex items-center gap-1.5"
                       >
-                        <img 
-                          src={testimonial.feedback_image} 
-                          alt={`Feedback proof screenshot from ${testimonial.client_name}`}
-                          className="w-full h-auto max-h-36 object-cover object-top opacity-95 group-hover/shot:opacity-100 group-hover/shot:scale-102 transition-all duration-300"
-                        />
-                        <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/shot:opacity-100 transition-opacity flex items-center justify-center">
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-slate-900/80 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
-                            <ZoomIn size={12} /> Click to enlarge
-                          </span>
-                        </div>
-                      </div>
+                        <ImageIcon size={13} />
+                        <span>View Proof Screenshot</span>
+                        <ZoomIn size={12} />
+                      </button>
                     </div>
                   )}
                 </motion.div>
@@ -386,112 +949,86 @@ export default function Home() {
         </section>
       )}
 
-      {/* Process Section */}
-      <section className="py-14 sm:py-20 md:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center max-w-2xl mx-auto mb-10 sm:mb-16"
-          >
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">Proven Workflow</h2>
-            <p className="text-base sm:text-lg text-slate-600">A systematic approach to building and scaling profitable ad campaigns.</p>
-          </motion.div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {[
-              { num: "01", title: "Discovery", desc: "Understand your business, goals, offer, and target audience." },
-              { num: "02", title: "Strategy", desc: "Develop a custom advertising and comprehensive tracking strategy." },
-              { num: "03", title: "Launch", desc: "Build campaigns, implement tracking, and deploy creatives." },
-              { num: "04", title: "Optimize", desc: "Analyze performance data and continuously improve results." }
-            ].map((step, i) => (
-              <motion.div 
-                key={i} 
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
-                className="relative group p-4 rounded-2xl transition-all hover:bg-slate-50"
-              >
-                <div className="text-5xl sm:text-6xl font-black text-slate-100 group-hover:text-emerald-100 transition-colors mb-2 sm:mb-4">{step.num}</div>
-                <h4 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">{step.title}</h4>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">{step.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
+      {/* 8. FAQ ACCORDION (Dashed Editorial Style matching khalidfarhan.com) */}
       {faqs.length > 0 && (
-        <section className="py-14 sm:py-20 md:py-24 bg-slate-50 border-t border-slate-200">
-          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="text-center mb-10 sm:mb-16"
-            >
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-3 sm:mb-4">
+        <section className="py-20 sm:py-28 bg-[#f2f5fa] border-b border-[#a9bddd]/45">
+          <div className="max-w-[820px] mx-auto px-5 sm:px-6">
+            <div className="mb-12">
+              <p className="eyebrow mb-3">Questions & Answers</p>
+              <h2 className="heading-xl mb-3">
                 {settings.home_faqs_title || 'Frequently Asked Questions'}
               </h2>
-              <p className="text-base sm:text-lg text-slate-600">
-                {settings.home_faqs_desc || "Got questions? I've got answers."}
+              <p className="body-lead">
+                {settings.home_faqs_desc || 'Everything you need to know about working together.'}
               </p>
-            </motion.div>
-            
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <div key={faq.id} className="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                  <button 
-                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                    className="w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex justify-between items-center focus:outline-none focus:bg-slate-50 hover:bg-slate-50 transition-colors"
-                  >
-                    <span className="font-bold text-slate-900 pr-4 text-sm sm:text-base">{faq.question}</span>
-                    <ChevronDown className={`shrink-0 text-slate-400 transition-transform duration-300 ${openFaq === index ? 'rotate-180' : ''}`} />
-                  </button>
-                  {openFaq === index && (
-                    <div className="px-5 pb-4 sm:px-6 sm:pb-5 text-slate-600 text-sm sm:text-base">
-                      <div className="pt-2 border-t border-slate-100 mt-2 leading-relaxed">
-                        {faq.answer}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
+            </div>
+
+            <div className="border-b border-dashed border-[#a9bddd]">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div key={faq.id}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      className="kf-accordion-trigger"
+                    >
+                      <span className="pr-4">{faq.question}</span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-[#5b7cb8] transition-transform duration-300 ${
+                          isOpen ? 'rotate-180 text-[#e8552e]' : ''
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pb-6 text-[#5b7cb8] text-base leading-relaxed">
+                            {faq.answer}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
       )}
 
-      {/* CTA Section */}
-      <section className="py-14 sm:py-20 md:py-24 bg-slate-900 text-center px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
-            {settings.cta_headline || "Ready to Grow Your Business With Smarter Digital Marketing?"}
+      {/* 9. BOTTOM CTA SECTION */}
+      <section className="py-20 sm:py-28 bg-[#0e1f4a] text-center px-5 sm:px-6 kf-halftone relative overflow-hidden">
+        <div className="max-w-3xl mx-auto relative z-10">
+          <p className="eyebrow !text-[#e9b85c] mb-4">Let's Get Started</p>
+          <h2 className="display-l !text-white mb-6">
+            {settings.cta_headline || 'Ready to Grow With Smarter Digital Marketing?'}
           </h2>
-          <p className="text-base sm:text-lg text-slate-300 mb-8 sm:mb-10 leading-relaxed">
-            {settings.cta_text || "Let's discuss your goals and find the right advertising and tracking strategy for your business."}
+          <p className="body-lead !text-[#a9bddd] mb-10 max-w-xl mx-auto">
+            {settings.cta_text ||
+              "Let's discuss your goals and build an advertising and tracking system that pays for itself."}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 font-heading">
-            <Button size="lg" className="w-full sm:w-auto bg-white text-slate-900 hover:bg-slate-100 font-semibold py-3 sm:py-2.5 shadow-md" asChild>
-              <Link to={settings.cta_btn_1_link || "/contact"}>
-                {settings.cta_btn_1_text || "Book a Free Consultation"}
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" className="w-full sm:w-auto text-white border-slate-700 hover:bg-slate-800 font-semibold py-3 sm:py-2.5" asChild>
-              <Link to={settings.cta_btn_2_link || "/contact"}>
-                {settings.cta_btn_2_text || "Send a Message"}
-              </Link>
-            </Button>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link to={settings.cta_btn_1_link || '/contact'} className="btn-kf btn-kf-ember">
+              {settings.cta_btn_1_text || 'Book a Free Consultation'} <ArrowRight size={16} />
+            </Link>
+            <Link
+              to={settings.cta_btn_2_link || '/contact'}
+              className="btn-kf btn-kf-outline-white"
+            >
+              {settings.cta_btn_2_text || 'Send a Message'}
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Screenshot Lightbox Modal */}
       <FeedbackScreenshotModal
         isOpen={Boolean(selectedScreenshot)}
         onClose={() => setSelectedScreenshot(null)}
