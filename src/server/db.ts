@@ -182,9 +182,9 @@ async function seedDb() {
   // Seed default settings
   if (dbState.settings.length === 0) {
     const defaultSettings = [
-      ['hero_headline', 'Turn Ad Spend Into Measurable Business Growth'],
-      ['hero_description', 'I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization.'],
-      ['about_text', 'I am a data-driven Digital Marketer specializing in Meta Ads, Conversion Tracking, and creating scalable advertising strategies.'],
+      ['hero_headline', 'Scale Revenue With Smarter Facebook Ads & Conversion API'],
+      ['hero_description', 'I help e-commerce brands and service businesses cut wasted ad spend and scale profitable sales with Facebook Ads powered by accurate server-side Conversion API (CAPI) tracking.'],
+      ['about_text', 'Most ad accounts waste 25–35% of their budget because browser pixels miss iOS and ad-blocked purchases. I rebuild your tracking foundation with server-side Conversion API (CAPI) first—then launch and scale Facebook Ads trained on real revenue.'],
       ['contact_email', 'hello@mehedihasan.com'],
       ['contact_phone', '+1234567890'],
       ['linkedin_url', '#'],
@@ -202,10 +202,10 @@ async function seedDb() {
   // Seed default services if empty
   if (dbState.services.length === 0) {
     const services = [
-      ['Meta Ads Management', 'meta-ads-management', 'Target', 'Campaign strategy, setup, optimization and scaling.', 'Full-funnel strategy, audience targeting, creative testing, ROAS optimization.', 1, 1],
-      ['Conversion Tracking', 'conversion-tracking', 'Activity', 'Accurate event tracking and conversion measurement.', 'Pixel setup, standard/custom events, deduplication, accurate data.', 1, 2],
-      ['Conversion API (CAPI)', 'conversion-api', 'Server', 'Server-side tracking implementation to improve data quality.', 'Bypass ad blockers, improve attribution, higher match rates.', 1, 3],
-      ['Retargeting Campaigns', 'retargeting', 'Repeat', 'Re-engage high-intent website visitors and potential customers.', 'Lower CPA, higher conversion rates, dynamic product ads.', 0, 4]
+      ['Facebook Ads Management', 'facebook-ads-management', 'Target', 'Full-funnel Facebook campaign strategy, creative testing, and ROAS scaling.', 'Full-funnel strategy, audience targeting, creative testing, ROAS optimization.', 1, 1],
+      ['Meta Pixel & Conversion Tracking', 'conversion-tracking', 'Activity', 'Accurate browser & custom event tracking with deduplication.', 'Pixel setup, standard/custom events, deduplication, accurate data.', 1, 2],
+      ['Conversion API (CAPI) Setup', 'conversion-api', 'Server', 'Server-side tracking via GTM server container to lift Event Match Quality.', 'Bypass ad blockers, improve attribution, higher Event Match Quality (EMQ).', 1, 3],
+      ['Facebook Retargeting & Scaling', 'retargeting', 'Repeat', 'Re-engage high-intent website visitors and cart abandoners with dynamic ads.', 'Lower CPA, higher conversion rates, dynamic catalog ads.', 0, 4]
     ];
     for (const [title, slug, icon, short_desc, benefits, featured, order] of services) {
       dbState.services.push({
@@ -226,10 +226,10 @@ async function seedDb() {
   }
   if (dbState.faqs.length === 0) {
     const faqs = [
-      ['What services do you offer?', 'I specialize in Meta Ads Management, Conversion Tracking, and Retargeting campaigns tailored to help businesses grow and maximize ROI.', 1, 1],
+      ['What services do you offer?', 'I specialize in Facebook Ads Management, Meta Pixel & Server-Side Conversion API (CAPI) Setup, and Retargeting campaigns built to maximize your ROAS and data accuracy.', 1, 1],
       ['Do you offer guarantees on ad performance?', 'While I cannot guarantee specific ROAS or conversions due to market variables, I do guarantee data-driven strategies, rigorous testing, and continuous optimization to achieve the best possible results.', 2, 1],
       ['What is your minimum ad spend requirement?', 'I typically work with clients who have a minimum monthly ad budget of $500, though this can vary based on your specific goals and industry.', 3, 1],
-      ['How do you track conversions?', 'I implement both browser-side (Meta Pixel) and server-side tracking (Conversion API) to ensure accurate data collection, better attribution, and improved ad optimization.', 4, 1]
+      ['How do you track conversions?', 'I implement both browser-side (Meta Pixel) and server-side tracking (Facebook Conversion API) to ensure accurate data collection, better attribution, and improved ad optimization.', 4, 1]
     ];
     for (const [question, answer, display_order, published] of faqs) {
       dbState.faqs.push({

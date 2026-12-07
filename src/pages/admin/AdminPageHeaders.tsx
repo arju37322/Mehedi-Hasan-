@@ -12,7 +12,7 @@ import {
 export default function AdminPageHeaders() {
   const { settings: globalSettings, updateSettings } = useSettings();
   const [settings, setSettings] = useState<Record<string, string>>(globalSettings);
-  const [activeTab, setActiveTab] = useState<'services' | 'portfolio' | 'about' | 'contact' | 'home'>('services');
+  const [activeTab, setActiveTab] = useState<'services' | 'portfolio' | 'about' | 'feedback' | 'contact' | 'home'>('services');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -50,6 +50,7 @@ export default function AdminPageHeaders() {
     { id: 'services', label: 'Services Page', icon: Briefcase, path: '/services' },
     { id: 'portfolio', label: 'Portfolio Page', icon: Folders, path: '/portfolio' },
     { id: 'about', label: 'About Page', icon: User, path: '/about' },
+    { id: 'feedback', label: 'Feedback Page', icon: Sparkles, path: '/feedback' },
     { id: 'contact', label: 'Contact Page', icon: Mail, path: '/contact' },
     { id: 'home', label: 'Home Page Sections', icon: Home, path: '/' },
   ];
@@ -141,12 +142,12 @@ export default function AdminPageHeaders() {
                   Page Headline / Title <span className="text-emerald-600">(মেইন হেডলাইন)</span>
                 </label>
                 <Input
-                  value={settings.services_title ?? 'Digital Marketing & Tracking Services'}
+                  value={settings.services_title ?? 'Facebook Ads & Conversion API Services'}
                   onChange={e => handleChange('services_title', e.target.value)}
-                  placeholder="e.g. Digital Marketing & Tracking Services বা আমার ডিজিটাল মার্কেটিং সার্ভিসসমূহ"
+                  placeholder="e.g. Facebook Ads & Conversion API Services"
                   className="font-medium text-slate-900"
                 />
-                <p className="text-xs text-slate-500 mt-1">ডিফল্ট: "Digital Marketing & Tracking Services"</p>
+                <p className="text-xs text-slate-500 mt-1">ডিফল্ট: "Facebook Ads & Conversion API Services"</p>
               </div>
 
               <div>
@@ -155,7 +156,7 @@ export default function AdminPageHeaders() {
                 </label>
                 <Textarea
                   rows={3}
-                  value={settings.services_description ?? 'Simple, transparent, results-driven solutions designed to help your business acquire customers and maximize return on ad spend.'}
+                  value={settings.services_description ?? 'Focused Facebook Ads management and server-side Conversion API tracking built to capture every conversion and scale your ROAS.'}
                   onChange={e => handleChange('services_description', e.target.value)}
                   placeholder="Explain clearly in 1-2 lines what value you provide to clients..."
                   className="text-slate-900"
@@ -188,10 +189,10 @@ export default function AdminPageHeaders() {
                   <span>{settings.services_badge || 'What I Offer'}</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
-                  {settings.services_title || 'Digital Marketing & Tracking Services'}
+                  {settings.services_title || 'Facebook Ads & Conversion API Services'}
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed max-w-xl mx-auto">
-                  {settings.services_description || 'Simple, transparent, results-driven solutions designed to help your business acquire customers and maximize return on ad spend.'}
+                  {settings.services_description || 'Focused Facebook Ads management and server-side Conversion API tracking built to capture every conversion and scale your ROAS.'}
                 </p>
               </div>
             </div>
@@ -322,9 +323,9 @@ export default function AdminPageHeaders() {
                   About Subtitle / Role <span className="text-emerald-600">(সাব-হেডলাইন)</span>
                 </label>
                 <Input
-                  value={settings.about_subtitle ?? 'Digital Marketer & Meta Ads Tracking Specialist'}
+                  value={settings.about_subtitle ?? 'Facebook Ads & Conversion API Specialist'}
                   onChange={e => handleChange('about_subtitle', e.target.value)}
-                  placeholder="e.g. Digital Marketer & Meta Ads Tracking Specialist"
+                  placeholder="e.g. Facebook Ads & Conversion API Specialist"
                 />
               </div>
 
@@ -354,8 +355,70 @@ export default function AdminPageHeaders() {
                   {settings.about_title || 'About Mehedi Hasan'}
                 </h2>
                 <p className="text-sm font-semibold text-emerald-700">
-                  {settings.about_subtitle || 'Digital Marketer & Meta Ads Tracking Specialist'}
+                  {settings.about_subtitle || 'Facebook Ads & Conversion API Specialist'}
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3.5: Client Feedback Page */}
+      {activeTab === 'feedback' && (
+        <div className="space-y-6">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">Feedback Page Header (`/feedback`)</h3>
+                <p className="text-xs sm:text-sm text-slate-500">
+                  ক্লায়েন্ট ফিডব্যাক পেজের প্রধান হেডলাইন ও বিবরণ পরিবর্তন করুন।
+                </p>
+              </div>
+              <a
+                href="/feedback"
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 inline-flex items-center gap-1.5"
+              >
+                <span>View Live Page</span>
+                <ExternalLink size={13} />
+              </a>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Feedback Page Title <span className="text-emerald-600">(মেইন হেডলাইন)</span>
+                </label>
+                <Input
+                  value={settings.feedback_title ?? 'Client Feedback & Reviews'}
+                  onChange={e => handleChange('feedback_title', e.target.value)}
+                  placeholder="e.g. Client Feedback & Reviews"
+                  className="font-medium text-slate-900"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Feedback Page Description <span className="text-emerald-600">(বিবরণ)</span>
+                </label>
+                <Textarea
+                  rows={2}
+                  value={settings.feedback_description ?? 'Verified feedback and ad performance proof from businesses scaling with Facebook Ads and server-side Conversion API.'}
+                  onChange={e => handleChange('feedback_description', e.target.value)}
+                  className="text-slate-900"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Badge / Tagline Text <span className="text-slate-400 font-normal">(উপরের ব্যাজ)</span>
+                </label>
+                <Input
+                  value={settings.feedback_badge ?? 'Facebook Ads & CAPI Client Reviews'}
+                  onChange={e => handleChange('feedback_badge', e.target.value)}
+                  placeholder="e.g. Facebook Ads & CAPI Client Reviews"
+                />
               </div>
             </div>
           </div>

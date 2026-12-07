@@ -16,38 +16,38 @@ import { FeedbackScreenshotModal } from '@/src/components/common/FeedbackScreens
 import { ClientLogoMark } from '@/src/components/common/ClientLogoMark';
 import { useSettings } from '@/src/context/SettingsContext';
 
-const DEFAULT_CYCLING_WORDS = ['Growth', 'ROAS', 'Tracking', 'Scale'];
+const DEFAULT_CYCLING_WORDS = ['Facebook Ads', 'Conversion API', 'Meta Tracking', 'Ad Funnels'];
 const DEFAULT_PORTRAIT = '/assets/aistudio/MY_pic_b5cc58a7.jpeg';
 
 const MARQUEE_ITEMS = [
-  'Meta Ads Manager',
-  'Conversion API (CAPI)',
-  'Google Analytics 4',
-  'Google Tag Manager',
-  'Server-Side Tracking',
-  'Retargeting Funnels',
-  'ROAS Scaling',
-  'Pixel Deduplication',
+  'Facebook Ads Manager',
+  'Server-Side Conversion API',
+  'Meta Pixel & GTM',
+  'Event ID Deduplication',
+  '9.0+ Event Match Quality',
+  'Advantage+ Shopping',
+  'Dynamic Product Retargeting',
+  'Profitable ROAS Scaling',
 ];
 
 const WWD_PILLARS = [
   {
-    id: 'ads',
-    title: 'Get found & convert',
+    id: 'tracking',
+    title: '01. Fix Tracking & CAPI',
     description:
-      'High-intent Meta Ads campaigns structured around creative testing, disciplined audience research, and profitable customer acquisition.',
+      'Complete Meta Pixel and Server-Side Conversion API (CAPI) setup via GTM & Stape with Event ID deduplication—recovering lost iOS & ad-blocked conversions.',
   },
   {
-    id: 'tracking',
-    title: 'Track every conversion',
+    id: 'ads',
+    title: '02. Launch Winning Ads',
     description:
-      'Server-side Conversion API (CAPI), Meta Pixel, and GA4 setups that bypass ad blockers and send clean purchase signals back to the algorithm.',
+      'Full-funnel Facebook & Instagram campaign architecture built around winning creative hooks, Advantage+ shopping, and high-intent buyer targeting.',
   },
   {
     id: 'scale',
-    title: 'Retarget & scale',
+    title: '03. Optimize & Scale ROAS',
     description:
-      'Full-funnel retargeting sequences that recover abandoned carts, lower cost per acquisition, and compound return on ad spend.',
+      'Dynamic retargeting sequences, weekly creative fatigue rotation, and disciplined budget scaling that lowers CPA while compounding net revenue.',
   },
 ];
 
@@ -204,8 +204,8 @@ export default function Home() {
   const ctaAvatar =
     !rawPortrait || rawPortrait === '/my-pic-website.png' ? DEFAULT_PORTRAIT : rawPortrait;
 
-  const heroLine1 = settings.hero_line_1?.trim() || 'We’re your';
-  const heroLine2 = settings.hero_line_2?.trim() || 'partners in';
+  const heroLine1 = settings.hero_line_1?.trim() || 'Scale revenue';
+  const heroLine2 = settings.hero_line_2?.trim() || 'with smarter';
   const activeCyclingWord = effectiveWords[wordIndex % effectiveWords.length];
 
   const featuredClients = clients.filter((c) => Number(c.featured) === 1 || c.featured === true);
@@ -278,8 +278,7 @@ export default function Home() {
                   color: 'var(--ink-soft)',
                 }}
               >
-                {settings.hero_badge ||
-                  `${settings.contact_location || 'Dhaka · Bangladesh'} — Working globally`}
+                {settings.hero_badge || 'Facebook Ads & Conversion API Specialist'}
               </span>
             </div>
 
@@ -304,12 +303,12 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="body-lead !text-[#1e3a6e] max-w-[520px] mx-auto">
+            <p className="body-lead !text-[#1e3a6e] max-w-[560px] mx-auto">
               {settings.hero_description ||
-                'I help businesses grow with high-performance Meta Ads, accurate server-side conversion tracking, retargeting and data-driven optimization.'}
+                'I help e-commerce brands and service businesses cut wasted ad spend and scale profitable sales with Facebook Ads powered by accurate server-side Conversion API (CAPI) tracking.'}
             </p>
 
-            {/* Centered Dual Pill CTAs with small circular portrait inside Primary CTA matching khalidfarhan.com */}
+            {/* Centered Dual Pill CTAs with small circular portrait inside Primary CTA */}
             <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
               <Link
                 to={settings.hero_cta_1_link || '/contact'}
@@ -318,12 +317,12 @@ export default function Home() {
                 <span className="w-[30px] h-[30px] rounded-full bg-[#a9bddd] shrink-0 overflow-hidden flex items-center justify-center">
                   <img
                     src={ctaAvatar}
-                    alt={settings.site_name || 'Mehedi Hasan'}
+                    alt={settings.site_name || 'Mehedi Arju'}
                     className="w-full h-full object-cover object-top"
                     referrerPolicy="no-referrer"
                   />
                 </span>
-                <span>{settings.hero_cta_1_text || 'Book a Free Consultation'}</span>
+                <span>{settings.hero_cta_1_text || 'Book a Free Ad Audit'}</span>
                 <ArrowRight size={16} />
               </Link>
 
@@ -331,7 +330,7 @@ export default function Home() {
                 to={settings.hero_cta_2_link || '/portfolio'}
                 className="btn-kf btn-kf-outline"
               >
-                <span>{settings.hero_cta_2_text || 'View My Portfolio'}</span>
+                <span>{settings.hero_cta_2_text || 'See Case Studies'}</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -449,13 +448,20 @@ export default function Home() {
               )}
             </div>
           ) : (
-            <div className="pt-10 grid grid-cols-2 sm:grid-cols-4 gap-5">
-              {[1, 2, 3, 4].map((slot) => (
+            <div className="pt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+              {[
+                'Meta Ads Manager',
+                'Conversions API',
+                'Google Tag Manager',
+                'Stape Server Cloud',
+                'Shopify & WooCommerce',
+                'GA4 Attribution',
+              ].map((platform) => (
                 <div
-                  key={slot}
-                  className="h-20 rounded-lg border border-dashed border-[#3d6bb5]/60 bg-[#14264f]/50 flex items-center justify-center text-xs uppercase tracking-[0.14em] text-[#a9bddd]/60 px-4 text-center"
+                  key={platform}
+                  className="py-4 px-3 rounded-lg border border-[#2e4f8c] bg-[#14264f]/70 text-xs font-medium tracking-wide text-[#a9bddd]"
                 >
-                  Client Logo {slot}
+                  {platform}
                 </div>
               ))}
             </div>
@@ -463,7 +469,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. AUTHORITY POSITIONING & ANIMATED LEDGER ("ap" section from khalidfarhan.com) */}
+      {/* 3. AUTHORITY POSITIONING & ANIMATED LEDGER */}
       <section className="py-20 sm:py-28 bg-[#ffffff] border-b border-[#a9bddd]/45">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
@@ -474,8 +480,9 @@ export default function Home() {
               transition={{ duration: 0.5 }}
               className="lg:col-span-7"
             >
+              <p className="eyebrow mb-4">Why Ads + CAPI Together</p>
               <h2 className="heading-xl max-w-[16ch]">
-                I help businesses turn ad spend into predictable revenue.
+                Great creatives fail without clean conversion data.
               </h2>
             </motion.div>
 
@@ -488,29 +495,29 @@ export default function Home() {
             >
               <p className="body-lead">
                 {settings.about_text ||
-                  "I don't guess with your budget and I don't hide behind vanity clicks. You work directly with a specialist focused on clean server-side tracking, high-converting creatives, and measurable return on ad spend."}
+                  "Most ad accounts waste 25–35% of their budget because browser pixels miss iOS and ad-blocked purchases. I rebuild your tracking foundation with server-side Conversion API (CAPI) first—then launch and scale Facebook Ads trained on real revenue."}
               </p>
               <Link to="/services" className="btn-kf btn-kf-primary">
-                Explore Services <ArrowRight size={16} />
+                Explore Ad &amp; CAPI Services <ArrowRight size={16} />
               </Link>
             </motion.div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 mt-14 sm:mt-20 border-t border-[#1e3a6e]">
-            <AnimatedLedgerStat target={3.5} decimals={1} suffix="x+" label="Average client ROAS" />
-            <AnimatedLedgerStat target={99} suffix="%" label="CAPI tracking accuracy" />
-            <AnimatedLedgerStat target={42} suffix="%+" label="Conversion lift" />
+            <AnimatedLedgerStat target={3.8} decimals={1} suffix="x+" label="Average Facebook Ads ROAS" />
+            <AnimatedLedgerStat target={9.4} decimals={1} suffix="/10" label="Target Event Match Quality" />
+            <AnimatedLedgerStat target={35} suffix="%+" label="Lower CPA After CAPI Fix" />
           </div>
         </div>
       </section>
 
-      {/* 4. INTERACTIVE "WHAT I DO" TABBED SHOWCASE ("wwd" section from khalidfarhan.com) */}
+      {/* 4. INTERACTIVE 3-STEP SYSTEM ("wwd" section) */}
       <section className="py-20 sm:py-28 bg-[#f2f5fa] border-b border-[#a9bddd]/45 overflow-hidden">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             {/* Left Interactive Display Tabs */}
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="eyebrow mb-4">What I Do</p>
+              <p className="eyebrow mb-4">My 3-Step Growth System</p>
               <ol className="list-none m-0 p-0 border-t border-[#1e3a6e]">
                 {WWD_PILLARS.map((pillar, idx) => {
                   const isActive = activeWwd === idx;
@@ -730,7 +737,7 @@ export default function Home() {
               <div className="px-5 py-3.5 border-t border-[#2e4f8c] flex items-center justify-between text-sm">
                 <span className="text-white">E-Commerce Apparel Brand</span>
                 <span className="text-[#e9b85c] inline-flex items-center gap-1">
-                  Meta Ads + CAPI <ArrowUpRight size={14} />
+                  Facebook Ads + CAPI <ArrowUpRight size={14} />
                 </span>
               </div>
             </Link>
@@ -745,7 +752,7 @@ export default function Home() {
             >
               <div className="p-6 flex-1 flex flex-col items-center justify-center text-center">
                 <span className="text-xs uppercase tracking-widest text-[#a9bddd] mb-4">
-                  Return On Ad Spend
+                  Facebook Ads ROAS
                 </span>
                 <div className="flex items-center gap-3">
                   <span className="font-display text-3xl text-[#a9bddd] line-through decoration-[#e8552e] decoration-[3px]">
@@ -755,13 +762,13 @@ export default function Home() {
                   <span className="font-display text-5xl text-white leading-none">4.2x</span>
                 </div>
                 <p className="text-sm text-[#a9bddd] mt-4 max-w-[20ch]">
-                  Creative testing & funnel rebuild in 60 days.
+                  Creative testing & CAPI attribution in 60 days.
                 </p>
               </div>
               <div className="px-5 py-3.5 border-t border-[#2e4f8c] flex items-center justify-between text-sm">
                 <span className="text-white">ROAS Lift</span>
                 <span className="text-[#e9b85c] inline-flex items-center gap-1">
-                  Paid Media <ArrowUpRight size={14} />
+                  Facebook Ads <ArrowUpRight size={14} />
                 </span>
               </div>
             </Link>
@@ -777,7 +784,7 @@ export default function Home() {
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div className="flex justify-between items-baseline mb-4">
                   <span className="text-xs uppercase tracking-widest text-[#a9bddd]">
-                    Match Quality
+                    Event Match Quality
                   </span>
                   <strong className="font-display font-normal text-3xl text-white">9.4/10</strong>
                 </div>
@@ -799,7 +806,7 @@ export default function Home() {
               <div className="px-5 py-3.5 border-t border-[#2e4f8c] flex items-center justify-between text-sm">
                 <span className="text-white">Purchase Event</span>
                 <span className="text-[#e9b85c] inline-flex items-center gap-1">
-                  Server CAPI <ArrowUpRight size={14} />
+                  Conversion API <ArrowUpRight size={14} />
                 </span>
               </div>
             </Link>
@@ -1007,23 +1014,23 @@ export default function Home() {
       {/* 9. BOTTOM CTA SECTION */}
       <section className="py-20 sm:py-28 bg-[#0e1f4a] text-center px-5 sm:px-6 kf-halftone relative overflow-hidden">
         <div className="max-w-3xl mx-auto relative z-10">
-          <p className="eyebrow !text-[#e9b85c] mb-4">Let's Get Started</p>
+          <p className="eyebrow !text-[#e9b85c] mb-4">Free Ad Account &amp; CAPI Audit</p>
           <h2 className="display-l !text-white mb-6">
-            {settings.cta_headline || 'Ready to Grow With Smarter Digital Marketing?'}
+            {settings.cta_headline || 'Ready to Scale Your Facebook Ads With Reliable Data?'}
           </h2>
           <p className="body-lead !text-[#a9bddd] mb-10 max-w-xl mx-auto">
             {settings.cta_text ||
-              "Let's discuss your goals and build an advertising and tracking system that pays for itself."}
+              "Book a free consultation. I'll review your Pixel, Conversion API setup, and ad account structure to uncover lost revenue and map your scaling plan."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link to={settings.cta_btn_1_link || '/contact'} className="btn-kf btn-kf-ember">
-              {settings.cta_btn_1_text || 'Book a Free Consultation'} <ArrowRight size={16} />
+              {settings.cta_btn_1_text || 'Book Free Ad Audit'} <ArrowRight size={16} />
             </Link>
             <Link
-              to={settings.cta_btn_2_link || '/contact'}
+              to={settings.cta_btn_2_link || '/portfolio'}
               className="btn-kf btn-kf-outline-white"
             >
-              {settings.cta_btn_2_text || 'Send a Message'}
+              {settings.cta_btn_2_text || 'View Case Studies'}
             </Link>
           </div>
         </div>

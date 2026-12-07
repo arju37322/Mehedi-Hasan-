@@ -113,7 +113,7 @@ export const DEFAULT_FORM_FIELDS: FormFieldItem[] = [
     name: 'message',
     label: 'How can I help you?',
     type: 'textarea',
-    placeholder: 'Tell me about your advertising goals, current challenges, and target outcomes...',
+    placeholder: 'Tell me about your Facebook Ads goals, current Meta Pixel / Conversion API setup, and target ROAS...',
     required: true,
     enabled: true,
     isCore: true,

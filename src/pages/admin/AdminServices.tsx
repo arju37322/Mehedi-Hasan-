@@ -27,8 +27,8 @@ export default function AdminServices() {
 
   useEffect(() => {
     if (globalSettings) {
-      setPageTitle(globalSettings.services_title || 'Digital Marketing & Tracking Services');
-      setPageDesc(globalSettings.services_description || 'Simple, transparent, results-driven solutions designed to help your business acquire customers and maximize return on ad spend.');
+      setPageTitle(globalSettings.services_title || 'Facebook Ads & Conversion API Services');
+      setPageDesc(globalSettings.services_description || 'Focused Facebook Ads management and server-side Conversion API tracking built to capture every conversion and scale your ROAS.');
     }
   }, [globalSettings]);
 

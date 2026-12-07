@@ -67,7 +67,7 @@ export default function AdminHome() {
               <Input 
                 value={settings.hero_badge || ''} 
                 onChange={(e) => handleChange('hero_badge', e.target.value)} 
-                placeholder="Dhaka · Bangladesh — Working globally"
+                placeholder="Facebook Ads & Conversion API Specialist"
               />
             </div>
 
@@ -77,7 +77,7 @@ export default function AdminHome() {
                 <Input 
                   value={settings.hero_line_1 || ''} 
                   onChange={(e) => handleChange('hero_line_1', e.target.value)} 
-                  placeholder="We’re your"
+                  placeholder="Scale revenue"
                 />
               </div>
               <div>
@@ -85,7 +85,7 @@ export default function AdminHome() {
                 <Input 
                   value={settings.hero_line_2 || ''} 
                   onChange={(e) => handleChange('hero_line_2', e.target.value)} 
-                  placeholder="partners in"
+                  placeholder="with smarter"
                 />
               </div>
               <div>
@@ -95,7 +95,7 @@ export default function AdminHome() {
                 <Input 
                   value={settings.hero_cycling_words || ''} 
                   onChange={(e) => handleChange('hero_cycling_words', e.target.value)} 
-                  placeholder="Growth, ROAS, Tracking, Scale"
+                  placeholder="Facebook Ads, Conversion API, Meta Tracking, Ad Funnels"
                 />
               </div>
             </div>

@@ -11,12 +11,12 @@ export default function About() {
   const coreSkills = settings.about_core_skills
     ? settings.about_core_skills.split(',').map((s) => s.trim()).filter(Boolean)
     : [
-        'Meta Ads Manager',
-        'Conversion API',
+        'Facebook Ads Manager',
+        'Conversion API (CAPI)',
         'Meta Pixel',
-        'Google Analytics 4',
-        'Google Tag Manager',
-        'Retargeting',
+        'GTM Server-Side',
+        'Event Deduplication',
+        'Dynamic Retargeting',
         'ROAS Optimization',
       ];
 
@@ -70,21 +70,21 @@ export default function About() {
               </p>
 
               <h1 className="display-l">
-                {settings.about_title || 'About Mehedi Hasan'}
+                {settings.about_title || 'About Mehedi Arju'}
               </h1>
 
               <h2 className="text-xl sm:text-2xl font-medium italic text-[#e8552e]">
-                {settings.about_subtitle || 'Digital Marketer & Meta Ads Tracking Specialist'}
+                {settings.about_subtitle || 'Facebook Ads & Server-Side Conversion API Specialist'}
               </h2>
 
               <div className="text-base sm:text-lg text-[#4a66a0] leading-[1.78] space-y-4 max-w-2xl">
                 <p>
                   {settings.about_text ||
-                    'I help businesses generate better results through strategic Meta Ads, accurate tracking, and data-driven digital marketing.'}
+                    'I help e-commerce brands and service businesses stop wasting ad spend by pairing high-converting Facebook Ads with accurate server-side Conversion API (CAPI) tracking.'}
                 </p>
                 <p>
                   {settings.about_text_2 ||
-                    'My approach is centered around measurable business growth. Traffic and clicks are meaningless without conversions and a strong return on ad spend (ROAS).'}
+                    "Ad performance starts with data quality. When browser pixels miss iOS or ad-blocked purchases, Meta optimizes blindly. I configure deduplicated CAPI tracking via GTM & Stape first—then build full-funnel campaigns designed to lower CPA and scale ROAS."}
                 </p>
               </div>
 
@@ -107,7 +107,7 @@ export default function About() {
 
               <div className="pt-4">
                 <Link to="/contact" className="btn-kf btn-kf-primary">
-                  Let's Work Together <ArrowRight size={16} />
+                  Book a Free Ad Audit <ArrowRight size={16} />
                 </Link>
               </div>
             </motion.div>
@@ -122,18 +122,18 @@ export default function About() {
             {[
               {
                 icon: Target,
-                title: 'Data-Driven Strategy',
-                desc: 'No guesswork. Every campaign decision is backed by solid data and aligned with your core business objectives.',
+                title: 'Facebook Ads Strategy',
+                desc: 'No guesswork. Every Facebook & Instagram campaign is backed by disciplined creative testing, audience research, and clear ROAS targets.',
               },
               {
                 icon: Settings,
-                title: 'Accurate Tracking',
-                desc: 'Flawless pixel and Conversion API setup ensuring you measure what matters and feed quality data to the ad algorithms.',
+                title: 'Server Conversion API',
+                desc: 'Resilient Browser Pixel and Conversion API (CAPI) setup with Event ID deduplication and 9.0+ Event Match Quality.',
               },
               {
                 icon: BarChart,
                 title: 'Conversion Focused',
-                desc: 'Optimizing for high-intent actions—purchases and qualified leads—rather than just cheap vanity metrics.',
+                desc: 'Optimizing every ad set around verified Purchases and qualified Leads—feeding clean conversion data back to Meta for lower CPA.',
               },
             ].map((pillar, i) => (
               <motion.div

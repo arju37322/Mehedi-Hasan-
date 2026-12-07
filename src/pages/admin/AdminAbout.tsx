@@ -64,7 +64,7 @@ export default function AdminAbout() {
               <Input 
                 value={settings.about_subtitle || ''} 
                 onChange={(e) => handleChange('about_subtitle', e.target.value)} 
-                placeholder="Digital Marketer & Meta Ads Tracking Specialist"
+                placeholder="Facebook Ads & Conversion API Specialist"
               />
             </div>
             <div>
@@ -92,10 +92,10 @@ export default function AdminAbout() {
               <Textarea 
                 value={settings.about_core_skills || ''} 
                 onChange={(e) => handleChange('about_core_skills', e.target.value)} 
-                placeholder="Meta Ads Manager, Conversion API, Meta Pixel, Google Analytics 4, Retargeting"
+                placeholder="Facebook Ads Manager, Conversion API (CAPI), Meta Pixel, GTM Server-Side, Event Deduplication"
                 rows={3}
               />
-              <p className="text-xs text-slate-500 mt-1">Separate each skill with a comma (e.g. Meta Ads, Google Analytics, SEO)</p>
+              <p className="text-xs text-slate-500 mt-1">Separate each skill with a comma (e.g. Facebook Ads, Conversion API, Meta Pixel)</p>
             </div>
           </div>
         </div>

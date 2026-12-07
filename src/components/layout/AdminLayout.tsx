@@ -1,6 +1,6 @@
 import { apiFetch } from '../../lib/api';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Briefcase, Folders, MessageSquare, Users, Settings, LogOut, HelpCircle, Home, User, Mail, Type, Building2 } from 'lucide-react';
+import { LayoutDashboard, Briefcase, Folders, MessageSquare, Users, Settings, LogOut, HelpCircle, Home, User, Mail, Type, Building2, PanelBottom } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 export default function AdminLayout() {
@@ -42,7 +42,8 @@ export default function AdminLayout() {
     { name: 'Contact & Form', path: '/admin/contact', icon: Mail },
     { name: 'FAQs', path: '/admin/faqs', icon: HelpCircle },
     { name: 'Leads', path: '/admin/leads', icon: Users },
-    { name: 'Settings (Header & Footer)', path: '/admin/settings', icon: Settings },
+    { name: 'Footer Control (ফুটার)', path: '/admin/settings?tab=footer', icon: PanelBottom },
+    { name: 'Settings (Header & Logo)', path: '/admin/settings', icon: Settings },
   ];
 
   return (
@@ -53,7 +54,10 @@ export default function AdminLayout() {
         </div>
         <nav className="flex-1 py-6 px-3 space-y-1">
           {navItems.map((item) => {
-            const isActive = location.pathname === item.path;
+            const fullPath = location.pathname + location.search;
+            const isActive = item.path.includes('?')
+              ? fullPath === item.path
+              : location.pathname === item.path && !location.search;
             const Icon = item.icon;
             return (
               <Link
@@ -81,9 +85,40 @@ export default function AdminLayout() {
       </aside>
 
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <header className="h-16 bg-white border-b border-slate-200 flex items-center px-6 shrink-0 md:hidden justify-between">
-          <span className="font-bold text-slate-900">Admin</span>
-          <button onClick={handleLogout} className="text-sm text-slate-600">Logout</button>
+        <header className="bg-white border-b border-slate-200 shrink-0 md:hidden">
+          <div className="h-16 flex items-center px-4 justify-between">
+            <span className="font-bold text-slate-900">Admin Panel</span>
+            <div className="flex items-center gap-3">
+              <Link
+                to="/admin/settings?tab=footer"
+                className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200"
+              >
+                Footer Control
+              </Link>
+              <button onClick={handleLogout} className="text-xs font-medium text-slate-600 hover:text-slate-900">
+                Logout
+              </button>
+            </div>
+          </div>
+          <nav className="flex items-center gap-1.5 px-4 pb-3 overflow-x-auto">
+            {navItems.map((item) => {
+              const fullPath = location.pathname + location.search;
+              const isActive = item.path.includes('?')
+                ? fullPath === item.path
+                : location.pathname === item.path && !location.search;
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    isActive ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
         </header>
         <div className="flex-1 overflow-auto p-6 md:p-8">
           <div className="max-w-6xl mx-auto">

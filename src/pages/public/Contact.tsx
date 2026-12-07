@@ -273,7 +273,7 @@ export default function Contact() {
   const pageTitle = settings.contact_page_title || "Let's Work Together";
   const pageSubtitle =
     settings.contact_page_subtitle ||
-    "Ready to scale your business? Fill out the form below and I'll get back to you within 24 hours.";
+    "Ready to scale your Facebook Ads and fix Conversion API tracking? Fill out the form below and I'll get back to you within 24 hours.";
 
   const activeFormFields = formFields.filter((f) => f.enabled !== false);
 

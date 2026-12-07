@@ -1,6 +1,6 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
-import { Menu, X, MessageCircle, Mail, ArrowRight } from 'lucide-react';
+import { Menu, X, MessageCircle, Mail, Phone, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SocialButton } from '../common/SocialButton';
 import { BrandMark } from '../common/BrandMark';
@@ -196,96 +196,180 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      {/* Editorial Abyss Footer: Logo + Name ONLY (zero subtitle beneath name) */}
+      {/* Editorial Abyss Footer: Full Admin Dashboard Control */}
       <footer className="bg-[#0e1f4a] text-[#a9bddd] py-14 sm:py-16 border-t border-[#2e4f8c]/50 overflow-x-hidden w-full kf-halftone">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#2e4f8c]/55">
-            <div className="md:col-span-5 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 border-b border-[#2e4f8c]/55">
+            <div className="sm:col-span-2 lg:col-span-3 space-y-5">
               <Link to="/" className="inline-flex items-center group">
                 <BrandMark brandName={brandName} logoUrl={settings.site_logo} variant="footer" size="lg" />
               </Link>
-              <p className="text-[#a9bddd] max-w-sm leading-relaxed text-sm">
-                {settings.footer_about ||
-                  'Digital Marketer & Meta Ads Tracking Specialist helping businesses scale with accurate data and profitable paid media.'}
-              </p>
+              {(settings.footer_about === undefined || settings.footer_about.trim() !== '') && (
+                <p className="text-[#a9bddd] max-w-xs leading-relaxed text-sm">
+                  {settings.footer_about ||
+                    'Facebook Ads & Server-Side Conversion API (CAPI) Specialist helping brands eliminate wasted ad spend and scale profitable revenue.'}
+                </p>
+              )}
             </div>
 
-            <div className="md:col-span-3">
-              <h4 className="font-display uppercase tracking-wider text-white text-lg mb-4">Navigation</h4>
+            <div className="lg:col-span-2">
+              <h4 className="font-display uppercase tracking-wider text-white text-lg mb-4">
+                {settings.footer_nav_heading || 'Navigation'}
+              </h4>
               <ul className="space-y-2.5">
-                {navLinks.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      to={link.path}
-                      className="hover:text-[#e9b85c] transition-colors text-sm inline-flex items-center gap-1.5"
-                    >
-                      <span>{link.name}</span>
-                    </Link>
-                  </li>
-                ))}
+                {(() => {
+                  let footerNav = navLinks.map((l, idx) => ({
+                    id: `nav-${idx}`,
+                    label: l.name,
+                    url: l.path,
+                    active: true,
+                  }));
+                  if (settings.footer_nav_links) {
+                    try {
+                      const parsed = JSON.parse(settings.footer_nav_links);
+                      if (Array.isArray(parsed)) {
+                        footerNav = parsed.filter((item: any) => item.active !== false && item.label && item.url);
+                      }
+                    } catch (e) {}
+                  }
+                  return footerNav.map((link) => {
+                    const isExternal = /^https?:\/\//i.test(link.url) || link.url.startsWith('mailto:') || link.url.startsWith('tel:');
+                    return (
+                      <li key={link.id || link.label}>
+                        {isExternal ? (
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="hover:text-[#e9b85c] transition-colors text-sm inline-flex items-center gap-1.5"
+                          >
+                            <span>{link.label}</span>
+                          </a>
+                        ) : (
+                          <Link
+                            to={link.url}
+                            className="hover:text-[#e9b85c] transition-colors text-sm inline-flex items-center gap-1.5"
+                          >
+                            <span>{link.label}</span>
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  });
+                })()}
               </ul>
             </div>
 
-            <div className="md:col-span-4">
-              <h4 className="font-display uppercase tracking-wider text-white text-lg mb-4">Connect</h4>
-              <div className="flex flex-wrap items-center gap-2.5 mb-5">
+            <div className="lg:col-span-3">
+              <h4 className="font-display uppercase tracking-wider text-white text-lg mb-4">
+                {settings.footer_follow_heading || 'Follow Us'}
+              </h4>
+              <div className="flex flex-wrap items-center gap-2">
                 {(() => {
-                  let socialsList: { platform: string; url: string }[] = [];
-                  if (settings.social_links_list) {
+                  const socialsMap = new Map<string, { platform: string; url: string }>();
+                  const addSocial = (platform: string, url?: string, uniqueKey?: string) => {
+                    if (!url || url.trim() === '' || url.trim() === '#') return;
+                    const key = (uniqueKey || platform).trim().toLowerCase();
+                    if (!socialsMap.has(key)) {
+                      socialsMap.set(key, { platform: platform.trim(), url: url.trim() });
+                    }
+                  };
+
+                  let hasConfiguredList = false;
+                  if (settings.social_links_list && settings.social_links_list.trim() !== '') {
                     try {
-                      socialsList = JSON.parse(settings.social_links_list)
-                        .filter((s: any) => s.active !== false && s.url && s.url !== '#')
-                        .map((s: any) => ({ platform: s.platform, url: s.url }));
+                      const parsed = JSON.parse(settings.social_links_list);
+                      if (Array.isArray(parsed)) {
+                        hasConfiguredList = true;
+                        parsed
+                          .filter((s: any) => s.active !== false && s.url && s.url !== '#')
+                          .forEach((s: any, idx: number) =>
+                            addSocial(s.platform || 'Website', s.url, s.id || `${s.platform}-${idx}`)
+                          );
+                      }
                     } catch (e) {}
                   }
-                  if (socialsList.length === 0) {
-                    if (settings.facebook_url && settings.facebook_url !== '#')
-                      socialsList.push({ platform: 'Facebook', url: settings.facebook_url });
-                    if (settings.instagram_url && settings.instagram_url !== '#')
-                      socialsList.push({ platform: 'Instagram', url: settings.instagram_url });
-                    if (settings.linkedin_url && settings.linkedin_url !== '#')
-                      socialsList.push({ platform: 'LinkedIn', url: settings.linkedin_url });
-                    if (settings.youtube_url && settings.youtube_url !== '#')
-                      socialsList.push({ platform: 'YouTube', url: settings.youtube_url });
-                    if (settings.twitter_url && settings.twitter_url !== '#')
-                      socialsList.push({ platform: 'Twitter', url: settings.twitter_url });
+
+                  if (!hasConfiguredList) {
+                    addSocial('Facebook', settings.facebook_url);
+                    addSocial('Instagram', settings.instagram_url);
+                    addSocial('LinkedIn', settings.linkedin_url);
+                    addSocial('YouTube', settings.youtube_url);
+                    addSocial('Twitter', settings.twitter_url);
+                    if (whatsappUrl && whatsappUrl !== '#') {
+                      addSocial('WhatsApp', whatsappUrl);
+                    }
                   }
 
-                  const unique = Array.from(
-                    new Map(socialsList.map((item) => [item.platform.toLowerCase(), item])).values()
-                  );
-                  return unique.map((item, idx) => (
+                  return Array.from(socialsMap.values()).map((item, idx) => (
                     <SocialButton
                       key={idx}
                       platform={item.platform}
                       url={item.url}
                       variant="dark"
-                      size="md"
+                      size="sm"
                     />
                   ));
                 })()}
               </div>
-              <div className="space-y-2 text-sm">
-                {settings.contact_email && (
-                  <a
-                    href={`mailto:${settings.contact_email}`}
-                    className="flex items-center gap-2 text-[#a9bddd] hover:text-white transition-colors"
-                  >
-                    <Mail size={14} className="text-[#e9b85c] shrink-0" />
-                    <span className="truncate">{settings.contact_email}</span>
-                  </a>
-                )}
-                {settings.contact_phone && (
-                  <a
-                    href={`https://wa.me/${settings.contact_phone.replace(/[^0-9]/g, '')}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-2 text-[#a9bddd] hover:text-white transition-colors"
-                  >
-                    <MessageCircle size={14} className="text-[#e9b85c] shrink-0" />
-                    <span>{settings.contact_phone}</span>
-                  </a>
-                )}
+              {(settings.footer_follow_text === undefined || settings.footer_follow_text.trim() !== '') && (
+                <p className="text-xs text-[#a9bddd]/75 mt-3.5 leading-relaxed">
+                  {settings.footer_follow_text || 'Follow for Facebook Ads, CAPI tracking & scaling insights.'}
+                </p>
+              )}
+            </div>
+
+            <div className="lg:col-span-4">
+              <h4 className="font-display uppercase tracking-wider text-white text-lg mb-4">
+                {settings.footer_contact_heading || 'Contact'}
+              </h4>
+              <div className="space-y-3 text-sm">
+                {(settings.footer_show_email ?? 'true') !== 'false' &&
+                  (settings.contact_email || 'mehedihasanofficial.mkt@gmail.com') && (
+                    <a
+                      href={`mailto:${settings.contact_email || 'mehedihasanofficial.mkt@gmail.com'}`}
+                      className="flex items-center gap-2.5 text-[#a9bddd] hover:text-white transition-colors group"
+                    >
+                      <Mail size={15} className="text-[#e9b85c] shrink-0 group-hover:scale-110 transition-transform" />
+                      <span className="leading-snug">
+                        {settings.contact_email || 'mehedihasanofficial.mkt@gmail.com'}
+                      </span>
+                    </a>
+                  )}
+                {(settings.footer_show_phone ?? 'true') !== 'false' &&
+                  (settings.contact_phone || '+8801895424172') && (
+                    <a
+                      href={`tel:${(settings.contact_phone || '+8801895424172').replace(/\s+/g, '')}`}
+                      className="flex items-center gap-2.5 text-[#a9bddd] hover:text-white transition-colors group"
+                    >
+                      <Phone size={15} className="text-[#e9b85c] shrink-0 group-hover:scale-110 transition-transform" />
+                      <span className="font-mono-tabular">{settings.contact_phone || '+8801895424172'}</span>
+                    </a>
+                  )}
+                {(settings.footer_show_cta ?? 'true') !== 'false' &&
+                  (settings.footer_cta_text === undefined || settings.footer_cta_text.trim() !== '') && (
+                    <div className="pt-1">
+                      {/^https?:\/\//i.test(settings.footer_cta_link || '') ? (
+                        <a
+                          href={settings.footer_cta_link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e9b85c] hover:text-white transition-colors"
+                        >
+                          <span>{settings.footer_cta_text || 'Book Free Ad Audit'}</span>
+                          <ArrowRight size={13} />
+                        </a>
+                      ) : (
+                        <Link
+                          to={settings.footer_cta_link || '/contact'}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e9b85c] hover:text-white transition-colors"
+                        >
+                          <span>{settings.footer_cta_text || 'Book Free Ad Audit'}</span>
+                          <ArrowRight size={13} />
+                        </Link>
+                      )}
+                    </div>
+                  )}
               </div>
             </div>
           </div>
@@ -295,11 +379,14 @@ export default function PublicLayout() {
               {settings.footer_copyright ||
                 `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`}
             </p>
-            <p className="italic">
-              {settings.contact_location
-                ? `Based in ${settings.contact_location} · Working worldwide`
-                : 'Based in Bangladesh · Working worldwide'}
-            </p>
+            {(settings.footer_bottom_right === undefined || settings.footer_bottom_right.trim() !== '') && (
+              <p className="italic">
+                {settings.footer_bottom_right ||
+                  (settings.contact_location
+                    ? `Based in ${settings.contact_location} · Working worldwide`
+                    : 'Based in Bangladesh · Working worldwide')}
+              </p>
+            )}
           </div>
         </div>
       </footer>

@@ -101,7 +101,7 @@ export const PackageDetailsEditor: React.FC<PackageDetailsEditorProps> = ({ form
             Package Tagline (Sub-headline)
           </label>
           <Input 
-            placeholder="e.g. End-to-End High-Performance WordPress & Speed Optimization"
+            placeholder="e.g. Full-Funnel Facebook Ads & Server-Side Conversion API Setup"
             value={formData.package_tagline || ''}
             onChange={e => updateField('package_tagline', e.target.value)}
           />
@@ -187,7 +187,7 @@ export const PackageDetailsEditor: React.FC<PackageDetailsEditorProps> = ({ form
                   </button>
                 </div>
                 <Input
-                  placeholder="Title: e.g. Full On-Page SEO & Performance Audit"
+                  placeholder="Title: e.g. Full Meta Pixel & Conversion API Audit"
                   value={item.title || ''}
                   onChange={e => updateInclusion(idx, 'title', e.target.value)}
                   className="font-semibold text-sm"
@@ -249,14 +249,14 @@ export const PackageDetailsEditor: React.FC<PackageDetailsEditorProps> = ({ form
                   </button>
                 </div>
                 <Input
-                  placeholder="Step Title: e.g. Technical Site Audit"
+                  placeholder="Step Title: e.g. Business Manager & Pixel Audit"
                   value={step.title || ''}
                   onChange={e => updateProcessStep(idx, 'title', e.target.value)}
                   className="font-semibold text-sm"
                 />
                 <Textarea
                   rows={2}
-                  placeholder="Step Description: e.g. Inspecting site code, database speed..."
+                  placeholder="Step Description: e.g. Checking Event Match Quality, deduplication, and ad account health..."
                   value={step.desc || ''}
                   onChange={e => updateProcessStep(idx, 'desc', e.target.value)}
                   className="text-xs"
@@ -293,7 +293,7 @@ export const PackageDetailsEditor: React.FC<PackageDetailsEditorProps> = ({ form
               <div key={idx} className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-400 w-5 text-center">{idx + 1}.</span>
                 <Input
-                  placeholder="e.g. Complete Custom Speed Optimization Report"
+                  placeholder="e.g. Verified Conversion API Setup & EMQ Report"
                   value={item}
                   onChange={e => updateDeliverable(idx, e.target.value)}
                   className="text-xs flex-1"
@@ -348,14 +348,14 @@ export const PackageDetailsEditor: React.FC<PackageDetailsEditorProps> = ({ form
                   </button>
                 </div>
                 <Input
-                  placeholder="Question: e.g. Do I need to provide access to my hosting cPanel?"
+                  placeholder="Question: e.g. Do I need to grant Business Manager & GTM access?"
                   value={faq.q || ''}
                   onChange={e => updateFaq(idx, 'q', e.target.value)}
                   className="font-semibold text-xs"
                 />
                 <Textarea
                   rows={2}
-                  placeholder="Answer: e.g. Yes, temporary administrator or SFTP access will be required..."
+                  placeholder="Answer: e.g. Yes, partner access to Business Manager, Pixel, and Google Tag Manager is required..."
                   value={faq.a || ''}
                   onChange={e => updateFaq(idx, 'a', e.target.value)}
                   className="text-xs"
@@ -381,7 +381,7 @@ export const PackageDetailsEditor: React.FC<PackageDetailsEditorProps> = ({ form
               Custom CTA Headline
             </label>
             <Input 
-              placeholder={`e.g. Ready to Optimize Your WordPress Website?`}
+              placeholder={`e.g. Ready to Scale Your Facebook Ads & Conversion API?`}
               value={formData.custom_cta_title || ''}
               onChange={e => updateField('custom_cta_title', e.target.value)}
             />
@@ -392,7 +392,7 @@ export const PackageDetailsEditor: React.FC<PackageDetailsEditorProps> = ({ form
             </label>
             <Textarea 
               rows={2}
-              placeholder="e.g. Send a message today to audit your current site speed and launch a high-speed strategy."
+              placeholder="e.g. Send a message today to audit your Pixel & Conversion API tracking and launch profitable campaigns."
               value={formData.custom_cta_desc || ''}
               onChange={e => updateField('custom_cta_desc', e.target.value)}
             />

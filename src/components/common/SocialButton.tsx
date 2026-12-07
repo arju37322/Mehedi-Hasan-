@@ -164,10 +164,9 @@ export const SocialButton: React.FC<SocialButtonProps> = ({
       ? 'w-12 h-12' 
       : 'w-10 h-10 sm:w-11 sm:h-11';
 
-  // Minimalist Black & White styling matching Screenshot 2 & 5
   const variantStyles = variant === 'dark'
-    ? 'bg-slate-800/90 text-slate-300 hover:bg-white hover:text-slate-900 border-slate-700/80 hover:border-white shadow-xs'
-    : 'bg-slate-100/90 text-slate-700 hover:bg-slate-900 hover:text-white border-slate-200/90 hover:border-slate-900 shadow-2xs';
+    ? 'bg-[#14264f] text-[#a9bddd] hover:bg-[#e8552e] hover:text-white border-[#2e4f8c] hover:border-[#e8552e] shadow-xs'
+    : 'bg-[#f2f5fa] text-[#1e3a6e] hover:bg-[#1e3a6e] hover:text-white border-[#a9bddd] hover:border-[#1e3a6e] shadow-2xs';
 
   return (
     <a

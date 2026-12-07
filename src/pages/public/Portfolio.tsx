@@ -41,7 +41,7 @@ export default function Portfolio() {
               transition={{ duration: 0.4 }}
               className="eyebrow mb-4"
             >
-              {settings.portfolio_badge || 'Case Studies & Track Record'}
+              {settings.portfolio_badge || 'Facebook Ads & CAPI Case Studies'}
             </motion.p>
 
             <motion.h1
@@ -60,7 +60,7 @@ export default function Portfolio() {
               className="body-lead max-w-2xl"
             >
               {settings.portfolio_description ||
-                "Explore how I've helped businesses achieve exceptional growth through data-driven advertising and tracking."}
+                'Explore verified Facebook Ads campaigns and server-side Conversion API implementations built to scale purchases and ROAS.'}
             </motion.p>
           </div>
         </div>

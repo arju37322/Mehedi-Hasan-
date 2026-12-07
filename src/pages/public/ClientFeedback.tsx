@@ -9,10 +9,12 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { FeedbackScreenshotModal } from '@/src/components/common/FeedbackScreenshotModal';
+import { useSettings } from '@/src/context/SettingsContext';
 
 export default function ClientFeedback() {
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [selectedScreenshot, setSelectedScreenshot] = useState<any | null>(null);
+  const { settings } = useSettings();
 
   useEffect(() => {
     apiFetch('/api/testimonials')
@@ -46,7 +48,7 @@ export default function ClientFeedback() {
               transition={{ duration: 0.4 }}
               className="eyebrow mb-4"
             >
-              Real Results & Verified Reviews
+              {settings.feedback_badge || 'Facebook Ads & CAPI Client Reviews'}
             </motion.p>
 
             <motion.h1
@@ -55,7 +57,7 @@ export default function ClientFeedback() {
               transition={{ duration: 0.5, delay: 0.08 }}
               className="display-l mb-6"
             >
-              Client Feedback & Reviews
+              {settings.feedback_title || 'Client Feedback & Reviews'}
             </motion.h1>
 
             <motion.p
@@ -64,8 +66,8 @@ export default function ClientFeedback() {
               transition={{ duration: 0.5, delay: 0.16 }}
               className="body-lead max-w-2xl"
             >
-              Real feedback and verified proof from clients whose businesses grew through
-              data-driven campaigns.
+              {settings.feedback_description ||
+                'Verified feedback and ad performance proof from businesses scaling with Facebook Ads and server-side Conversion API.'}
             </motion.p>
           </div>
         </div>

@@ -13,7 +13,7 @@ const DEFAULT_POSTER = '/assets/aistudio/MY_pic_b5cc58a7.jpeg';
 
 export const IntroVideoSection: React.FC<IntroVideoSectionProps> = ({
   title = "Watch My Intro",
-  subtitle = "Learn more about how I can help your business grow",
+  subtitle = "Learn how Facebook Ads and server-side Conversion API work together to scale your sales",
   videoUrl,
   posterUrl,
 }) => {

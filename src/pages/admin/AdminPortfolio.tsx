@@ -254,7 +254,7 @@ export default function AdminPortfolio() {
 
           <div className="space-y-4 pt-4 border-t border-slate-200">
             <h3 className="text-lg font-bold border-b pb-2">Case Study Sections</h3>
-            <p className="text-sm text-slate-500 mb-4">Add sections like "Before Optimization", "SEO Work", or "After Optimization".</p>
+            <p className="text-sm text-slate-500 mb-4">Add sections like "Before CAPI & Pixel Fix", "Campaign Strategy", or "After Optimization Results".</p>
             <SectionEditor items={currentProject.custom_sections} onChange={(v:any) => setCurrentProject({...currentProject, custom_sections: v})} />
           </div>
 

@@ -72,7 +72,7 @@ export default function Services() {
               transition={{ duration: 0.5, delay: 0.08 }}
               className="display-l mb-6"
             >
-              {settings.services_title || 'Digital Marketing & Tracking Services'}
+              {settings.services_title || 'Facebook Ads & Conversion API Services'}
             </motion.h1>
 
             <motion.p
@@ -82,7 +82,7 @@ export default function Services() {
               className="body-lead max-w-2xl"
             >
               {settings.services_description ||
-                'Simple, transparent, results-driven solutions designed to help your business acquire customers and maximize return on ad spend.'}
+                'Focused Facebook Ads management and server-side Conversion API tracking built to capture every conversion and scale your ROAS.'}
             </motion.p>
           </div>
         </div>
@@ -203,13 +203,13 @@ export default function Services() {
       <section className="py-16 sm:py-20 bg-[#0e1f4a] kf-halftone">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
-            <p className="eyebrow !text-[#e9b85c] mb-2">Custom Strategy</p>
+            <p className="eyebrow !text-[#e9b85c] mb-2">Custom Facebook Ads & CAPI Strategy</p>
             <h3 className="heading-lg !text-white mb-2">
-              Need a Custom Solution for Your Business?
+              Need a Custom Facebook Ads or Conversion API Setup?
             </h3>
             <p className="text-[#a9bddd] text-base max-w-xl leading-relaxed">
-              Have unique marketing requirements or want to discuss the best strategy before getting
-              started? Feel free to reach out directly.
+              Want to fix missing Pixel purchases, deploy server-side Conversion API, or scale
+              winning Facebook campaigns? Reach out directly to discuss your goals.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3.5 shrink-0">

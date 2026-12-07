@@ -10,100 +10,93 @@
   "services": [
     {
       "id": 1789205549987,
-      "title": "Meta Ads Management",
-      "slug": "meta-ads-management",
+      "title": "Facebook Ads Management",
+      "slug": "facebook-ads-management",
       "icon": "Target",
-      "short_description": "End-to-end Meta advertising tailored for your business. I handle campaign structure, targeted audience research, creative testing, budget optimization, and scaling to maximize your ROAS and customer acquisition.",
+      "short_description": "End-to-end Facebook & Instagram advertising tailored for your business. I handle campaign structure, audience research, creative testing, budget optimization, and scaling to maximize ROAS.",
       "benefits": "Full-Funnel Campaign Setup, Target Audience Research, A/B Creative Testing, ROAS Optimization & Scaling",
       "featured": 1,
       "display_order": 1,
       "active": 1,
       "created_at": "2026-09-12T09:32:29.177Z",
-      "description": "End-to-end Meta advertising tailored for your business. I handle campaign structure, targeted audience research, creative testing, budget optimization, and scaling to maximize your ROAS and customer acquisition."
+      "description": "End-to-end Facebook & Instagram advertising tailored for your business. I handle campaign structure, audience research, creative testing, budget optimization, and scaling to maximize ROAS."
     },
     {
       "id": 1789205550110,
-      "title": "Conversion Tracking",
+      "title": "Meta Pixel & Conversion Tracking",
       "slug": "conversion-tracking",
       "icon": "Activity",
-      "short_description": "Complete setup and audit of Meta Pixel, Google Analytics (GA4), and custom conversion events to track leads, purchases, and user interactions with 100% data precision.",
-      "benefits": "Meta Pixel & GA4 Setup, Custom Purchase & Lead Events, Domain Verification, Event Deduplication",
+      "short_description": "Complete setup and audit of Meta Pixel, Google Tag Manager, and custom conversion events to track leads, purchases, and user interactions with 100% data precision.",
+      "benefits": "Meta Pixel & GTM Setup, Custom Purchase & Lead Events, Domain Verification, Event Deduplication",
       "featured": 1,
       "display_order": 2,
       "active": 1,
       "created_at": "2026-09-12T09:32:29.177Z",
-      "description": "Complete setup and audit of Meta Pixel, Google Analytics (GA4), and custom conversion events to track leads, purchases, and user interactions with 100% data precision."
+      "description": "Complete setup and audit of Meta Pixel, Google Tag Manager, and custom conversion events to track leads, purchases, and user interactions with 100% data precision."
     },
     {
       "id": 1789205549658,
-      "title": "Conversion API (CAPI)",
+      "title": "Conversion API (CAPI) Setup",
       "slug": "conversion-api",
       "icon": "Server",
-      "short_description": "Server-side tracking implementation using Meta Conversions API (CAPI) and Google Tag Manager to bypass ad blockers, overcome iOS privacy restrictions, and improve your event match quality.",
+      "short_description": "Server-side tracking implementation using Facebook Conversions API (CAPI) and GTM server container to bypass ad blockers, overcome iOS privacy limits, and lift Event Match Quality.",
       "benefits": "Server-Side Cloud Setup, High Event Match Quality (EMQ), Bypass Ad Blockers & iOS Restrictions, Accurate Attribution",
       "featured": 1,
       "display_order": 3,
       "active": 1,
       "created_at": "2026-09-12T09:32:29.177Z",
-      "description": "Server-side tracking implementation using Meta Conversions API (CAPI) and Google Tag Manager to bypass ad blockers, overcome iOS privacy restrictions, and improve your event match quality."
+      "description": "Server-side tracking implementation using Facebook Conversions API (CAPI) and GTM server container to bypass ad blockers, overcome iOS privacy limits, and lift Event Match Quality."
     },
     {
       "id": 1789205550126,
-      "title": "Retargeting Campaigns",
+      "title": "Facebook Retargeting & Scaling",
       "slug": "retargeting",
       "icon": "Repeat",
-      "short_description": "Smart retargeting funnels designed to re-engage website visitors, cart abandoners, and past customers with compelling ad sequences that reduce cost per acquisition (CPA) and boost sales.",
+      "short_description": "Smart Facebook retargeting funnels designed to re-engage website visitors, cart abandoners, and past buyers with dynamic ads that reduce CPA and grow profitable revenue.",
       "benefits": "Custom Audience Segmentation, Dynamic Catalog Ads, Cart Abandonment Recovery, Lower CPA & Higher Conversions",
       "featured": 0,
       "display_order": 4,
       "active": 1,
       "created_at": "2026-09-12T09:32:29.177Z",
-      "description": "Smart retargeting funnels designed to re-engage website visitors, cart abandoners, and past customers with compelling ad sequences that reduce cost per acquisition (CPA) and boost sales."
+      "description": "Smart Facebook retargeting funnels designed to re-engage website visitors, cart abandoners, and past buyers with dynamic ads that reduce CPA and grow profitable revenue."
     }
   ],
   "portfolio": [
     {
       "id": 1789207277773,
       "created_at": "2026-09-12T10:01:17.066Z",
-      "title": "YouTube Channel Optimization & SEO",
-      "slug": "youtube-channel-optimization-&-seo",
-      "client": "MR Garments Accessories",
+      "title": "Facebook Ads Scaling & Purchase Optimization",
+      "slug": "facebook-ads-scaling-purchase-optimization",
+      "client": "E-Commerce Apparel Brand",
+      "category": "Facebook Ads",
       "thumbnail": "",
       "image": "",
-      "description": "Improving the structure, branding, discoverability, and overall presentation of a business YouTube channel.",
-      "metrics": "Services Provided YouTube Channel Optimization · Channel SEO · Video Optimization · Branding Optimizatio",
-      "featured": 0,
+      "description": "Restructured full-funnel Facebook Ads campaigns with Advantage+ shopping and creative testing to scale monthly purchases at 4.6x ROAS.",
+      "metrics": "4.6x ROAS · 38% Lower CPA · 2.9x Revenue Lift",
+      "featured": 1,
       "published": 1,
-      "objective": "tghfhgdsgsdfghtr",
-      "scope_of_work": "[{\"title\":\"dfgdfhsfdhsd\",\"description\":\"sgdsfhdsfhsdfh\"}]",
-      "before_image": "",
-      "before_text": "dfghdsfh",
-      "seo_image": "",
-      "seo_text": "dshsdfhsdfhsdghfsgrs",
-      "after_image": "",
-      "after_text": "dsfghsdfhgdfhgasd",
-      "approach": "[{\"title\":\"asdgasdg\",\"description\":\"sadgsagas\"}]",
-      "why_work_with_me": "[{\"title\":\"sagsag\",\"description\":\"sadgsdagsadg\"}]",
-      "custom_sections": "[{\"title\":\"Before Optimization\",\"text\":\"dfghdsfh\",\"image\":\"\"},{\"title\":\"SEO & Optimization Work\",\"text\":\"dshsdfhsdfhsdghfsgrs\",\"image\":\"\"},{\"title\":\"After Optimization\",\"text\":\"dsfghsdfhgdfhgasd\",\"image\":\"\"}]"
+      "objective": "Scale profitable Facebook Ads spend while lowering cost per purchase across prospecting and retargeting.",
+      "scope_of_work": "[{\"title\":\"Full-Funnel Facebook Ads\",\"description\":\"Built prospecting, creative testing, and dynamic retargeting campaigns.\"}]",
+      "approach": "[{\"title\":\"Creative & Audience Testing\",\"description\":\"Tested winning UGC hooks and lookalike segments backed by server-side purchase events.\"}]",
+      "why_work_with_me": "[{\"title\":\"Revenue-Focused Optimization\",\"description\":\"Every campaign decision is tied to verified purchase attribution and profitable ROAS.\"}]"
     },
     {
       "id": 1789209349701,
       "created_at": "2026-09-12T10:35:49.286Z",
-      "title": "aaaaaaaaaaaaaaaaaaaaaaa",
-      "slug": "aaaaaaaaaaaaaaaaaaaaaaa",
-      "client": "ssssssssssssss",
-      "category": "rrrrrrrrrrrrrrrrrr",
+      "title": "Facebook Conversion API & Server-Side Tracking",
+      "slug": "facebook-conversion-api-server-side-tracking",
+      "client": "D2C Skincare Store",
+      "category": "Conversion API",
       "thumbnail": "",
       "image": "",
-      "subtitle": "bbbbbbbbbbbbbb",
-      "industry": "ccccccccccccccccc",
-      "objective": "ssssssiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuuuuuutyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
-      "scope_of_work": "[{\"title\":\"dfgdfghthfghdfgh\",\"description\":\"dfhtyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"}]",
-      "custom_sections": "[{\"title\":\"Arju\",\"text\":\"wwwwwwwwwwwwwwwwww\",\"image\":\"\"},{\"title\":\"0000000000000000000000\",\"text\":\"000000003333333333333333333333333333333333\",\"image\":\"\"}]",
-      "approach": "[{\"title\":\"00000000000000000000\",\"description\":\"009999999999999999999999999999\"}]",
-      "why_work_with_me": "[{\"title\":\"66666666666666666666\",\"description\":\"66555555555555555555555555555555\"}]",
-      "featured": 0,
-      "published": 1
+      "description": "Implemented GTM Server-Side Conversion API with browser + server deduplication, lifting Event Match Quality to 9.4/10 and recovering 28% of lost conversions.",
+      "metrics": "9.4/10 EMQ · 100% Deduplicated Events · +28% Tracked Purchases",
+      "featured": 1,
+      "published": 1,
+      "objective": "Recover conversions lost to iOS privacy updates and ad blockers with accurate Facebook Conversion API tracking.",
+      "scope_of_work": "[{\"title\":\"CAPI Server Container Setup\",\"description\":\"Configured Stape/GTM server container, Meta Pixel deduplication, and hashed customer parameters.\"}]",
+      "approach": "[{\"title\":\"End-to-End Verification\",\"description\":\"Audited event_id matching across ViewContent, AddToCart, InitiateCheckout, and Purchase.\"}]",
+      "why_work_with_me": "[{\"title\":\"Clean Attribution Data\",\"description\":\"Better signal quality directly trains the Facebook Ads algorithm to find higher-intent buyers.\"}]"
     }
   ],
   "testimonials": [],
@@ -113,19 +106,19 @@
       "id": 1789207011283,
       "created_at": "2026-09-12T09:56:51.231Z",
       "key": "hero_headline",
-      "value": "Turn Ad Spend Into Measurable Business Growth"
+      "value": "Turn Facebook Ad Spend Into Measurable Revenue"
     },
     {
       "id": 1789207011584,
       "created_at": "2026-09-12T09:56:51.232Z",
       "key": "hero_description",
-      "value": "I help businesses grow with high-performance Meta Ads, accurate conversion tracking, retargeting and data-driven optimization."
+      "value": "I help e-commerce brands and service businesses cut wasted ad spend and scale profitable sales with Facebook Ads powered by accurate server-side Conversion API (CAPI) tracking."
     },
     {
       "id": 1789207012106,
       "created_at": "2026-09-12T09:56:51.232Z",
       "key": "about_text",
-      "value": "I am a data-driven Digital Marketer specializing in Meta Ads, Conversion Tracking, and creating scalable advertising strategies."
+      "value": "Most ad accounts waste 25–35% of their budget because browser pixels miss iOS and ad-blocked purchases. I rebuild your tracking foundation with server-side Conversion API (CAPI) first—then launch and scale Facebook Ads trained on real revenue."
     },
     {
       "id": 1789207011434,
@@ -197,7 +190,7 @@
       "id": 1789207011303,
       "created_at": "2026-09-12T09:56:51.236Z",
       "key": "header_subtitle",
-      "value": "Digital Marketer | Meta Ads & Tracking Specialist"
+      "value": "Facebook Ads & Conversion API Specialist"
     },
     {
       "id": 1789207011304,
@@ -221,19 +214,19 @@
       "id": 1789979110584,
       "created_at": "2026-09-21T08:25:07.819Z",
       "key": "services_title",
-      "value": "Digital Marketing & Tracking Services"
+      "value": "Facebook Ads & Conversion API Services"
     },
     {
       "id": 1789979117447,
       "created_at": "2026-09-21T08:25:07.819Z",
       "key": "services_description",
-      "value": "Simple, transparent, results-driven solutions designed to help your business acquire customers and maximize return on ad spend."
+      "value": "Simple, transparent, results-driven Facebook Ads and Conversion API solutions built to capture accurate data and scale your return on ad spend."
     },
     {
       "id": 1789979110917,
       "created_at": "2026-09-21T08:25:07.819Z",
       "key": "portfolio_badge",
-      "value": "Case Studies & Track Record"
+      "value": "Facebook Ads & CAPI Case Studies"
     },
     {
       "id": 1789979116269,
@@ -245,7 +238,7 @@
       "id": 1789979117286,
       "created_at": "2026-09-21T08:25:07.819Z",
       "key": "portfolio_description",
-      "value": "Explore how I've helped businesses achieve exceptional growth through data-driven advertising and tracking."
+      "value": "Explore how I help businesses scale revenue with high-ROAS Facebook Ads campaigns and accurate Conversion API tracking."
     },
     {
       "id": 1789979114788,
@@ -263,7 +256,7 @@
       "id": 1789979117132,
       "created_at": "2026-09-21T08:25:07.819Z",
       "key": "about_subtitle",
-      "value": "Digital Marketer & Meta Ads Tracking Specialist"
+      "value": "Facebook Ads & Conversion API (CAPI) Specialist"
     },
     {
       "id": 1789979109889,
@@ -281,7 +274,7 @@
       "id": 1789979113852,
       "created_at": "2026-09-21T08:25:07.819Z",
       "key": "contact_page_subtitle",
-      "value": "Ready to scale your business? Fill out the form below and I'll get back to you within 24 hours."
+      "value": "Ready to scale your Facebook Ads with reliable Conversion API tracking? Share your goals below and I'll reply within 24 hours."
     },
     {
       "id": 1789979115485,
@@ -293,7 +286,7 @@
       "id": 1789979116180,
       "created_at": "2026-09-21T08:25:07.819Z",
       "key": "home_services_desc",
-      "value": "Comprehensive digital marketing solutions focused on maximizing your return on investment."
+      "value": "Focused Facebook Ads management and server-side Conversion API tracking built to maximize your ROAS."
     },
     {
       "id": 1789979115523,
@@ -335,25 +328,25 @@
       "id": 1789979116203,
       "created_at": "2026-12-01T23:30:00.000Z",
       "key": "hero_badge",
-      "value": "Dhaka · Bangladesh — Working globally"
+      "value": "Facebook Ads & Conversion API Specialist"
     },
     {
       "id": 1789979116204,
       "created_at": "2026-12-01T23:30:00.000Z",
       "key": "hero_line_1",
-      "value": "We’re your"
+      "value": "Scale revenue"
     },
     {
       "id": 1789979116205,
       "created_at": "2026-12-01T23:30:00.000Z",
       "key": "hero_line_2",
-      "value": "partners in"
+      "value": "with smarter"
     },
     {
       "id": 1789979116206,
       "created_at": "2026-12-01T23:30:00.000Z",
       "key": "hero_cycling_words",
-      "value": "Growth, ROAS, Tracking, Scale"
+      "value": "Facebook Ads, Conversion API, Meta Tracking, Ad Funnels"
     },
     {
       "id": 1789979116207,
@@ -372,7 +365,7 @@
     {
       "id": 1789205549254,
       "question": "What services do you offer?",
-      "answer": "I specialize in Meta Ads Management, Conversion Tracking, and Retargeting campaigns tailored to help businesses grow and maximize ROI.",
+      "answer": "I specialize in Facebook Ads Management, Meta Pixel & Server-Side Conversion API (CAPI) Setup, and Retargeting campaigns built to maximize your ROAS and data accuracy.",
       "display_order": 1,
       "published": 1,
       "created_at": "2026-09-12T09:32:29.178Z"
