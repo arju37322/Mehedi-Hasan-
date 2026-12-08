@@ -165,8 +165,8 @@ export const SocialButton: React.FC<SocialButtonProps> = ({
       : 'w-10 h-10 sm:w-11 sm:h-11';
 
   const variantStyles = variant === 'dark'
-    ? 'bg-[#14264f] text-[#a9bddd] hover:bg-[#e8552e] hover:text-white border-[#2e4f8c] hover:border-[#e8552e] shadow-xs'
-    : 'bg-[#f2f5fa] text-[#1e3a6e] hover:bg-[#1e3a6e] hover:text-white border-[#a9bddd] hover:border-[#1e3a6e] shadow-2xs';
+    ? 'bg-[#3a005e] text-[#e9d5ff] hover:bg-[#9400d4] hover:text-white border-[#7226a6] hover:border-[#9400d4] shadow-xs'
+    : 'bg-[#f8f2fc] text-[#3b0059] hover:bg-[#9400d4] hover:text-white border-[#d8b4f0] hover:border-[#9400d4] shadow-2xs';
 
   return (
     <a

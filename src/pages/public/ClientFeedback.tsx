@@ -5,11 +5,11 @@ import {
   Star,
   Image as ImageIcon,
   ZoomIn,
-  CheckCircle2,
+  Quote,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { FeedbackScreenshotModal } from '@/src/components/common/FeedbackScreenshotModal';
 import { useSettings } from '@/src/context/SettingsContext';
+import { HeroAmbientBackdrop } from '@/src/components/common/HeroAmbientBackdrop';
 
 export default function ClientFeedback() {
   const [testimonials, setTestimonials] = useState<any[]>([]);
@@ -26,101 +26,71 @@ export default function ClientFeedback() {
   }, []);
 
   return (
-    <div className="bg-[#ffffff] min-h-screen">
-      {/* Page Header */}
-      <section className="py-16 sm:py-24 bg-[#ffffff] border-b border-[#a9bddd]/45 relative overflow-hidden">
-        <span
-          className="kf-blob"
-          style={{
-            width: '180px',
-            height: '180px',
-            background: 'var(--wave)',
-            top: '12%',
-            right: '8%',
-            animationDuration: '10s',
-          }}
-        />
-        <div className="max-w-[1100px] mx-auto px-5 sm:px-6 relative z-10">
+    <div className="bg-[#ffffff] text-[#3b0059] min-h-screen">
+      {/* Crisp White Editorial Header */}
+      <section className="relative py-20 sm:py-24 bg-[#ffffff] border-b border-[#d8b4f0]/55 overflow-hidden">
+        <HeroAmbientBackdrop variant="header" />
+
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
           <div className="max-w-3xl">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="eyebrow mb-4"
-            >
+            <p className="eyebrow mb-4">
               {settings.feedback_badge || 'Facebook Ads & CAPI Client Reviews'}
-            </motion.p>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="display-l mb-6"
-            >
+            </p>
+            <h1 className="display-l m-0 mb-5">
               {settings.feedback_title || 'Client Feedback & Reviews'}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.16 }}
-              className="body-lead max-w-2xl"
-            >
+            </h1>
+            <p className="body-lead !text-[#491d6b] max-w-2xl m-0">
               {settings.feedback_description ||
                 'Verified feedback and ad performance proof from businesses scaling with Facebook Ads and server-side Conversion API.'}
-            </motion.p>
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 bg-[#f2f5fa]">
-        <div className="max-w-[1100px] mx-auto px-5 sm:px-6">
+      <section className="py-16 sm:py-24 bg-[#f8f2fc]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
           {testimonials.length === 0 ? (
-            <div className="text-center py-20 bg-[#ffffff] rounded-xl border border-[#a9bddd]/60 px-4">
-              <MessageSquareQuote size={44} className="mx-auto text-[#a9bddd] mb-4" />
+            <div className="text-center py-20 bg-[#ffffff] rounded-[6px] border border-[#d8b4f0] px-4">
+              <MessageSquareQuote size={44} className="mx-auto text-[#d8b4f0] mb-4" />
               <h3 className="heading-lg mb-2">No feedback available yet</h3>
-              <p className="text-[#5b7cb8]">Check back later for client testimonials.</p>
+              <p className="text-[#6d3299]">Check back later for client testimonials.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
-              {testimonials.map((testimonial, idx) => (
-                <motion.div
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+              {testimonials.map((testimonial) => (
+                <div
                   key={testimonial.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="bg-[#ffffff] p-6 sm:p-8 rounded-xl border border-[#a9bddd]/60 hover:border-[#1e3a6e] flex flex-col transition-all w-full group"
+                  className="bg-[#ffffff] p-7 sm:p-9 rounded-[6px] border border-[#d8b4f0] hover:border-[#9400d4] flex flex-col transition-all w-full group shadow-[0_24px_48px_-36px_rgba(59,0,89,0.28)]"
                 >
-                  <div className="flex items-center gap-4 mb-5 pb-4 border-b border-[#a9bddd]/40">
+                  <div className="flex items-center gap-4 mb-5 pb-5 border-b border-[#d8b4f0]/50">
                     {testimonial.photo ? (
                       <img
                         src={testimonial.photo}
                         alt={testimonial.client_name}
-                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-[#a9bddd] shrink-0"
+                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-[#d8b4f0] shrink-0"
                         referrerPolicy="no-referrer"
                       />
                     ) : (
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#1e3a6e] text-white font-bold text-lg flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#9400d4] text-white font-display text-xl flex items-center justify-center shrink-0">
                         {testimonial.client_name
                           ? testimonial.client_name.charAt(0).toUpperCase()
                           : 'C'}
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <h4 className="font-bold text-[#1e3a6e] text-base sm:text-lg leading-snug break-words">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                        <h4 className="font-sans-clean font-bold text-[#3b0059] text-base sm:text-lg leading-snug break-words m-0">
                           {testimonial.client_name}
                         </h4>
                         {testimonial.feedback_image && (
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#e8552e] shrink-0">
-                            <CheckCircle2 size={12} /> Proof
+                          <span className="font-sans-clean text-xs font-semibold text-[#9400d4]">
+                            · Verified Proof
                           </span>
                         )}
                       </div>
 
                       {testimonial.company && (
-                        <p className="text-xs sm:text-sm text-[#5b7cb8] font-medium break-words mt-0.5">
+                        <p className="font-sans-clean text-xs sm:text-sm text-[#6d3299] break-words mt-0.5 mb-0">
                           {testimonial.company}
                         </p>
                       )}
@@ -128,12 +98,12 @@ export default function ClientFeedback() {
                         {[1, 2, 3, 4, 5].map((starVal) => (
                           <Star
                             key={starVal}
-                            size={15}
+                            size={14}
                             className={
                               starVal <=
                               (testimonial.rating !== undefined ? testimonial.rating : 5)
-                                ? 'text-[#e9b85c] fill-[#e9b85c]'
-                                : 'text-[#a9bddd]'
+                                ? 'text-[#9400d4] fill-[#9400d4]'
+                                : 'text-[#d8b4f0]/40'
                             }
                           />
                         ))}
@@ -141,15 +111,18 @@ export default function ClientFeedback() {
                     </div>
                   </div>
 
-                  <p className="text-[#1e3a6e] text-base leading-relaxed italic mb-5 flex-1 break-words">
-                    "{testimonial.feedback}"
-                  </p>
+                  <div className="flex-1 mb-5">
+                    <Quote size={20} className="text-[#9400d4] mb-2.5 opacity-80" />
+                    <p className="font-serif-editorial text-[#3b0059] text-base sm:text-lg leading-relaxed break-words m-0">
+                      {testimonial.feedback}
+                    </p>
+                  </div>
 
                   {testimonial.feedback_image && (
-                    <div className="mt-2 pt-4 border-t border-dashed border-[#a9bddd]">
+                    <div className="mt-2 pt-4 border-t border-[#d8b4f0]/50">
                       <div className="flex items-center justify-between mb-2.5">
-                        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1e3a6e]">
-                          <ImageIcon size={14} className="text-[#e8552e]" />
+                        <div className="flex items-center gap-1.5 font-sans-clean text-xs font-semibold text-[#3b0059]">
+                          <ImageIcon size={14} className="text-[#9400d4]" />
                           <span>Social Proof Screenshot</span>
                         </div>
                         <button
@@ -162,7 +135,7 @@ export default function ClientFeedback() {
                               rating: testimonial.rating,
                             })
                           }
-                          className="text-xs font-semibold text-[#e8552e] hover:underline inline-flex items-center gap-1"
+                          className="font-sans-clean text-xs font-semibold text-[#9400d4] hover:underline inline-flex items-center gap-1 cursor-pointer"
                         >
                           <ZoomIn size={13} /> Click to Enlarge
                         </button>
@@ -177,7 +150,7 @@ export default function ClientFeedback() {
                             rating: testimonial.rating,
                           })
                         }
-                        className="relative rounded-lg overflow-hidden border border-[#a9bddd]/60 bg-[#0e1f4a] group/img cursor-pointer max-h-48 flex items-center justify-center"
+                        className="relative rounded-[4px] overflow-hidden border border-[#d8b4f0] bg-[#280042] group/img cursor-pointer max-h-48 flex items-center justify-center"
                       >
                         <img
                           src={testimonial.feedback_image}
@@ -188,7 +161,7 @@ export default function ClientFeedback() {
                       </div>
                     </div>
                   )}
-                </motion.div>
+                </div>
               ))}
             </div>
           )}

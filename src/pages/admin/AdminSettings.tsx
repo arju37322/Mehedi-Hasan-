@@ -415,21 +415,43 @@ export default function AdminSettings() {
       {activeTab === 'footer' && (
         <div className="space-y-6">
           {/* Live Interactive Footer Preview */}
-          <div className="rounded-2xl overflow-hidden border border-[#2e4f8c] shadow-sm">
-            <div className="bg-[#0a1738] px-5 py-2.5 flex items-center justify-between border-b border-[#2e4f8c]/50">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#e9b85c]">
+          <div className="rounded-2xl overflow-hidden border border-[#7226a6] shadow-sm">
+            <div className="bg-[#1b0030] px-5 py-2.5 flex items-center justify-between border-b border-[#7226a6]/50">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#e9d5ff]">
                 Live Footer Preview (লাইভ প্রিভিউ)
               </span>
-              <span className="text-[11px] text-[#a9bddd]/80">
+              <span className="text-[11px] text-[#e9d5ff]/80">
                 Save Changes চাপলেই ওয়েবসাইটে লাইভ হয়ে যাবে
               </span>
             </div>
-            <div className="bg-[#0e1f4a] text-[#a9bddd] p-6 sm:p-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 pb-6 border-b border-[#2e4f8c]/55">
+            <div className="bg-[#280042] text-[#e9d5ff] p-6 sm:p-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 pb-6 border-b border-[#7226a6]/55">
                 <div className="sm:col-span-2 lg:col-span-3 space-y-3">
-                  <BrandMark brandName={brandName} logoUrl={settings.site_logo} variant="footer" size="md" />
+                  <BrandMark
+                    brandName={brandName}
+                    logoUrl={settings.site_logo}
+                    variant="footer"
+                    heightPx={Number(settings.footer_logo_height) || 44}
+                    logoScalePct={
+                      settings.brand_logo_scale !== undefined && settings.brand_logo_scale !== ''
+                        ? Number(settings.brand_logo_scale)
+                        : 100
+                    }
+                    logoGapPx={
+                      settings.brand_logo_gap !== undefined && settings.brand_logo_gap !== ''
+                        ? Number(settings.brand_logo_gap)
+                        : undefined
+                    }
+                    logoOffsetY={
+                      settings.brand_logo_offset_y !== undefined && settings.brand_logo_offset_y !== ''
+                        ? Number(settings.brand_logo_offset_y)
+                        : 0
+                    }
+                    displayMode={settings.logo_display_mode === 'image_only' ? 'image_only' : 'unified'}
+                    colorMode={settings.logo_color_mode === 'original' ? 'original' : 'theme'}
+                  />
                   {(settings.footer_about === undefined || settings.footer_about.trim() !== '') && (
-                    <p className="text-xs text-[#a9bddd] leading-relaxed">
+                    <p className="text-xs text-[#e9d5ff] leading-relaxed">
                       {settings.footer_about ||
                         'Facebook Ads & Server-Side Conversion API (CAPI) Specialist helping brands eliminate wasted ad spend and scale profitable revenue.'}
                     </p>
@@ -461,7 +483,7 @@ export default function AdminSettings() {
                     )}
                   </div>
                   {(settings.footer_follow_text === undefined || settings.footer_follow_text.trim() !== '') && (
-                    <p className="text-[11px] text-[#a9bddd]/75 mt-2.5 leading-relaxed">
+                    <p className="text-[11px] text-[#e9d5ff]/75 mt-2.5 leading-relaxed">
                       {settings.footer_follow_text ||
                         'Follow for Facebook Ads, CAPI tracking & scaling insights.'}
                     </p>
@@ -474,19 +496,19 @@ export default function AdminSettings() {
                   </h4>
                   {(settings.footer_show_email ?? 'true') !== 'false' && (
                     <div className="flex items-center gap-2">
-                      <Mail size={13} className="text-[#e9b85c] shrink-0" />
+                      <Mail size={13} className="text-[#e9d5ff] shrink-0" />
                       <span>{settings.contact_email || 'mehedihasanofficial.mkt@gmail.com'}</span>
                     </div>
                   )}
                   {(settings.footer_show_phone ?? 'true') !== 'false' && (
                     <div className="flex items-center gap-2">
-                      <Phone size={13} className="text-[#e9b85c] shrink-0" />
+                      <Phone size={13} className="text-[#e9d5ff] shrink-0" />
                       <span>{settings.contact_phone || '+8801895424172'}</span>
                     </div>
                   )}
                   {(settings.footer_show_cta ?? 'true') !== 'false' &&
                     (settings.footer_cta_text === undefined || settings.footer_cta_text.trim() !== '') && (
-                      <div className="text-[#e9b85c] font-semibold inline-flex items-center gap-1 pt-0.5">
+                      <div className="text-[#e9d5ff] font-semibold inline-flex items-center gap-1 pt-0.5">
                         <span>{settings.footer_cta_text || 'Book Free Ad Audit'}</span>
                         <ArrowRight size={12} />
                       </div>
@@ -494,7 +516,7 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#a9bddd]/80">
+              <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#e9d5ff]/80">
                 <span>
                   {settings.footer_copyright || `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`}
                 </span>
@@ -1019,26 +1041,301 @@ export default function AdminSettings() {
                 </div>
               </div>
 
+              {/* Unified Logo Display, Color Mode & Size Controls */}
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                      Logo Layout Style (লোগো ও নাম দেখানোর ধরন)
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleChange('logo_display_mode', 'unified')}
+                        className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left ${
+                          (settings.logo_display_mode || 'unified') === 'unified'
+                            ? 'bg-purple-700 text-white border-purple-700 shadow-sm'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300'
+                        }`}
+                      >
+                        Icon + Name Unified
+                        <span className="block text-[10px] font-normal opacity-80 mt-0.5">
+                          লোগো ও নাম একসাথে একটি লোগো হিসেবে দেখাবে
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleChange('logo_display_mode', 'image_only')}
+                        className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left ${
+                          settings.logo_display_mode === 'image_only'
+                            ? 'bg-purple-700 text-white border-purple-700 shadow-sm'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300'
+                        }`}
+                      >
+                        Single Image Logo Only
+                        <span className="block text-[10px] font-normal opacity-80 mt-0.5">
+                          শুধু আপলোড করা ইমেজটিই দেখাবে
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                      Logo Color Mode (লোগোর কালার)
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleChange('logo_color_mode', 'theme')}
+                        className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left ${
+                          (settings.logo_color_mode || 'theme') === 'theme'
+                            ? 'bg-purple-700 text-white border-purple-700 shadow-sm'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300'
+                        }`}
+                      >
+                        Theme Purple / White
+                        <span className="block text-[10px] font-normal opacity-80 mt-0.5">
+                          হেডারে #3b0059 ও ফুটারে সাদা রঙ
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleChange('logo_color_mode', 'original')}
+                        className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left ${
+                          settings.logo_color_mode === 'original'
+                            ? 'bg-purple-700 text-white border-purple-700 shadow-sm'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300'
+                        }`}
+                      >
+                        Keep Original Colors
+                        <span className="block text-[10px] font-normal opacity-80 mt-0.5">
+                          আপলোড করা লোগোর আসল রঙ রাখবে
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Independent Header & Footer Size Sliders */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-3 border-t border-slate-200">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-sm font-semibold text-slate-800">
+                        Header Logo Size (হেডার লোগো সাইজ)
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                          {Number(settings.header_logo_height) || 34}px
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleChange('header_logo_height', '34')}
+                          className="text-[11px] font-medium text-slate-500 hover:text-purple-700 underline"
+                        >
+                          Reset
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min={20}
+                      max={84}
+                      step={2}
+                      value={Number(settings.header_logo_height) || 34}
+                      onChange={(e) => handleChange('header_logo_height', e.target.value)}
+                      className="w-full accent-purple-700 cursor-pointer"
+                    />
+                    <div className="flex justify-between text-[11px] text-slate-400 mt-1">
+                      <span>20px (Small)</span>
+                      <span>34px (Default)</span>
+                      <span>84px (Large)</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-sm font-semibold text-slate-800">
+                        Footer Logo Size (ফুটার লোগো সাইজ)
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                          {Number(settings.footer_logo_height) || 44}px
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleChange('footer_logo_height', '44')}
+                          className="text-[11px] font-medium text-slate-500 hover:text-purple-700 underline"
+                        >
+                          Reset
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min={24}
+                      max={104}
+                      step={2}
+                      value={Number(settings.footer_logo_height) || 44}
+                      onChange={(e) => handleChange('footer_logo_height', e.target.value)}
+                      className="w-full accent-purple-700 cursor-pointer"
+                    />
+                    <div className="flex justify-between text-[11px] text-slate-400 mt-1">
+                      <span>24px (Small)</span>
+                      <span>44px (Default)</span>
+                      <span>104px (Large)</span>
+                    </div>
+                  </div>
+                </div>
+                {/* Brand Logo (Header & Footer) Size & Alignment to seat perfectly with name */}
+                <div className="pt-4 border-t border-slate-200 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h4 className="text-sm font-bold text-slate-900">
+                        Brand Logo (Header &amp; Footer) Size &amp; Placement
+                      </h4>
+                      <p className="text-xs text-slate-500">
+                        নামের পাশে লোগোর আকার, মাঝের ফাঁকা ও উপর-নিচ পজিশন নিখুঁতভাবে বসিয়ে নিন (Header ও Footer উভয় জায়গায় কাজ করবে)।
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleChange('brand_logo_scale', '100');
+                        handleChange('brand_logo_gap', '');
+                        handleChange('brand_logo_offset_y', '0');
+                      }}
+                      className="text-xs font-semibold text-purple-700 hover:underline"
+                    >
+                      Reset All Alignment
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div className="bg-white p-3.5 rounded-xl border border-slate-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-xs font-bold text-slate-800">
+                          Brand Logo (Header &amp; Footer) Size
+                        </label>
+                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                          {Number(settings.brand_logo_scale) || 100}%
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={50}
+                        max={200}
+                        step={5}
+                        value={Number(settings.brand_logo_scale) || 100}
+                        onChange={(e) => handleChange('brand_logo_scale', e.target.value)}
+                        className="w-full accent-purple-700 cursor-pointer"
+                      />
+                      <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                        <span>50% (Smaller)</span>
+                        <span>100%</span>
+                        <span>200% (Larger)</span>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-3.5 rounded-xl border border-slate-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-xs font-bold text-slate-800">
+                          Spacing (Logo &amp; Name Gap)
+                        </label>
+                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                          {settings.brand_logo_gap !== undefined && settings.brand_logo_gap !== ''
+                            ? `${settings.brand_logo_gap}px`
+                            : 'Auto'}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={-12}
+                        max={28}
+                        step={1}
+                        value={
+                          settings.brand_logo_gap !== undefined && settings.brand_logo_gap !== ''
+                            ? Number(settings.brand_logo_gap)
+                            : 8
+                        }
+                        onChange={(e) => handleChange('brand_logo_gap', e.target.value)}
+                        className="w-full accent-purple-700 cursor-pointer"
+                      />
+                      <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                        <span>-12px (Tight)</span>
+                        <span>8px</span>
+                        <span>28px (Wide)</span>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-3.5 rounded-xl border border-slate-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-xs font-bold text-slate-800">
+                          Vertical Align (Up / Down)
+                        </label>
+                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                          {Number(settings.brand_logo_offset_y) || 0}px
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={-12}
+                        max={12}
+                        step={1}
+                        value={Number(settings.brand_logo_offset_y) || 0}
+                        onChange={(e) => handleChange('brand_logo_offset_y', e.target.value)}
+                        className="w-full accent-purple-700 cursor-pointer"
+                      />
+                      <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                        <span>-12px (Up)</span>
+                        <span>0px (Center)</span>
+                        <span>+12px (Down)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Live Header & Footer Brand Preview */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col gap-2">
+                <div className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col gap-3 overflow-x-auto">
                   <span className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
-                    Header Live Preview
+                    Header Live Preview ({Number(settings.header_logo_height) || 34}px · Logo {Number(settings.brand_logo_scale) || 100}%)
                   </span>
                   <BrandMark
                     brandName={settings.site_name || 'Mehedi Arju'}
                     logoUrl={settings.site_logo}
                     variant="header"
+                    heightPx={Number(settings.header_logo_height) || 34}
+                    logoScalePct={Number(settings.brand_logo_scale) || 100}
+                    logoGapPx={
+                      settings.brand_logo_gap !== undefined && settings.brand_logo_gap !== ''
+                        ? Number(settings.brand_logo_gap)
+                        : undefined
+                    }
+                    logoOffsetY={Number(settings.brand_logo_offset_y) || 0}
+                    displayMode={settings.logo_display_mode === 'image_only' ? 'image_only' : 'unified'}
+                    colorMode={settings.logo_color_mode === 'original' ? 'original' : 'theme'}
                   />
                 </div>
-                <div className="p-4 rounded-xl border border-[#2e4f8c] bg-[#0e1f4a] flex flex-col gap-2">
-                  <span className="text-[11px] uppercase tracking-wider text-[#a9bddd] font-semibold">
-                    Footer Live Preview
+                <div className="p-4 rounded-xl border border-[#7226a6] bg-[#280042] flex flex-col gap-3 overflow-x-auto">
+                  <span className="text-[11px] uppercase tracking-wider text-[#e9d5ff] font-semibold">
+                    Footer Live Preview ({Number(settings.footer_logo_height) || 44}px · Logo {Number(settings.brand_logo_scale) || 100}%)
                   </span>
                   <BrandMark
                     brandName={settings.site_name || 'Mehedi Arju'}
                     logoUrl={settings.site_logo}
                     variant="footer"
+                    heightPx={Number(settings.footer_logo_height) || 44}
+                    logoScalePct={Number(settings.brand_logo_scale) || 100}
+                    logoGapPx={
+                      settings.brand_logo_gap !== undefined && settings.brand_logo_gap !== ''
+                        ? Number(settings.brand_logo_gap)
+                        : undefined
+                    }
+                    logoOffsetY={Number(settings.brand_logo_offset_y) || 0}
+                    displayMode={settings.logo_display_mode === 'image_only' ? 'image_only' : 'unified'}
+                    colorMode={settings.logo_color_mode === 'original' ? 'original' : 'theme'}
                   />
                 </div>
               </div>

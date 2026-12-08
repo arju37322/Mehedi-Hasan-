@@ -7,8 +7,8 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { useSettings } from '../../context/SettingsContext';
+import { HeroAmbientBackdrop } from '@/src/components/common/HeroAmbientBackdrop';
 
 export default function Services() {
   const [services, setServices] = useState<any[]>([]);
@@ -41,60 +41,34 @@ export default function Services() {
       : `https://wa.me/${whatsappNumber}`;
 
   return (
-    <div className="bg-[#ffffff] min-h-screen">
-      {/* Editorial Page Header */}
-      <section className="py-16 sm:py-24 bg-[#ffffff] border-b border-[#a9bddd]/45 relative overflow-hidden">
-        <span
-          className="kf-blob"
-          style={{
-            width: '180px',
-            height: '180px',
-            background: 'var(--ink-faint)',
-            top: '8%',
-            right: '8%',
-            animationDuration: '10s',
-          }}
-        />
+    <div className="bg-[#ffffff] text-[#3b0059] min-h-screen">
+      {/* Editorial White Header with Purple Geometric Motifs */}
+      <section className="relative py-20 sm:py-24 bg-[#ffffff] border-b border-[#d8b4f0]/55 overflow-hidden">
+        <HeroAmbientBackdrop variant="header" />
+
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
           <div className="max-w-3xl">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="eyebrow mb-4"
-            >
+            <p className="eyebrow mb-4">
               {settings.services_badge || 'What I Offer'}
-            </motion.p>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="display-l mb-6"
-            >
+            </p>
+            <h1 className="display-l m-0 mb-5">
               {settings.services_title || 'Facebook Ads & Conversion API Services'}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.16 }}
-              className="body-lead max-w-2xl"
-            >
+            </h1>
+            <p className="body-lead !text-[#491d6b] max-w-2xl m-0">
               {settings.services_description ||
                 'Focused Facebook Ads management and server-side Conversion API tracking built to capture every conversion and scale your ROAS.'}
-            </motion.p>
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Services List */}
-      <section className="py-16 sm:py-24 bg-[#f2f5fa] border-b border-[#a9bddd]/45">
+      {/* Dashed Hover-Invert Service Cards Grid */}
+      <section className="py-16 sm:py-24 bg-[#f8f2fc] border-b border-[#d8b4f0]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
           {loading && (
             <div className="py-20 text-center flex flex-col items-center justify-center">
-              <div className="w-10 h-10 border-4 border-[#1e3a6e] border-t-transparent rounded-full animate-spin mb-4" />
-              <p className="text-[#5b7cb8] font-medium">Loading services...</p>
+              <div className="w-10 h-10 border-4 border-[#3b0059] border-t-[#9400d4] rounded-full animate-spin mb-4" />
+              <p className="text-[#6d3299] font-medium">Loading services...</p>
             </div>
           )}
 
@@ -111,20 +85,16 @@ export default function Services() {
                     .split(/,|\n/)
                     .map((b: string) => b.trim())
                     .filter(Boolean)
-                    .slice(0, 3);
+                    .slice(0, 4);
                 }
 
                 return (
-                  <motion.div
+                  <div
                     key={service.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-30px' }}
-                    transition={{ duration: 0.45, delay: i * 0.08 }}
-                    className="bg-[#ffffff] rounded-xl border border-[#a9bddd]/60 hover:border-[#1e3a6e] transition-all duration-300 flex flex-col justify-between overflow-hidden group shadow-[0_12px_32px_-20px_rgba(14,31,74,0.22)]"
+                    className="kf-service-card flex flex-col justify-between overflow-hidden group"
                   >
                     {service.image_url && (
-                      <div className="w-full h-52 overflow-hidden bg-[#0e1f4a] border-b border-[#a9bddd]/40 relative">
+                      <div className="w-full h-52 overflow-hidden bg-[#280042] border-b border-[#d8b4f0]/55 relative">
                         <img
                           src={service.image_url}
                           alt={service.title}
@@ -134,38 +104,38 @@ export default function Services() {
                       </div>
                     )}
 
-                    <div className="p-7 sm:p-8 flex-1 flex flex-col">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="font-mono-tabular text-xs font-semibold text-[#5b7cb8] tracking-widest">
-                          {String(i + 1).padStart(2, '0')} / SERVICE
+                    <div className="p-7 sm:p-9 flex-1 flex flex-col">
+                      <div className="flex items-center justify-between mb-5">
+                        <span className="kf-sc-meta font-mono-tabular text-xs font-bold text-[#9400d4] tracking-widest transition-colors">
+                          {String(i + 1).padStart(2, '0')} · SERVICE
                         </span>
                         <Link
                           to={targetDetailUrl}
-                          className="w-9 h-9 rounded-full border border-[#a9bddd] inline-flex items-center justify-center text-[#1e3a6e] group-hover:bg-[#e8552e] group-hover:border-[#e8552e] group-hover:text-white group-hover:rotate-45 transition-all"
+                          className="kf-sc-arrow w-10 h-10 rounded-full border border-[#d8b4f0] inline-flex items-center justify-center text-[#3b0059] transition-all duration-200"
                           aria-label={`View ${service.title}`}
                         >
-                          <ArrowUpRight size={16} />
+                          <ArrowUpRight size={17} />
                         </Link>
                       </div>
 
-                      <h2 className="heading-lg mb-3 group-hover:text-[#e8552e] transition-colors">
+                      <h2 className="heading-lg kf-sc-title mb-3 transition-colors">
                         <Link to={targetDetailUrl}>{service.title}</Link>
                       </h2>
 
-                      <p className="text-[#4a66a0] text-base leading-relaxed mb-6 whitespace-pre-line flex-1">
+                      <p className="kf-sc-body text-[#491d6b] text-base leading-relaxed mb-6 whitespace-pre-line flex-1 transition-colors">
                         {mainDesc}
                       </p>
 
                       {highlights.length > 0 && (
-                        <div className="space-y-2 mb-6 pt-4 border-t border-dashed border-[#a9bddd]">
+                        <div className="kf-sc-divider space-y-2.5 mb-7 pt-5 border-t border-[#d8b4f0]/50 transition-colors">
                           {highlights.map((h, idx) => (
                             <div
                               key={idx}
-                              className="flex items-start text-sm text-[#1e3a6e] font-medium"
+                              className="kf-sc-item flex items-start font-sans-clean text-sm text-[#3b0059] font-medium transition-colors"
                             >
                               <CheckCircle2
                                 size={16}
-                                className="text-[#e8552e] mr-2.5 shrink-0 mt-0.5"
+                                className="kf-sc-accent text-[#9400d4] mr-2.5 shrink-0 mt-0.5 transition-colors"
                               />
                               <span>{h}</span>
                             </div>
@@ -173,15 +143,15 @@ export default function Services() {
                         </div>
                       )}
 
-                      <div className="pt-5 border-t border-[#a9bddd]/40 flex flex-wrap items-center justify-between gap-4 mt-auto">
-                        <Link to={contactUrl} className="btn-kf btn-kf-primary !py-2.5 !px-5 !text-sm">
+                      <div className="kf-sc-divider pt-5 border-t border-[#d8b4f0]/50 flex flex-wrap items-center justify-between gap-4 mt-auto transition-colors">
+                        <Link to={contactUrl} className="btn-kf btn-kf-primary kf-sc-btn !py-2.5 !px-5 !text-sm">
                           <span>Get Started</span>
                           <ArrowRight size={14} />
                         </Link>
 
                         <Link
                           to={targetDetailUrl}
-                          className="inline-flex items-center text-sm font-semibold text-[#5b7cb8] hover:text-[#e8552e] transition-colors"
+                          className="kf-sc-link inline-flex items-center font-sans-clean text-sm font-semibold text-[#3b0059] hover:text-[#9400d4] transition-colors"
                         >
                           <span>View Details</span>
                           <ArrowRight
@@ -191,7 +161,7 @@ export default function Services() {
                         </Link>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
@@ -199,15 +169,17 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Bottom Consultation Banner */}
-      <section className="py-16 sm:py-20 bg-[#0e1f4a] kf-halftone">
+      {/* Bottom Deep Purple Consultation Banner */}
+      <section className="py-16 sm:py-22 bg-[#280042] text-white kf-halftone overflow-hidden">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
-            <p className="eyebrow !text-[#e9b85c] mb-2">Custom Facebook Ads & CAPI Strategy</p>
-            <h3 className="heading-lg !text-white mb-2">
+            <p className="eyebrow !text-[#e9d5ff] mb-2.5">
+              Custom Facebook Ads &amp; CAPI Strategy
+            </p>
+            <h3 className="heading-lg !text-white mb-2.5">
               Need a Custom Facebook Ads or Conversion API Setup?
             </h3>
-            <p className="text-[#a9bddd] text-base max-w-xl leading-relaxed">
+            <p className="body-lead !text-[#e9d5ff] text-base max-w-xl m-0">
               Want to fix missing Pixel purchases, deploy server-side Conversion API, or scale
               winning Facebook campaigns? Reach out directly to discuss your goals.
             </p>

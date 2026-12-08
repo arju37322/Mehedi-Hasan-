@@ -185,7 +185,7 @@ async function seedDb() {
       ['hero_headline', 'Scale Revenue With Smarter Facebook Ads & Conversion API'],
       ['hero_description', 'I help e-commerce brands and service businesses cut wasted ad spend and scale profitable sales with Facebook Ads powered by accurate server-side Conversion API (CAPI) tracking.'],
       ['about_text', 'Most ad accounts waste 25–35% of their budget because browser pixels miss iOS and ad-blocked purchases. I rebuild your tracking foundation with server-side Conversion API (CAPI) first—then launch and scale Facebook Ads trained on real revenue.'],
-      ['contact_email', 'hello@mehedihasan.com'],
+      ['contact_email', 'hello@mehediarju.com'],
       ['contact_phone', '+1234567890'],
       ['linkedin_url', '#'],
       ['facebook_url', '#'],

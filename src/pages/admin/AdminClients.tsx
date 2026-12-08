@@ -276,9 +276,9 @@ export default function AdminClients() {
           </div>
 
           {currentClient.logo_url && (
-            <div className="p-6 rounded-xl bg-[#0e1f4a] border border-[#2e4f8c] flex flex-col items-center justify-center gap-3 oc-logo-item">
-              <span className="text-[11px] uppercase tracking-widest text-[#a9bddd]">
-                Live Website Preview (Dark Section — Hover to see gold tint)
+            <div className="p-6 rounded-xl bg-[#280042] border border-[#7226a6] flex flex-col items-center justify-center gap-3 oc-logo-item">
+              <span className="text-[11px] uppercase tracking-widest text-[#e9d5ff]">
+                Live Website Preview (Purple Section — Hover to see glow)
               </span>
               <ClientLogoMark
                 name={currentClient.name || 'Preview'}
@@ -529,7 +529,7 @@ export default function AdminClients() {
                   <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">
                     {index + 1}
                   </div>
-                  <div className="w-32 h-14 rounded-lg bg-[#0e1f4a] border border-[#2e4f8c] flex items-center justify-center p-2 shrink-0 oc-logo-item overflow-hidden">
+                  <div className="w-32 h-14 rounded-lg bg-[#280042] border border-[#7226a6] flex items-center justify-center p-2 shrink-0 oc-logo-item overflow-hidden">
                     <ClientLogoMark
                       name={item.name}
                       logoUrl={item.logo_url}

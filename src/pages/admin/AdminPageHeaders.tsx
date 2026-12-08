@@ -311,9 +311,9 @@ export default function AdminPageHeaders() {
                   About Headline / Title <span className="text-emerald-600">(মেইন হেডলাইন)</span>
                 </label>
                 <Input
-                  value={settings.about_title ?? 'About Mehedi Hasan'}
+                  value={settings.about_title ?? 'About Mehedi Arju'}
                   onChange={e => handleChange('about_title', e.target.value)}
-                  placeholder="e.g. About Mehedi Hasan বা আমার সম্পর্কে"
+                  placeholder="e.g. About Mehedi Arju বা আমার সম্পর্কে"
                   className="font-medium text-slate-900"
                 />
               </div>
@@ -352,7 +352,7 @@ export default function AdminPageHeaders() {
                   <span>{settings.about_badge || 'Personal Background & Expertise'}</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">
-                  {settings.about_title || 'About Mehedi Hasan'}
+                  {settings.about_title || 'About Mehedi Arju'}
                 </h2>
                 <p className="text-sm font-semibold text-emerald-700">
                   {settings.about_subtitle || 'Facebook Ads & Conversion API Specialist'}

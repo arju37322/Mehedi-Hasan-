@@ -56,7 +56,7 @@ export default function AdminAbout() {
               <Input 
                 value={settings.about_title || ''} 
                 onChange={(e) => handleChange('about_title', e.target.value)} 
-                placeholder="About Mehedi Hasan"
+                placeholder="About Mehedi Arju"
               />
             </div>
             <div>

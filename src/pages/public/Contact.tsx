@@ -11,6 +11,7 @@ import {
   Send,
   Clock,
 } from 'lucide-react';
+import { HeroAmbientBackdrop } from '@/src/components/common/HeroAmbientBackdrop';
 import {
   FormFieldItem,
   ContactItem,
@@ -21,7 +22,6 @@ import {
   parsePipeOptions,
 } from '@/src/types/contact';
 import { SocialButton } from '@/src/components/common/SocialButton';
-import { motion } from 'framer-motion';
 import { useSettings } from '@/src/context/SettingsContext';
 
 export default function Contact() {
@@ -258,15 +258,15 @@ export default function Contact() {
   const getContactIcon = (type: string) => {
     switch (type) {
       case 'email':
-        return <Mail size={20} />;
+        return <Mail size={18} />;
       case 'phone':
-        return <Phone size={20} />;
+        return <Phone size={18} />;
       case 'address':
-        return <MapPin size={20} />;
+        return <MapPin size={18} />;
       case 'url':
-        return <Globe size={20} />;
+        return <Globe size={18} />;
       default:
-        return <MessageSquare size={20} />;
+        return <MessageSquare size={18} />;
     }
   };
 
@@ -278,63 +278,28 @@ export default function Contact() {
   const activeFormFields = formFields.filter((f) => f.enabled !== false);
 
   return (
-    <div className="bg-[#ffffff] min-h-screen">
-      {/* Page Header */}
-      <section className="py-16 sm:py-24 bg-[#ffffff] border-b border-[#a9bddd]/45 relative overflow-hidden">
-        <span
-          className="kf-blob"
-          style={{
-            width: '170px',
-            height: '170px',
-            background: 'var(--ink-faint)',
-            top: '8%',
-            right: '8%',
-            animationDuration: '10s',
-          }}
-        />
+    <div className="bg-[#ffffff] text-[#3b0059] min-h-screen">
+      {/* Editorial White Header */}
+      <section className="relative py-20 sm:py-24 bg-[#ffffff] border-b border-[#d8b4f0]/55 overflow-hidden">
+        <HeroAmbientBackdrop variant="header" />
+
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
           <div className="max-w-3xl">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="eyebrow mb-4"
-            >
+            <p className="eyebrow mb-4">
               {settings.contact_badge || 'Direct Communication & Inquiries'}
-            </motion.p>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="display-l mb-6"
-            >
-              {pageTitle}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.16 }}
-              className="body-lead max-w-2xl"
-            >
-              {pageSubtitle}
-            </motion.p>
+            </p>
+            <h1 className="display-l m-0 mb-5">{pageTitle}</h1>
+            <p className="body-lead !text-[#491d6b] max-w-2xl m-0">{pageSubtitle}</p>
           </div>
         </div>
       </section>
 
-      {/* Contact Layout */}
-      <section className="py-16 sm:py-24 bg-[#f2f5fa]">
+      {/* Contact Split Layout */}
+      <section className="py-16 sm:py-24 bg-[#f8f2fc]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Column: Contact Info Cards */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="lg:col-span-5 flex flex-col gap-4"
-            >
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column: Crisp Editorial Directory Panel */}
+            <div className="lg:col-span-5 bg-[#ffffff] border border-[#d8b4f0] rounded-[6px] p-6 sm:p-8 divide-y divide-[#d8b4f0]/50 shadow-[0_24px_48px_-36px_rgba(59,0,89,0.25)]">
               {(() => {
                 const emailItem =
                   contactItems.find((i) => i.type === 'email') ||
@@ -417,15 +382,17 @@ export default function Contact() {
                 return (
                   <>
                     {emailItem && (
-                      <div className="bg-[#ffffff] p-5 sm:p-6 rounded-xl border border-[#a9bddd]/60 hover:border-[#1e3a6e] transition-all flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-[#0e1f4a] text-[#e9b85c] flex items-center justify-center shrink-0">
-                          <Mail size={20} />
+                      <div className="pb-5 flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-[4px] bg-[#9400d4] text-white flex items-center justify-center shrink-0">
+                          <Mail size={18} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="eyebrow !text-[11px]">Email</p>
+                          <p className="font-sans-clean text-[11px] font-bold uppercase tracking-wider text-[#6d3299] m-0">
+                            Email
+                          </p>
                           <a
                             href={`mailto:${emailItem.value}`}
-                            className="text-[#1e3a6e] font-bold text-base sm:text-lg hover:text-[#e8552e] transition-colors inline-block mt-0.5 break-all"
+                            className="text-[#3b0059] font-semibold text-base hover:text-[#9400d4] transition-colors inline-block mt-0.5 break-all"
                             title={emailItem.value}
                           >
                             {emailDisplayMode === 'full' ? emailItem.value : 'Email'}
@@ -435,17 +402,19 @@ export default function Contact() {
                     )}
 
                     {phoneItem && (
-                      <div className="bg-[#ffffff] p-5 sm:p-6 rounded-xl border border-[#a9bddd]/60 hover:border-[#1e3a6e] transition-all flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-[#0e1f4a] text-[#e9b85c] flex items-center justify-center shrink-0">
-                          <MessageSquare size={20} />
+                      <div className="py-5 flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-[4px] bg-[#9400d4] text-white flex items-center justify-center shrink-0">
+                          <MessageSquare size={18} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="eyebrow !text-[11px]">WhatsApp / Phone</p>
+                          <p className="font-sans-clean text-[11px] font-bold uppercase tracking-wider text-[#6d3299] m-0">
+                            WhatsApp / Phone
+                          </p>
                           <a
                             href={`https://wa.me/${phoneItem.value.replace(/[^0-9]/g, '')}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-[#1e3a6e] font-bold text-base sm:text-lg hover:text-[#e8552e] transition-colors inline-block mt-0.5"
+                            className="text-[#3b0059] font-semibold text-base hover:text-[#9400d4] transition-colors inline-block mt-0.5 font-mono-tabular"
                             title={phoneItem.value}
                           >
                             {phoneDisplayMode === 'full' ? phoneItem.value : 'WhatsApp'}
@@ -454,63 +423,66 @@ export default function Contact() {
                       </div>
                     )}
 
-                    <div className="bg-[#ffffff] p-5 sm:p-6 rounded-xl border border-[#a9bddd]/60 hover:border-[#1e3a6e] transition-all">
-                      <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-[#0e1f4a] text-[#e9b85c] flex items-center justify-center shrink-0 mt-0.5">
-                          <Share2 size={20} />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="eyebrow !text-[11px] mb-2.5">Social Media</p>
-                          <div className="flex flex-wrap items-center gap-2">
-                            {socials.map((social, idx) => (
-                              <SocialButton
-                                key={idx}
-                                platform={social.platform}
-                                url={social.url}
-                                variant="light"
-                                size="md"
-                              />
-                            ))}
-                          </div>
+                    <div className="py-5 flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-[4px] bg-[#9400d4] text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <Share2 size={18} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-sans-clean text-[11px] font-bold uppercase tracking-wider text-[#6d3299] mb-2.5">
+                          Social Media
+                        </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {socials.map((social, idx) => (
+                            <SocialButton
+                              key={idx}
+                              platform={social.platform}
+                              url={social.url}
+                              variant="light"
+                              size="md"
+                            />
+                          ))}
                         </div>
                       </div>
                     </div>
 
-                    <div className="bg-[#ffffff] p-5 sm:p-6 rounded-xl border border-[#a9bddd]/60 flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#0e1f4a] text-[#e9b85c] flex items-center justify-center shrink-0">
-                        <MapPin size={20} />
+                    <div className="py-5 flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-[4px] bg-[#9400d4] text-white flex items-center justify-center shrink-0">
+                        <MapPin size={18} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="eyebrow !text-[11px]">Location</p>
-                        <p className="text-[#1e3a6e] font-bold text-base sm:text-lg mt-0.5">
+                        <p className="font-sans-clean text-[11px] font-bold uppercase tracking-wider text-[#6d3299] m-0">
+                          Location
+                        </p>
+                        <p className="text-[#3b0059] font-semibold text-base mt-0.5 m-0">
                           {settings.contact_location || 'Bangladesh'}
                         </p>
                       </div>
                     </div>
 
-                    <div className="bg-[#ffffff] p-5 sm:p-6 rounded-xl border border-[#a9bddd]/60 flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#0e1f4a] text-[#e9b85c] flex items-center justify-center shrink-0">
-                        <Clock size={20} />
+                    <div className="pt-5 flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-[4px] bg-[#9400d4] text-white flex items-center justify-center shrink-0">
+                        <Clock size={18} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="eyebrow !text-[11px]">Response</p>
-                        <p className="text-[#1e3a6e] font-bold text-base sm:text-lg mt-0.5">
+                        <p className="font-sans-clean text-[11px] font-bold uppercase tracking-wider text-[#6d3299] m-0">
+                          Response
+                        </p>
+                        <p className="text-[#3b0059] font-semibold text-base mt-0.5 m-0">
                           {settings.contact_response_time || 'Within 24 hours'}
                         </p>
                       </div>
                     </div>
 
                     {otherItems.map((item) => (
-                      <div
-                        key={item.id}
-                        className="bg-[#ffffff] p-5 sm:p-6 rounded-xl border border-[#a9bddd]/60 flex items-center gap-4"
-                      >
-                        <div className="w-12 h-12 rounded-xl bg-[#0e1f4a] text-[#e9b85c] flex items-center justify-center shrink-0">
+                      <div key={item.id} className="pt-5 flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-[4px] bg-[#9400d4] text-white flex items-center justify-center shrink-0">
                           {getContactIcon(item.type)}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="eyebrow !text-[11px]">{item.label}</p>
-                          <p className="text-[#1e3a6e] font-bold text-base sm:text-lg mt-0.5 break-all">
+                          <p className="font-sans-clean text-[11px] font-bold uppercase tracking-wider text-[#6d3299] m-0">
+                            {item.label}
+                          </p>
+                          <p className="text-[#3b0059] font-semibold text-base mt-0.5 break-all m-0">
                             {item.value}
                           </p>
                         </div>
@@ -519,25 +491,20 @@ export default function Contact() {
                   </>
                 );
               })()}
-            </motion.div>
+            </div>
 
-            {/* Right Column: Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
-              className="lg:col-span-7"
-            >
-              <div className="bg-[#ffffff] p-6 sm:p-9 md:p-10 rounded-xl border border-[#a9bddd]/60 shadow-[0_16px_40px_-24px_rgba(14,31,74,0.22)]">
+            {/* Right Column: Lead Capture Form */}
+            <div className="lg:col-span-7">
+              <div className="bg-[#ffffff] p-6 sm:p-10 rounded-[6px] border border-[#d8b4f0] shadow-[0_24px_48px_-32px_rgba(59,0,89,0.22)]">
                 {success ? (
                   <div className="text-center py-12">
-                    <div className="inline-flex h-16 w-16 bg-[#f2f5fa] rounded-full items-center justify-center text-[#e8552e] mb-6 border border-[#a9bddd]">
+                    <div className="inline-flex h-16 w-16 bg-[#f8f2fc] rounded-full items-center justify-center text-[#9400d4] mb-6 border border-[#d8b4f0]">
                       <CheckCircle2 size={32} />
                     </div>
                     <h3 className="heading-lg mb-2">
                       {formConfig.successTitle || 'Message Received!'}
                     </h3>
-                    <p className="text-[#5b7cb8] mb-8 max-w-md mx-auto">
+                    <p className="text-[#491d6b] mb-8 max-w-md mx-auto">
                       {formConfig.successMessage ||
                         "Thank you! Your message has been received. I'll get back to you as soon as possible."}
                     </p>
@@ -551,14 +518,14 @@ export default function Contact() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="border-b border-dashed border-[#a9bddd] pb-4">
-                      <h2 className="heading-lg !text-2xl">
+                    <div className="border-b border-[#d8b4f0] pb-4">
+                      <h2 className="heading-lg !text-2xl m-0">
                         {formConfig.formHeading || 'Send a Message'}
                       </h2>
                     </div>
 
                     {error && (
-                      <div className="p-4 bg-[#e8552e]/10 border border-[#e8552e]/30 text-[#e8552e] rounded-lg text-sm font-medium">
+                      <div className="p-4 bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] rounded-[4px] font-sans-clean text-sm font-medium">
                         {error}
                       </div>
                     )}
@@ -571,9 +538,9 @@ export default function Contact() {
 
                         return (
                           <div key={field.id} className={colSpanClass}>
-                            <label className="block text-sm font-semibold text-[#1e3a6e] mb-1.5">
+                            <label className="block font-sans-clean text-sm font-semibold text-[#3b0059] mb-1.5">
                               {field.label}{' '}
-                              {field.required && <span className="text-[#e8552e]">*</span>}
+                              {field.required && <span className="text-[#9400d4]">*</span>}
                             </label>
 
                             {field.type === 'select' ? (
@@ -582,7 +549,7 @@ export default function Contact() {
                                 value={val}
                                 required={field.required}
                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
-                                className="flex h-11 w-full rounded-lg border border-[#a9bddd] bg-[#ffffff] px-3.5 py-2 text-sm text-[#1e3a6e] focus:outline-none focus:border-[#1e3a6e] transition-colors"
+                                className="kf-field h-11 px-3.5 py-2 text-sm"
                               >
                                 <option value="">
                                   {field.placeholder || `Select ${field.label}`}
@@ -601,7 +568,7 @@ export default function Contact() {
                                 rows={5}
                                 placeholder={field.placeholder || ''}
                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
-                                className="flex w-full rounded-lg border border-[#a9bddd] bg-[#ffffff] px-3.5 py-3 text-sm text-[#1e3a6e] placeholder:text-[#a9bddd] focus:outline-none focus:border-[#1e3a6e] transition-colors"
+                                className="kf-field px-3.5 py-3 text-sm placeholder:text-[#d8b4f0]"
                               />
                             ) : (
                               <input
@@ -611,7 +578,7 @@ export default function Contact() {
                                 required={field.required}
                                 placeholder={field.placeholder || ''}
                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
-                                className="flex h-11 w-full rounded-lg border border-[#a9bddd] bg-[#ffffff] px-3.5 py-2 text-sm text-[#1e3a6e] placeholder:text-[#a9bddd] focus:outline-none focus:border-[#1e3a6e] transition-colors"
+                                className="kf-field h-11 px-3.5 py-2 text-sm placeholder:text-[#d8b4f0]"
                               />
                             )}
                           </div>
@@ -636,7 +603,7 @@ export default function Contact() {
                   </form>
                 )}
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
