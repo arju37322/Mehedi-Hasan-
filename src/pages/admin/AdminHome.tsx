@@ -5,8 +5,22 @@ import { Input } from '@/src/components/ui/Input';
 import { Textarea } from '@/src/components/ui/Textarea';
 import { ImageUpload } from '@/src/components/ui/ImageUpload';
 import { useSettings } from '@/src/context/SettingsContext';
+import { HeroAmbientBackdrop } from '@/src/components/common/HeroAmbientBackdrop';
+import { MarqueeStrip, MarqueeEntry } from '@/src/components/common/MarqueeStrip';
 import { Link } from 'react-router-dom';
-import { Plus, Trash2, ArrowUp, ArrowDown, Sparkles, Gauge } from 'lucide-react';
+import {
+  Plus,
+  Trash2,
+  ArrowUp,
+  ArrowDown,
+  Sparkles,
+  Gauge,
+  Save,
+  Eye,
+  EyeOff,
+  ExternalLink,
+  ArrowRight,
+} from 'lucide-react';
 
 interface MarqueeLogoItem {
   id: string;
@@ -17,20 +31,41 @@ interface MarqueeLogoItem {
 const DEFAULT_MARQUEE_TEXT =
   'Facebook Ads Manager, Server-Side Conversion API, Meta Pixel & GTM, Event ID Deduplication, 9.0+ Event Match Quality, Advantage+ Shopping, Dynamic Product Retargeting, Profitable ROAS Scaling';
 
+const SPEED_PRESETS = [
+  { label: '0%', value: 0 },
+  { label: '20%', value: 20 },
+  { label: '50%', value: 50 },
+  { label: '100%', value: 100 },
+  { label: '200%', value: 200 },
+  { label: '300%', value: 300 },
+];
+
 export default function AdminHome() {
   const { settings: globalSettings, updateSettings } = useSettings();
   const [settings, setSettings] = useState<Record<string, string>>(globalSettings);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const [newLogoName, setNewLogoName] = useState('');
   const [newLogoUrl, setNewLogoUrl] = useState('');
+  const [clients, setClients] = useState<any[]>([]);
+  const [showLivePreview, setShowLivePreview] = useState(true);
 
   useEffect(() => {
     if (Object.keys(globalSettings).length > 0) {
       setSettings(globalSettings);
     }
   }, [globalSettings]);
+
+  useEffect(() => {
+    apiFetch('/api/clients')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) setClients(data);
+      })
+      .catch(() => {});
+  }, []);
 
   const handleChange = (key: string, value: string) => {
     setSettings((prev) => ({ ...prev, [key]: value }));
@@ -81,16 +116,34 @@ export default function AdminHome() {
 
   const handleSave = async () => {
     setLoading(true);
+    setSaveError(null);
     try {
-      await apiFetch('/api/admin/settings', {
+      const changedPayload: Record<string, string> = {};
+      for (const [k, v] of Object.entries(settings)) {
+        if (globalSettings[k] !== v) {
+          changedPayload[k] = String(v ?? '');
+        }
+      }
+
+      const payloadToSend =
+        Object.keys(changedPayload).length > 0 ? changedPayload : settings;
+
+      const res = await apiFetch('/api/admin/settings', {
         method: 'POST',
-        body: JSON.stringify(settings),
+        body: JSON.stringify(payloadToSend),
       });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Failed to save settings to database');
+      }
+
       updateSettings(settings);
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      setSaveError(err?.message || 'Save failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -99,12 +152,67 @@ export default function AdminHome() {
   const marqueeMode = settings.hero_marquee_mode || 'text';
   const marqueeSpeed =
     settings.hero_marquee_speed !== undefined && settings.hero_marquee_speed !== ''
-      ? Number(settings.hero_marquee_speed)
+      ? Math.min(300, Math.max(0, Number(settings.hero_marquee_speed)))
       : 100;
   const bgAnimSpeed =
     settings.hero_bg_anim_speed !== undefined && settings.hero_bg_anim_speed !== ''
-      ? Number(settings.hero_bg_anim_speed)
+      ? Math.min(300, Math.max(0, Number(settings.hero_bg_anim_speed)))
       : 100;
+
+  const previewTextItems = (() => {
+    const raw = settings.hero_marquee_items?.trim();
+    if (!raw) return DEFAULT_MARQUEE_TEXT.split(',').map((s) => s.trim());
+    const parsed = raw
+      .split(/[\n,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return parsed.length > 0 ? parsed : DEFAULT_MARQUEE_TEXT.split(',').map((s) => s.trim());
+  })();
+
+  const combinedPreviewLogos: MarqueeLogoItem[] = (() => {
+    const list = [...parsedMarqueeLogos];
+    if (settings.hero_marquee_use_clients === 'true') {
+      clients.forEach((c: any) => {
+        if (c.logo_url) {
+          list.push({
+            id: `client-${c.id}`,
+            name: String(c.name || 'Client'),
+            logo_url: String(c.logo_url),
+          });
+        }
+      });
+    }
+    return list;
+  })();
+
+  const previewMarqueeEntries: MarqueeEntry[] = (() => {
+    const entries: MarqueeEntry[] = [];
+    if (marqueeMode === 'logos' && combinedPreviewLogos.length > 0) {
+      combinedPreviewLogos.forEach((l) => entries.push({ kind: 'logo', ...l }));
+    } else if (marqueeMode === 'both' && combinedPreviewLogos.length > 0) {
+      const maxLen = Math.max(previewTextItems.length, combinedPreviewLogos.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (combinedPreviewLogos[i]) entries.push({ kind: 'logo', ...combinedPreviewLogos[i] });
+        if (previewTextItems[i]) entries.push({ kind: 'text', label: previewTextItems[i] });
+      }
+    } else {
+      previewTextItems.forEach((label) => entries.push({ kind: 'text', label }));
+    }
+    const repeat = Math.max(1, Math.ceil(6 / Math.max(1, entries.length)));
+    const expanded: MarqueeEntry[] = [];
+    for (let r = 0; r < repeat; r++) {
+      expanded.push(...entries);
+    }
+    return expanded;
+  })();
+
+  const previewLine1 = settings.hero_line_1?.trim() || 'Scale revenue';
+  const previewLine2 = settings.hero_line_2?.trim() || 'with smarter';
+  const previewLine3 =
+    (settings.hero_cycling_words || '')
+      .split(',')
+      .map((w) => w.trim())
+      .filter(Boolean)[0] || 'Facebook Ads';
 
   return (
     <div className="space-y-8">
@@ -115,13 +223,191 @@ export default function AdminHome() {
             Manage hero headline, CTA buttons, bottom scrolling strip (text or logos), and animation speeds.
           </p>
         </div>
-        <Link
-          to="/admin/clients"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-purple-50 border border-purple-200 text-purple-800 rounded-xl font-semibold text-sm hover:bg-purple-100 transition-colors"
-        >
-          Manage Client Logos (Our Clients) →
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowLivePreview((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl font-semibold text-sm hover:border-purple-300 hover:text-purple-800 transition-colors"
+          >
+            {showLivePreview ? <EyeOff size={15} /> : <Eye size={15} />}
+            <span>{showLivePreview ? 'Hide Live Preview' : 'Show Live Preview'}</span>
+          </button>
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-purple-50 border border-purple-200 text-purple-800 rounded-xl font-semibold text-sm hover:bg-purple-100 transition-colors"
+          >
+            <span>Open Live Site</span>
+            <ExternalLink size={14} />
+          </a>
+          <Button onClick={handleSave} disabled={loading} className="inline-flex items-center gap-2">
+            <Save size={15} />
+            <span>{loading ? 'Saving...' : 'Save Home Settings'}</span>
+          </Button>
+        </div>
       </div>
+
+      {saveError && (
+        <div className="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+          {saveError}
+        </div>
+      )}
+      {success && (
+        <div className="px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium">
+          Saved successfully! Changes are now live on the website.
+        </div>
+      )}
+
+      {/* LIVE INTERACTIVE HERO & SPEED PREVIEW PANEL */}
+      {showLivePreview && (
+        <div className="bg-white rounded-2xl shadow-sm border border-purple-200 overflow-hidden">
+          <div className="px-5 py-3 bg-purple-50/70 border-b border-purple-100 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Eye size={16} className="text-purple-700" />
+              <span className="text-sm font-bold text-slate-900">
+                Live Hero &amp; Animation Preview (লাইভ প্রিভিউ — স্লাইডার সরিয়ে সাথে সাথে দেখুন)
+              </span>
+            </div>
+            <span className="text-xs text-purple-800 font-medium">
+              Bottom Strip: {marqueeSpeed === 0 ? 'Paused' : `${marqueeSpeed}%`} · Background Design:{' '}
+              {bgAnimSpeed === 0 ? 'Static' : `${bgAnimSpeed}%`}
+            </span>
+          </div>
+
+          {/* Scaled Real Hero Preview Canvas */}
+          <div className="relative bg-white py-10 sm:py-12 px-4 sm:px-8 overflow-hidden border-b border-slate-100">
+            <HeroAmbientBackdrop variant="hero" speedOverride={bgAnimSpeed} previewMode={true} />
+
+            <div className="max-w-[680px] mx-auto relative z-10 flex flex-col items-center text-center gap-4">
+              <div className="inline-flex items-center justify-center gap-2">
+                <span className="kf-live-dot w-2 h-2 rounded-full bg-[#9400d4] inline-block shrink-0" />
+                <span className="font-serif-editorial italic text-sm text-[#9400d4]">
+                  {settings.hero_badge || 'Facebook Ads & Conversion API Specialist'}
+                </span>
+              </div>
+
+              <h2 className="m-0 font-display uppercase leading-[0.94] tracking-tight text-[#3b0059] text-3xl sm:text-5xl">
+                <span className="block">{previewLine1}</span>
+                <span className="block">{previewLine2}</span>
+                <span className="block text-[#9400d4]">{previewLine3}</span>
+              </h2>
+
+              <p className="text-sm text-[#3b0059]/90 max-w-[500px] mx-auto m-0 leading-relaxed line-clamp-2">
+                {settings.hero_description ||
+                  'I help e-commerce brands and service businesses cut wasted ad spend and scale profitable sales with Facebook Ads powered by accurate server-side Conversion API (CAPI) tracking.'}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <span className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#9400d4] text-white text-xs font-semibold">
+                  {settings.hero_cta_1_text || 'Book a Free Ad Audit'}
+                  <ArrowRight size={13} />
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-[#9400d4] text-[#3b0059] text-xs font-semibold">
+                  {settings.hero_cta_2_text || 'See Case Studies'}
+                  <ArrowRight size={13} />
+                </span>
+              </div>
+
+              <div className="w-full max-w-[740px] mx-auto pt-3">
+                <MarqueeStrip
+                  entries={previewMarqueeEntries}
+                  speedPct={marqueeSpeed}
+                  logoHeight={Math.min(48, Math.max(18, Number(settings.hero_marquee_logo_height) || 26))}
+                  tintPurple={settings.hero_marquee_logo_style === 'purple'}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Direct Live Speed Controls Bar */}
+          <div className="p-4 sm:p-5 bg-slate-50 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <Sparkles size={14} className="text-purple-700" />
+                  <span>Bottom Strip Speed (নিচের লাইনের গতি)</span>
+                </label>
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                  {marqueeSpeed <= 0 ? 'Paused (0%)' : `${marqueeSpeed}%`}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={300}
+                step={1}
+                value={marqueeSpeed}
+                onChange={(e) => handleChange('hero_marquee_speed', e.target.value)}
+                onInput={(e) => handleChange('hero_marquee_speed', (e.target as HTMLInputElement).value)}
+                className="w-full accent-purple-700 cursor-pointer"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-500">
+                <span>ধীরে (Slow)</span>
+                <div className="flex flex-wrap gap-1">
+                  {SPEED_PRESETS.map((p) => (
+                    <button
+                      key={`top-m-${p.value}`}
+                      type="button"
+                      onClick={() => handleChange('hero_marquee_speed', String(p.value))}
+                      className={`px-1.5 py-0.5 rounded font-semibold border ${
+                        marqueeSpeed === p.value
+                          ? 'bg-purple-700 text-white border-purple-700'
+                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-purple-300'
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+                <span>দ্রুত (Fast)</span>
+              </div>
+            </div>
+
+            <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <Gauge size={14} className="text-purple-700" />
+                  <span>Background Design Speed (ব্যাকগ্রাউন্ডের গতি)</span>
+                </label>
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                  {bgAnimSpeed <= 0 ? 'Static (0%)' : `${bgAnimSpeed}%`}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={300}
+                step={1}
+                value={bgAnimSpeed}
+                onChange={(e) => handleChange('hero_bg_anim_speed', e.target.value)}
+                onInput={(e) => handleChange('hero_bg_anim_speed', (e.target as HTMLInputElement).value)}
+                className="w-full accent-purple-700 cursor-pointer"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-500">
+                <span>ধীরে (Slow)</span>
+                <div className="flex flex-wrap gap-1">
+                  {SPEED_PRESETS.map((p) => (
+                    <button
+                      key={`top-bg-${p.value}`}
+                      type="button"
+                      onClick={() => handleChange('hero_bg_anim_speed', String(p.value))}
+                      className={`px-1.5 py-0.5 rounded font-semibold border ${
+                        bgAnimSpeed === p.value
+                          ? 'bg-purple-700 text-white border-purple-700'
+                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-purple-300'
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+                <span>দ্রুত (Fast)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="p-6 space-y-8">
@@ -316,16 +602,40 @@ export default function AdminHome() {
                   type="range"
                   min={0}
                   max={300}
-                  step={5}
+                  step={1}
                   value={marqueeSpeed}
                   onChange={(e) => handleChange('hero_marquee_speed', e.target.value)}
+                  onInput={(e) => handleChange('hero_marquee_speed', (e.target as HTMLInputElement).value)}
                   className="w-full accent-purple-700 cursor-pointer"
                 />
-                <div className="flex justify-between text-[11px] text-slate-400">
-                  <span>0% (স্থির)</span>
-                  <span>50% (খুব স্লো)</span>
-                  <span>100% (স্বাভাবিক স্লো)</span>
-                  <span>300% (দ্রুত)</span>
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  {SPEED_PRESETS.map((p) => (
+                    <button
+                      key={p.value}
+                      type="button"
+                      onClick={() => handleChange('hero_marquee_speed', String(p.value))}
+                      className={`px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
+                        marqueeSpeed === p.value
+                          ? 'bg-purple-700 text-white border-purple-700'
+                          : 'bg-white text-slate-600 border-slate-200 hover:border-purple-300'
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-2 pt-2 border-t border-slate-200">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                    Live Speed Preview ({marqueeSpeed <= 0 ? 'Paused' : `${marqueeSpeed}%`})
+                  </span>
+                  <div className="bg-white border border-purple-200 rounded-lg px-2 py-1">
+                    <MarqueeStrip
+                      entries={previewMarqueeEntries}
+                      speedPct={marqueeSpeed}
+                      logoHeight={Math.min(40, Math.max(18, Number(settings.hero_marquee_logo_height) || 24))}
+                      tintPurple={settings.hero_marquee_logo_style === 'purple'}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -550,7 +860,7 @@ export default function AdminHome() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 max-w-2xl space-y-2.5">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 max-w-2xl space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-semibold text-slate-800">
                   Background Motif Speed (গতি)
@@ -572,16 +882,38 @@ export default function AdminHome() {
                 type="range"
                 min={0}
                 max={300}
-                step={5}
+                step={1}
                 value={bgAnimSpeed}
                 onChange={(e) => handleChange('hero_bg_anim_speed', e.target.value)}
+                onInput={(e) => handleChange('hero_bg_anim_speed', (e.target as HTMLInputElement).value)}
                 className="w-full accent-purple-700 cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] text-slate-400">
-                <span>0% (বন্ধ / স্থির)</span>
-                <span>40% (অনেক স্লো)</span>
-                <span>100% (ডিফল্ট স্মুথ)</span>
-                <span>300% (দ্রুত)</span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {SPEED_PRESETS.map((p) => (
+                  <button
+                    key={p.value}
+                    type="button"
+                    onClick={() => handleChange('hero_bg_anim_speed', String(p.value))}
+                    className={`px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
+                      bgAnimSpeed === p.value
+                        ? 'bg-purple-700 text-white border-purple-700'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-purple-300'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+              <div className="pt-1">
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Live Background Drift Preview ({bgAnimSpeed <= 0 ? 'Static' : `${bgAnimSpeed}%`})
+                </span>
+                <div className="relative h-44 rounded-xl bg-white border border-purple-200 overflow-hidden flex items-center justify-center">
+                  <HeroAmbientBackdrop variant="hero" speedOverride={bgAnimSpeed} previewMode={true} />
+                  <span className="relative z-10 text-xs font-medium text-purple-900/60 select-none">
+                    White Hero Background Preview
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -720,14 +1052,21 @@ export default function AdminHome() {
           </div>
         </div>
 
-        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-          {success ? (
-            <span className="text-green-600 font-medium text-sm">Saved successfully!</span>
+        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-4">
+          {saveError ? (
+            <span className="text-red-600 font-medium text-sm">{saveError}</span>
+          ) : success ? (
+            <span className="text-green-600 font-medium text-sm">
+              Saved successfully! Changes are now live on the website.
+            </span>
           ) : (
-            <span />
+            <span className="text-xs text-slate-400">
+              Click "Save Home Settings" after adjusting sliders to apply changes to the live site.
+            </span>
           )}
-          <Button onClick={handleSave} disabled={loading}>
-            {loading ? 'Saving...' : 'Save Home Settings'}
+          <Button onClick={handleSave} disabled={loading} className="inline-flex items-center gap-2 shrink-0">
+            <Save size={15} />
+            <span>{loading ? 'Saving...' : 'Save Home Settings'}</span>
           </Button>
         </div>
       </div>

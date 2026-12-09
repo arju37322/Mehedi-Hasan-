@@ -53,11 +53,6 @@ export function MarqueeStrip({
   useEffect(() => {
     if (entries.length === 0) return;
 
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
-
     let rafId = 0;
     let lastTime = performance.now();
 

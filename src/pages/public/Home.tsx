@@ -249,19 +249,11 @@ export default function Home() {
     rawMarqueeSpeed !== undefined && rawMarqueeSpeed !== '' && !Number.isNaN(Number(rawMarqueeSpeed))
       ? Math.min(300, Math.max(0, Number(rawMarqueeSpeed)))
       : 100;
-  const marqueePaused = marqueeSpeedPct <= 0;
-  const marqueeDuration = marqueePaused
-    ? '110s'
-    : `${Math.round((110 / Math.max(0.15, marqueeSpeedPct / 100)) * 10) / 10}s`;
   const marqueeLogoHeight = Math.min(
     64,
     Math.max(18, Number(settings.hero_marquee_logo_height) || 30)
   );
   const marqueeLogoTintPurple = settings.hero_marquee_logo_style === 'purple';
-
-  type MarqueeEntry =
-    | { kind: 'text'; label: string }
-    | { kind: 'logo'; id: string; name: string; logo_url: string };
 
   const marqueeEntriesBase: MarqueeEntry[] = (() => {
     const entries: MarqueeEntry[] = [];
@@ -368,44 +360,15 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Integrated Center Marquee (Text / Logos / Both + Admin Speed Control) */}
+            {/* Integrated Center Marquee (Text / Logos / Both + Linear Admin Speed Control) */}
             {marqueeEntriesBase.length > 0 && (
-              <div className="w-full max-w-[920px] mx-auto mt-6 sm:mt-8 overflow-hidden hpm-mask">
-                <div
-                  className="marquee-inner gap-12 sm:gap-16 py-1.5 items-center"
-                  style={{
-                    animationDuration: marqueeDuration,
-                    animationPlayState: marqueePaused ? 'paused' : 'running',
-                  }}
-                >
-                  {[...marqueeEntriesBase, ...marqueeEntriesBase].map((entry, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center gap-12 sm:gap-16 shrink-0 text-sm font-medium text-[#6d3299]"
-                    >
-                      {entry.kind === 'logo' ? (
-                        <img
-                          src={entry.logo_url}
-                          alt={entry.name}
-                          title={entry.name}
-                          style={{ height: `${marqueeLogoHeight}px` }}
-                          className={`w-auto max-w-[150px] object-contain shrink-0 transition-opacity duration-200 ${
-                            marqueeLogoTintPurple
-                              ? 'brightness-0 opacity-75 hover:opacity-100'
-                              : 'opacity-90 hover:opacity-100'
-                          }`}
-                          referrerPolicy="no-referrer"
-                        />
-                      ) : (
-                        <span className="whitespace-nowrap">{entry.label}</span>
-                      )}
-                      <span className="text-[#9400d4]" aria-hidden="true">
-                        ·
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <MarqueeStrip
+                entries={marqueeEntriesBase}
+                speedPct={marqueeSpeedPct}
+                logoHeight={marqueeLogoHeight}
+                tintPurple={marqueeLogoTintPurple}
+                className="max-w-[920px] mx-auto mt-6 sm:mt-8"
+              />
             )}
           </div>
         </div>
